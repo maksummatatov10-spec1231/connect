@@ -1,0 +1,123 @@
+name: unpack-inno
+
+# Builds innoextract (patched to accept Inno Setup 6.5/6.6/6.7 data),
+# lists and extracts OrionSetup.exe, and commits the inventory back into the
+# repo. The agent cannot read the Actions log endpoint, so everything is also
+# written to extraction/ inside the repository.
+on:
+  push:
+    paths:
+      - '.github/workflows/extract.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unpack-inno
+  cancel-in-progress: true
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Build innoextract (patched)
+        shell: bash {0}
+        run: |
+          set +e +u
+          exec > >(tee -a build-log.txt) 2>&1
+          echo "== apt =="
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake g++ libboost-all-dev liblzma-dev zlib1g-dev libbz2-dev pkg-config
+          echo "== clone =="
+          rm -rf /tmp/ie
+          git clone --depth 1 -q https://github.com/dscharrer/innoextract /tmp/ie || exit 1
+          cd /tmp/ie || exit 1
+          grep -n "6, 4,  0, 1" src/setup/version.cpp
+          python3 - <<'PY'
+import pathlib
+p = pathlib.Path('src/setup/version.cpp')
+s = p.read_text()
+anchor = 'INNO_VERSION_EXT(6, 4,  0, 1), version::Unicode },'
+extra = ''
+for (v, a, b, c) in [("6.5.0", 6, 5, 0), ("6.6.0", 6, 6, 0), ("6.7.0", 6, 7, 0)]:
+    extra += '\n\t{ "Inno Setup Setup Data (%s)", INNO_VERSION_EXT(%d, %d, %d, 0), version::Unicode },' % (v, a, b, c)
+if anchor in s:
+    s = s.replace(anchor, anchor + extra)
+    p.write_text(s)
+    print("patched version table")
+else:
+    print("ANCHOR NOT FOUND")
+PY
+          grep -n "6, 7,  0, 0" src/setup/version.cpp
+          echo "== cmake =="
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_STATIC_LIBS=OFF > /tmp/cmake.log 2>&1
+          echo "cmake exit=$?"; tail -30 /tmp/cmake.log
+          cmake --build build -j"$(nproc)" > /tmp/build.log 2>&1
+          echo "build exit=$?"; tail -40 /tmp/build.log
+          ./build/innoextract --version
+
+      - name: List and extract
+        shell: bash {0}
+        run: |
+          set +e +u
+          exec > >(tee -a extract-log.txt) 2>&1
+          IE=/tmp/ie/build/innoextract
+          mkdir -p extraction
+          echo "== version =="
+          $IE --version
+          echo "== list =="
+          $IE --list --no-warn-unused OrionSetup.exe > extraction/list.txt 2>&1
+          echo "list exit=$?"
+          head -60 extraction/list.txt
+          echo "== extract =="
+          rm -rf /tmp/out
+          $IE --extract --output-dir /tmp/out --no-warn-unused --progress=no OrionSetup.exe > extraction/extract.txt 2>&1
+          echo "extract exit=$?"
+          tail -40 extraction/extract.txt
+          echo "== tree =="
+          find /tmp/out -type f | head -50
+          echo "total files: $(find /tmp/out -type f | wc -l)"
+          echo "total bytes: $(du -sb /tmp/out | cut -f1)"
+          ( cd /tmp/out && find . -type f -printf '%s\t%p\n' | sort -k2 > "$GITHUB_WORKSPACE/extraction/inventory.tsv" )
+          head -40 extraction/inventory.tsv
+          echo "== extensions =="
+          ( cd /tmp/out && find . -type f -printf '%p\n' | sed 's/.*\.//' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -40 )
+          echo "== file types (top) =="
+          ( cd /tmp/out && find . -type f -size +100k -print0 | xargs -0 -r file 2>/dev/null | sed 's/.*: //' | sort | uniq -c | sort -rn | head -30 )
+          echo "== archive for backup =="
+          tar -C /tmp/out -czf /tmp/orion-extracted.tar.gz . 2>/dev/null
+          ls -l /tmp/orion-extracted.tar.gz
+
+      - name: Upload extracted tree as release asset
+        shell: bash {0}
+        run: |
+          set +e +u
+          exec > >(tee -a extract-log.txt) 2>&1
+          if [ -f /tmp/orion-extracted.tar.gz ]; then
+            cp /tmp/orion-extracted.tar.gz .
+            gh release view orion-extracted >/dev/null 2>&1 || \
+              gh release create orion-extracted --title "Orion: extracted installer contents" \
+                --notes "Unpacked contents of OrionSetup.exe (Inno Setup 6.7.0 payload)." 2>&1 | tail -5
+            gh release upload orion-extracted orion-extracted.tar.gz --clobber 2>&1 | tail -5
+            rm -f orion-extracted.tar.gz
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Commit logs and inventory
+        shell: bash {0}
+        run: |
+          set +e +u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f extraction build-log.txt extract-log.txt
+          git commit -m "chore: unpack OrionSetup.exe [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo pushed
