@@ -1,0 +1,98 @@
+{
+ "file": "work/game/OrionOnline/unins000.exe",
+ "size": 5090214,
+ "machine": "0x14c",
+ "timestamp": 1793019897,
+ "subsystem": 2,
+ "entrypoint": "0x413ef0",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0x408000"
+  ],
+  [
+   ".itext",
+   "0x408400",
+   "0xb000"
+  ],
+  [
+   ".data",
+   "0x413400",
+   "0xbc00"
+  ],
+  [
+   ".bss",
+   "0x0",
+   "0x0"
+  ],
+  [
+   ".idata",
+   "0x41f000",
+   "0x4600"
+  ],
+  [
+   ".didata",
+   "0x423600",
+   "0x1000"
+  ],
+  [
+   ".edata",
+   "0x424600",
+   "0x200"
+  ],
+  [
+   ".tls",
+   "0x0",
+   "0x0"
+  ],
+  [
+   ".rdata",
+   "0x424800",
+   "0x200"
+  ],
+  [
+   ".reloc",
+   "0x424a00",
+   "0x54600"
+  ],
+  [
+   ".rsrc",
+   "0x479000",
+   "0x5b200"
+  ]
+ ],
+ "signed": false,
+ "is_dotnet": false,
+ "imports": [
+  "WTSAPI32.DLL",
+  "advapi32.dll",
+  "comctl32.dll",
+  "comdlg32.dll",
+  "gdi32.dll",
+  "kernel32.dll",
+  "mpr.dll",
+  "msvcrt.dll",
+  "ntdll.dll",
+  "ole32.dll",
+  "oleaut32.dll",
+  "shell32.dll",
+  "shlwapi.dll",
+  "user32.dll",
+  "version.dll",
+  "winhttp.dll",
+  "winspool.drv"
+ ],
+ "dll_name": "SetupCustomStyle.e32",
+ "exports": 2,
+ "export_sample": [
+  "__dbk_fcall_wrapper",
+  "dbkFCallWrapperAddr"
+ ],
+ "version_info": {
+  "FileDescription": "Setup/Uninstall",
+  "FileVersion": "51.1054.0.0",
+  "CompanyName": "                                                            ",
+  "ProductName": "Orion Online                                                "
+ }
+}
