@@ -1,0 +1,99 @@
+name: probe release paths
+
+# Stage 4: the manifest path is built in obfuscated code, so probe a bounded
+# dictionary of plausible paths on the storage host (nginx) and fingerprint the
+# two API hosts. Only non-404 answers are interesting.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["probe-paths"]
+
+permissions:
+  contents: write
+
+env:
+  BRANCH: arena/fe0cbf64-connect
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Build URL list
+        shell: bash {0}
+        run: |
+          set -eu
+          mkdir -p probe4
+          python3 - > probe4/urls.txt <<'PY'
+          import itertools
+          storage = "https://storage.oriononline.net/server/"
+          dirs = ["", "desktop/", "desktop", "releases/", "release/", "launcher/", "bootstrapper/",
+                  "dist/", "app/", "client/", "win/", "windows/", "windows-x64/", "win-x64/",
+                  "x64/", "win64/", "stable/", "latest/", "desktop/win-x64/", "desktop/windows-x64/",
+                  "desktop/release/", "desktop/releases/"]
+          files = ["manifest.json", "release.json", "releases.json", "index.json", "bundle.json",
+                   "bundles.json", "manifest.ormf", "release.ormf", "latest.json", "version.json",
+                   "desktop.json", "launcher.json", "core.json", "files.json", "ormf.json", ""]
+          urls = []
+          for dirname, filename in itertools.product(dirs, files):
+              urls.append(storage + dirname + filename)
+          api = "https://api.oriononline.net"
+          for path in ["/", "/health", "/version", "/swagger/v1/swagger.json", "/swagger/index.html",
+                       "/Launcher/", "/Launcher/api/version", "/Launcher/version", "/Launcher/manifest",
+                       "/Launcher/release", "/Launcher/health", "/Api/", "/Api/version", "/Api/health"]:
+              urls.append(api + path)
+          print("\n".join(dict.fromkeys(urls)))
+          PY
+          wc -l probe4/urls.txt
+
+      - name: Probe in parallel
+        shell: bash {0}
+        run: |
+          set +e +u
+          check() {
+            url="$1"
+            out=$(curl -sS -L --max-time 12 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" \
+                       -o /tmp/body -w '%{http_code}\t%{content_type}\t%{size_download}' \
+                       -r 0-2047 "$url" 2>/dev/null)
+            code=${out%%$'\t'*}
+            if [ "$code" != "404" ] && [ "$code" != "000" ]; then
+              printf '%s\t%s\n' "$url" "$out"
+              echo "---- body:" >> /dev/null
+              head -c 300 /tmp/body | tr -d '\000' | tr '\n' ' '
+              echo
+            fi
+          }
+          export -f check
+          cat probe4/urls.txt | xargs -P 8 -I{} bash -c 'check "$@"' _ {} > probe4/hits.txt 2>&1
+          echo "== total probed: $(wc -l < probe4/urls.txt)"
+          echo "== hits:"
+          cat probe4/hits.txt | head -200
+
+      - name: Fingerprint API hosts
+        shell: bash {0}
+        run: |
+          set +e +u
+          {
+            for u in "https://api.oriononline.net/" "https://api.oriononline.net/Launcher/" \
+                     "https://api.oriononline.net/Api/" "https://storage.oriononline.net/server/assets/f15659937a8a4bc3b005a032e7e72531.png"; do
+              echo "=== $u"
+              curl -sS -I -L --max-time 15 -A "Mozilla/5.0" "$u" 2>&1 | head -14
+              echo "--- keys (if any):"
+              curl -sS -X OPTIONS -L --max-time 15 -A "Mozilla/5.0" -D - -o /dev/null "$u" 2>&1 | head -10
+            done
+          } > probe4/fingerprint.txt 2>&1
+          cat probe4/fingerprint.txt
+
+      - name: Commit results
+        shell: bash {0}
+        run: |
+          set +e +u
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe4
+          git commit -m "chore: probe release paths [skip ci]"
+          git push origin HEAD:$BRANCH
