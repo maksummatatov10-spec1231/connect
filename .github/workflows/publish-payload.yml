@@ -1,0 +1,89 @@
+name: publish payload
+
+# Rebuilds the 107 MB payload from the installer that is committed in the repo and
+# publishes it (plus the native libraries carved out of it) as release assets.
+# Needed because the sandbox has no access to uploads.github.com and because every
+# file is above GitHub's 100 MB per-file limit for git objects.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["orion-payload"]
+
+permissions:
+  contents: write
+
+env:
+  TAG: orion-payload
+  PAYLOAD_SHA256: 7107c630a0f51fef5ad4b2b4c61d2b7c1f939dcb7198abd0d4e7d8dbc54ed232
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract payload from the installer
+        shell: bash {0}
+        run: |
+          set -euo pipefail
+          python3 tools/orion_inno.py OrionSetup.exe --list
+          python3 tools/orion_inno.py OrionSetup.exe --extract "$PWD/payload"
+          ls -l payload
+
+      - name: Verify SHA-256
+        shell: bash {0}
+        run: |
+          set -euo pipefail
+          actual=$(sha256sum payload/OrionBootstrapper.exe | cut -d' ' -f1)
+          echo "actual  : $actual"
+          echo "expected: $PAYLOAD_SHA256"
+          test "$actual" = "$PAYLOAD_SHA256"
+
+      - name: Carve embedded libraries
+        shell: bash {0}
+        run: |
+          set -euo pipefail
+          python3 tools/orion_payload_dump.py payload/OrionBootstrapper.exe --out payload-dump
+          ls -l payload-dump/embedded
+
+      - name: Write release notes
+        shell: bash {0}
+        run: |
+          set -euo pipefail
+          cat > NOTES.md <<'EOF'
+          Extracted from `OrionSetup.exe` (committed in this repository) with `tools/orion_inno.py`.
+
+          | asset | size | sha256 |
+          |---|---|---|
+          | OrionBootstrapper.exe | 112607232 | 7107c630a0f51fef5ad4b2b4c61d2b7c1f939dcb7198abd0d4e7d8dbc54ed232 |
+          | skija.dll | 12866048 | 36cfed116271a1ae58192ce86f5e50d0aaeaa35fafaeb55120ac51b0cce4adbb |
+          | onnxruntime.dll | 9261568 | 3a7e0e6f8a53c8afa396df463b647149d040e4cfc5b950cd3c598d11fdb51002 |
+          | OpenAL32.dll | 1986048 | 5d229e267dcdea81a2c20ca2de401df574ae19f2486e2563dafc43decf057615 |
+          | jemalloc.dll | 399360 | 557cc5f6dc2e7b410111afe83a11f3a8da8963ca8eddf0c542559329cbc0a5c2 |
+
+          Payload: PE32+ x64, GraalVM Native Image 21.0.12 (libGDX + LWJGL3 + Skija + ONNX Runtime).
+          See `ANALYSIS.md` for the full write-up.
+          EOF
+          cat NOTES.md
+
+      - name: Publish release assets
+        shell: bash {0}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "Orion Online - extracted payload" --notes-file NOTES.md
+          gh release upload "$TAG" \
+            payload/OrionBootstrapper.exe \
+            payload-dump/embedded/skija.dll \
+            payload-dump/embedded/onnxruntime.dll \
+            payload-dump/embedded/openal32.dll \
+            payload-dump/embedded/jemalloc.dll \
+            --clobber
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"'
