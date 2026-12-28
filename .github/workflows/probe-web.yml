@@ -1,0 +1,82 @@
+name: probe web app
+
+# Stage 5: api.oriononline.net serves the game's login web app (ASP.NET/IIS).
+# Mirror its HTML/JS/CSS and grep for API routes — the launcher and the web app
+# usually share a backend, so the real endpoint names tend to leak here.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["probe-web"]
+
+permissions:
+  contents: write
+
+env:
+  BRANCH: arena/fe0cbf64-connect
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Mirror the landing page and its assets
+        shell: bash {0}
+        run: |
+          set +e +u
+          mkdir -p probe5
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+          curl -sS -L --max-time 30 -A "$UA" -o probe5/index.html https://api.oriononline.net/
+          ls -l probe5/index.html
+          # collect same-host assets referenced by the page
+          grep -oE '(src|href)="[^"]+"' probe5/index.html | cut -d'"' -f2 | sort -u > probe5/refs.txt
+          cat probe5/refs.txt
+          i=0
+          while read -r ref; do
+            case "$ref" in
+              http*|//*|mailto*|"#"*|javascript*) continue ;;
+            esac
+            case "$ref" in
+              *.js|*.css|*.json|*.map)
+                i=$((i+1))
+                out="probe5/asset_${i}$(echo "$ref" | sed 's/[^A-Za-z0-9.]/_/g' | tail -c 40)"
+                curl -sS -L --max-time 30 -A "$UA" -o "$out" "https://api.oriononline.net$ref"
+                echo "$ref -> $out ($(stat -c%s "$out" 2>/dev/null) bytes)"
+                ;;
+            esac
+          done < probe5/refs.txt
+
+      - name: Grep for API routes
+        shell: bash {0}
+        run: |
+          set +e +u
+          {
+            echo "== files =="
+            ls -l probe5
+            echo
+            echo "== candidate routes =="
+            grep -rhoE '"/(Api|Launcher|api|launcher)/[A-Za-z0-9_/{}.$:-]*"' probe5 2>/dev/null | sort -u | head -80
+            echo
+            echo "== fetch/ajax/url literals =="
+            grep -rhoE "(url|fetch|ajax|href|action)\s*[:=]\s*['\"][^'\"]{3,120}['\"]" probe5 2>/dev/null | sort -u | head -80
+            echo
+            echo "== any /Api/ or /Launcher/ mentions =="
+            grep -rhoE '.{0,40}(/Api/|/Launcher/).{0,60}' probe5 2>/dev/null | sort -u | head -60
+            echo
+            echo "== login page text (first 60 lines) =="
+            head -60 probe5/index.html
+          } > probe5/routes.txt 2>&1
+          cat probe5/routes.txt
+
+      - name: Commit results
+        shell: bash {0}
+        run: |
+          set +e +u
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe5
+          git commit -m "chore: mirror web app assets [skip ci]"
+          git push origin HEAD:$BRANCH
