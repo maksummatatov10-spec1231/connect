@@ -29,8 +29,9 @@ jobs:
           fetch-depth: 0
 
       - name: Download from Google Drive (diagnostic, never fails the job)
+        shell: bash {0}
         run: |
-          set -uo pipefail
+          set +e +u
           { 
           echo "== date =="; date -u
           echo "== python =="; python3 -V
@@ -71,8 +72,9 @@ jobs:
 
       - name: Sanity check
         id: check
+        shell: bash {0}
         run: |
-          set -uo pipefail
+          set +e +u
           if [ -f OrionSetup.exe ] && head -c 2 OrionSetup.exe | grep -q MZ && [ "$(stat -c%s OrionSetup.exe)" -gt 1000000 ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
             sha256sum OrionSetup.exe >> fetch-diag.txt
@@ -83,8 +85,9 @@ jobs:
           fi
 
       - name: Commit diagnostics and (if valid) the binary
+        shell: bash {0}
         run: |
-          set -uo pipefail
+          set +e +u
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f fetch-diag.txt
