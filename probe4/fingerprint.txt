@@ -1,0 +1,71 @@
+=== https://api.oriononline.net/
+HTTP/2 200 
+alt-svc: h3=":443"; ma=2592000
+content-type: text/html; charset=utf-8
+date: Mon, 28 Dec 2026 01:26:53 GMT
+server: Microsoft-IIS/10.0
+via: 1.1 Caddy
+x-powered-by: ASP.NET
+
+--- keys (if any):
+HTTP/2 200 
+alt-svc: h3=":443"; ma=2592000
+content-type: text/html; charset=utf-8
+date: Mon, 28 Dec 2026 01:26:53 GMT
+server: Microsoft-IIS/10.0
+via: 1.1 Caddy
+x-powered-by: ASP.NET
+
+=== https://api.oriononline.net/Launcher/
+HTTP/2 404 
+alt-svc: h3=":443"; ma=2592000
+date: Mon, 28 Dec 2026 01:26:54 GMT
+server: Microsoft-IIS/10.0
+via: 1.1 Caddy
+x-powered-by: ASP.NET
+
+--- keys (if any):
+HTTP/2 404 
+alt-svc: h3=":443"; ma=2592000
+date: Mon, 28 Dec 2026 01:26:54 GMT
+server: Microsoft-IIS/10.0
+via: 1.1 Caddy
+x-powered-by: ASP.NET
+
+=== https://api.oriononline.net/Api/
+HTTP/2 404 
+alt-svc: h3=":443"; ma=2592000
+date: Mon, 28 Dec 2026 01:26:54 GMT
+server: Microsoft-IIS/10.0
+via: 1.1 Caddy
+x-powered-by: ASP.NET
+
+--- keys (if any):
+HTTP/2 404 
+alt-svc: h3=":443"; ma=2592000
+date: Mon, 28 Dec 2026 01:26:55 GMT
+server: Microsoft-IIS/10.0
+via: 1.1 Caddy
+x-powered-by: ASP.NET
+
+=== https://storage.oriononline.net/server/assets/f15659937a8a4bc3b005a032e7e72531.png
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":443"; ma=2592000
+content-type: image/png
+date: Mon, 28 Dec 2026 01:26:55 GMT
+etag: "6b298bf0-c6d"
+last-modified: Mon, 21 Dec 2026 20:28:32 GMT
+server: nginx/1.28.0
+via: 1.1 Caddy
+content-length: 3181
+
+--- keys (if any):
+HTTP/2 405 
+alt-svc: h3=":443"; ma=2592000
+content-type: text/html
+date: Mon, 28 Dec 2026 01:26:56 GMT
+server: nginx/1.28.0
+via: 1.1 Caddy
+content-length: 157
+
