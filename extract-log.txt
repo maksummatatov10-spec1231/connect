@@ -21,3 +21,25 @@ head: cannot open 'extraction/inventory.tsv' for reading: No such file or direct
 == archive for backup ==
 -rw-r--r-- 1 runner runner 20 Dec 28 00:43 /tmp/orion-extracted.tar.gz
 https://github.com/maksummatatov10-spec1231/connect/releases/tag/orion-extracted
+== version ==
+/home/runner/work/_temp/61d4adfd-524c-43b4-b47c-f871a67df001.sh: line 6: /tmp/ie/build/innoextract: No such file or directory
+== list ==
+list exit=127
+/home/runner/work/_temp/61d4adfd-524c-43b4-b47c-f871a67df001.sh: line 8: /tmp/ie/build/innoextract: No such file or directory
+== extract ==
+extract exit=127
+/home/runner/work/_temp/61d4adfd-524c-43b4-b47c-f871a67df001.sh: line 13: /tmp/ie/build/innoextract: No such file or directory
+== tree ==
+find: ‘/tmp/out’: No such file or directory
+total files: 0
+du: cannot access '/tmp/out': No such file or directory
+total bytes: 
+find: ‘/tmp/out’: No such file or directory
+/home/runner/work/_temp/61d4adfd-524c-43b4-b47c-f871a67df001.sh: line 20: cd: /tmp/out: No such file or directory
+head: cannot open 'extraction/inventory.tsv' for reading: No such file or directory
+== extensions ==
+/home/runner/work/_temp/61d4adfd-524c-43b4-b47c-f871a67df001.sh: line 23: cd: /tmp/out: No such file or directory
+== file types (top) ==
+/home/runner/work/_temp/61d4adfd-524c-43b4-b47c-f871a67df001.sh: line 25: cd: /tmp/out: No such file or directory
+== archive for backup ==
+-rw-r--r-- 1 runner runner 20 Dec 28 00:45 /tmp/orion-extracted.tar.gz
