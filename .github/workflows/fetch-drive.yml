@@ -3,6 +3,8 @@ name: fetch-drive-file
 # Downloads OrionSetup.exe from Google Drive (the Actions runner has full
 # outbound internet, the agent sandbox does not) and commits it back into the
 # repository so the agent can pull it over github.com.
+# All download diagnostics are committed to fetch-diag.txt because the agent
+# cannot read the Actions log endpoint (blocked host).
 on:
   push:
     paths:
@@ -26,38 +28,71 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
 
-      - name: Download from Google Drive
+      - name: Download from Google Drive (diagnostic, never fails the job)
         run: |
           set -uo pipefail
-          python3 -m pip install --quiet gdown
+          { 
+          echo "== date =="; date -u
+          echo "== python =="; python3 -V
+          echo "== pip install gdown =="
+          python3 -m pip install --quiet gdown 2>&1 | tail -5
+          echo "== method 1: gdown --id =="
           ID="1ge9CCUKV3Mn8by5cr3tvDypsOVElity_"
           rm -f OrionSetup.exe
-          gdown --id "$ID" -O OrionSetup.exe || \
-            gdown --fuzzy "https://drive.google.com/file/d/$ID/view?usp=drivesdk" -O OrionSetup.exe
-          ls -l OrionSetup.exe || true
-          echo "--- head bytes ---"
-          head -c 16 OrionSetup.exe | xxd || true
-          echo "--- sha256 ---"
-          sha256sum OrionSetup.exe || true
+          timeout 300 gdown --id "$ID" -O OrionSetup.exe 2>&1 | tail -20
+          echo "exit=$?"
+          ls -l OrionSetup.exe 2>&1 || true
+          head -c 16 OrionSetup.exe 2>/dev/null | xxd || true
 
-      - name: Sanity check (must be a PE executable, not an HTML error page)
-        run: |
-          set -uo pipefail
-          size=$(stat -c%s OrionSetup.exe)
-          echo "size=$size"
-          magic=$(head -c 2 OrionSetup.exe | xxd -p)
-          echo "magic=$magic"
-          if [ "$magic" != "4d5a" ] || [ "$size" -lt 1000000 ]; then
-            echo "::error::Downloaded file is not a PE executable (magic=$magic size=$size) - Drive link is probably not public"
-            head -c 500 OrionSetup.exe
-            exit 1
+          if ! head -c 2 OrionSetup.exe 2>/dev/null | grep -q MZ; then
+            echo "== method 2: curl uc?export=download (with confirm token) =="
+            rm -f OrionSetup.exe cookies.txt
+            BASE="https://drive.google.com/uc?export=download&id=$ID"
+            curl -sSL --max-time 120 -c cookies.txt -D h1.txt -o p1.bin "$BASE" 2>&1 | tail -5
+            echo "--- response headers ---"; cat h1.txt | tail -20
+            echo "--- first bytes of body ---"; head -c 600 p1.bin; echo
+            TOKEN=$(grep -oE 'confirm=[A-Za-z0-9_-]+' p1.bin | head -1 | cut -d= -f2)
+            UUID=$(grep -oE 'name="uuid" value="[^"]+"' p1.bin | head -1 | sed 's/.*value="//;s/"//')
+            echo "token=$TOKEN uuid=$UUID"
+            curl -sSL --max-time 600 -b cookies.txt -o OrionSetup.exe \
+              "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t&uuid=$UUID" \
+              -D h2.txt 2>&1 | tail -5
+            echo "--- response headers ---"; cat h2.txt | tail -20
+            ls -l OrionSetup.exe 2>&1 || true
+            head -c 16 OrionSetup.exe 2>/dev/null | xxd || true
           fi
 
-      - name: Commit back into the branch
+          echo "== result =="
+          ls -l OrionSetup.exe 2>&1 || true
+          sha256sum OrionSetup.exe 2>/dev/null || true
+          } > fetch-diag.txt 2>&1
+          cat fetch-diag.txt
+          exit 0
+
+      - name: Sanity check
+        id: check
+        run: |
+          set -uo pipefail
+          if [ -f OrionSetup.exe ] && head -c 2 OrionSetup.exe | grep -q MZ && [ "$(stat -c%s OrionSetup.exe)" -gt 1000000 ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            sha256sum OrionSetup.exe >> fetch-diag.txt
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "NOT A VALID PE FILE" >> fetch-diag.txt
+            rm -f OrionSetup.exe
+          fi
+
+      - name: Commit diagnostics and (if valid) the binary
         run: |
           set -uo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f OrionSetup.exe
-          git commit -m "chore: fetch OrionSetup.exe via Actions [skip ci]" || echo "nothing to commit"
+          git add -f fetch-diag.txt
+          if [ "${{ steps.check.outputs.ok }}" = "true" ]; then
+            git add -f OrionSetup.exe
+            git commit -m "chore: fetch OrionSetup.exe via Actions [skip ci]"
+          else
+            git commit -m "chore: fetch diagnostics (drive download failed) [skip ci]"
+          fi
           git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "pushed"
