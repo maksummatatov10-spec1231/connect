@@ -43,3 +43,36 @@ head: cannot open 'extraction/inventory.tsv' for reading: No such file or direct
 /home/runner/work/_temp/61d4adfd-524c-43b4-b47c-f871a67df001.sh: line 25: cd: /tmp/out: No such file or directory
 == archive for backup ==
 -rw-r--r-- 1 runner runner 20 Dec 28 00:45 /tmp/orion-extracted.tar.gz
+== version ==
+innoextract 1.10-dev + 6e9e34e
+Extracts installers created by Inno Setup 1.2.10 to 6.3.3
+== list ==
+list exit=2
+Warning: Unexpected setup loader revision: 2
+Warning: Setup loader checksum mismatch!
+Could not determine setup data version!
+If you are sure the setup file is not corrupted, consider 
+filing a bug report at https://innoextract.constexpr.org/issues
+Done with 1 error and 2 warnings.
+== extract ==
+extract exit=2
+Warning: Unexpected setup loader revision: 2
+Warning: Setup loader checksum mismatch!
+Could not determine setup data version!
+If you are sure the setup file is not corrupted, consider 
+filing a bug report at https://innoextract.constexpr.org/issues
+Done with 1 error and 2 warnings.
+== tree ==
+find: ‘/tmp/out’: No such file or directory
+total files: 0
+du: cannot access '/tmp/out': No such file or directory
+total bytes: 
+find: ‘/tmp/out’: No such file or directory
+/home/runner/work/_temp/58ea7204-ec26-44db-80e6-0acfe523971c.sh: line 20: cd: /tmp/out: No such file or directory
+head: cannot open 'extraction/inventory.tsv' for reading: No such file or directory
+== extensions ==
+/home/runner/work/_temp/58ea7204-ec26-44db-80e6-0acfe523971c.sh: line 23: cd: /tmp/out: No such file or directory
+== file types (top) ==
+/home/runner/work/_temp/58ea7204-ec26-44db-80e6-0acfe523971c.sh: line 25: cd: /tmp/out: No such file or directory
+== archive for backup ==
+-rw-r--r-- 1 runner runner 20 Dec 28 00:46 /tmp/orion-extracted.tar.gz
