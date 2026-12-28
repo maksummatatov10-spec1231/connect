@@ -1,0 +1,52 @@
+== files ==
+total 12
+-rw-r--r-- 1 runner runner 1120 Dec 28 01:28 index.html
+-rw-r--r-- 1 runner runner   36 Dec 28 01:28 refs.txt
+-rw-r--r-- 1 runner runner   12 Dec 28 01:28 routes.txt
+
+== candidate routes ==
+
+== fetch/ajax/url literals ==
+action="/Home/Login"
+href="/Content/Main.css?v=1798335976000"
+
+== any /Api/ or /Launcher/ mentions ==
+== any /Api/ or /Launcher/ mentions ==
+
+== login page text (first 60 lines) ==
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>&#x412;&#x445;&#x43E;&#x434; | Orion</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/Content/Main.css?v=1798335976000"/>
+</head>
+<body>
+    <div id="main" class="standalone-layout">
+
+        <div id="workspace">
+            <main id="content" class="content-standalone">
+                
+<div class="login-shell">
+    <div class="login-logo">
+        <a href="/"><span class="first-letter">O</span>rion</a>
+    </div>
+
+    <form action="/Home/Login" method="post" class="login-form">
+        <label for="p">Авторизация</label>
+        <input name="p" type="text" autocomplete="off" />
+        <input type="submit" id="enter-button" value="Войти" class="button" />
+    </form>
+</div>
+
+            </main>
+
+            <footer id="footer">
+                <div class="footer-credit">by Designed</div>
+                <div>© 2013 X-rus. © 2023 ALEKSKART.</div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
