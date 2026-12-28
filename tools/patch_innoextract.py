@@ -129,11 +129,88 @@ def patch_loader_offsets(root: pathlib.Path) -> bool:
     return True
 
 
+def patch_info_encryption_header(root: pathlib.Path) -> bool:
+    """Skip the SetupEncryptionHeader written between the version string and
+    the first compressed block in Inno Setup 6.5+.
+
+    issrc 6.7.0 Compiler.SetupCompiler.pas writes, at Offset0:
+        SetupID (64 bytes)
+        CRC32(SetupEncryptionHeader) (Int32)
+        SetupEncryptionHeader (49 bytes: EncryptionUse:u8, KDFSalt:16,
+                               KDFIterations:i32, BaseNonce:24, PasswordTest:i32)
+        <compressed block reader starts here>
+    """
+    path = root / "src" / "setup" / "info.cpp"
+    src = path.read_text()
+    marker = "void info::load(std::istream & is, entry_types entries, util::codepage_id force_codepage) {"
+    if marker not in src:
+        print("info: ERROR anchor not found in", path)
+        return False
+    if "SetupEncryptionHeader" in src:
+        print("info: already patched")
+        return True
+    old = marker + "\n\t\n\tversion.load(is);"
+    if old not in src:
+        print("info: ERROR could not find version.load(is) after anchor")
+        return False
+    new = marker + """
+\t
+\tversion.load(is);
+\t
+\t/* Inno Setup 6.5+ stores a 4-byte CRC followed by the 49-byte
+\t   TSetupEncryptionHeader right after the version string. */
+\tif(version.value >= INNO_VERSION(6, 5, 0)) {
+\t\tis.seekg(4 + 49, std::ios_base::cur);
+\t}"""
+    path.write_text(src.replace(old, new))
+    print("info: patched to skip SetupEncryptionHeader")
+    return True
+
+
+def patch_block_header_int64(root: pathlib.Path) -> bool:
+    """Inno Setup 6.5+ widened TCompressedBlockHeader.StoredSize to Int64.
+
+    issrc 6.7.0 Compression.Base.pas:
+        TCompressedBlockHeader = packed record
+            StoredSize: Int64;
+            Compressed: Boolean;
+        end;
+    so the block header is CRC32(4) + StoredSize(8) + Compressed(1).
+    """
+    path = root / "src" / "stream" / "block.cpp"
+    src = path.read_text()
+    old = """\tif(version >= INNO_VERSION(4, 0, 9)) {
+\t\t
+\t\tstored_size = actual_checksum.load<boost::uint32_t>(base);"""
+    new = """\tif(version >= INNO_VERSION(6, 5, 0)) {
+\t\t
+\t\t/* Int64 StoredSize (issrc 6.7.0 Compression.Base.pas) */
+\t\tboost::uint64_t stored64 = actual_checksum.load<boost::uint64_t>(base);
+\t\tboost::uint8_t compressed = actual_checksum.load<boost::uint8_t>(base);
+\t\tstored_size = static_cast<boost::uint32_t>(stored64);
+\t\tcompression = compressed ? LZMA1 : Stored;
+\t\t
+\t} else if(version >= INNO_VERSION(4, 0, 9)) {
+\t\t
+\t\tstored_size = actual_checksum.load<boost::uint32_t>(base);"""
+    if new.split("\n")[0] in src and "Int64 StoredSize" in src:
+        print("block: already patched")
+        return True
+    if old not in src:
+        print("block: ERROR anchor not found in", path)
+        return False
+    path.write_text(src.replace(old, new, 1))
+    print("block: patched for Int64 block header size")
+    return True
+
+
 def main() -> int:
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     ok = patch_versions(root)
     patch_cmake(root)
     ok = patch_loader_offsets(root) and ok
+    ok = patch_info_encryption_header(root) and ok
+    ok = patch_block_header_int64(root) and ok
     return 0 if ok else 1
 
 
