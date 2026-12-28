@@ -45,8 +45,18 @@ jobs:
           python3 "$GITHUB_WORKSPACE/tools/patch_innoextract.py" src/setup/version.cpp
           grep -n "Inno Setup Setup Data (6.7.0)" src/setup/version.cpp
           echo "== cmake =="
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_STATIC_LIBS=OFF > /tmp/cmake.log 2>&1
-          echo "cmake exit=$?"
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_STATIC_LIBS=OFF \
+                -DBoost_NO_BOOST_CMAKE=ON > /tmp/cmake.log 2>&1
+          rc=$?
+          echo "cmake exit=$rc"
+          if [ "$rc" -ne 0 ]; then
+            echo "== retry with Boost_NO_SYSTEM_PATHS =="
+            rm -rf build
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_STATIC_LIBS=OFF \
+                  -DBoost_NO_BOOST_CMAKE=ON -DBoost_NO_SYSTEM_PATHS=ON \
+                  -DBOOST_ROOT=/usr > /tmp/cmake.log 2>&1
+            echo "cmake retry exit=$?"
+          fi
           tail -30 /tmp/cmake.log
           cmake --build build -j"$(nproc)" > /tmp/build.log 2>&1
           echo "build exit=$?"
