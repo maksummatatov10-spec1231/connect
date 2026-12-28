@@ -1,0 +1,45 @@
+=== bootstrapper : http://c981f59e4bc4c96c4da3afc815240e21@217.119.129.209:11491/49960099
+--- headers ---
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+X-Request-Id: 7f11a7a5
+Date: Mon, 28 Dec 2026 01:25:02 GMT
+Content-Length: 19
+
+--- first 2 KiB ---
+-rw-r--r-- 1 runner runner 19 Dec 28 01:25 probe3/bootstrapper.head
+probe3/bootstrapper.head: ASCII text
+00000000: 3430 3420 7061 6765 206e 6f74 2066 6f75  404 page not fou
+00000010: 6e64 0a                                  nd.
+--- total size: unknown
+=== launcher : http://df4c68312b3130c9d65cf9c959ca1a9c@217.119.129.209:11491/720599626
+--- headers ---
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+X-Request-Id: 34e929b8
+Date: Mon, 28 Dec 2026 01:25:02 GMT
+Content-Length: 19
+
+--- first 2 KiB ---
+-rw-r--r-- 1 runner runner 19 Dec 28 01:25 probe3/launcher.head
+probe3/launcher.head: ASCII text
+00000000: 3430 3420 7061 6765 206e 6f74 2066 6f75  404 page not fou
+00000010: 6e64 0a                                  nd.
+--- total size: unknown
+=== game : http://52a511a0c13c7feb744bdab19e27f83d@217.119.129.209:11491/899436655
+--- headers ---
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+X-Request-Id: 3bbd00b9
+Date: Mon, 28 Dec 2026 01:25:03 GMT
+Content-Length: 19
+
+--- first 2 KiB ---
+-rw-r--r-- 1 runner runner 19 Dec 28 01:25 probe3/game.head
+probe3/game.head: ASCII text
+00000000: 3430 3420 7061 6765 206e 6f74 2066 6f75  404 page not fou
+00000010: 6e64 0a                                  nd.
+--- total size: unknown
