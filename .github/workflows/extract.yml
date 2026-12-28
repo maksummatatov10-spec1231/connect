@@ -3,11 +3,12 @@ name: unpack-inno
 # Builds innoextract (patched to accept Inno Setup 6.5/6.6/6.7 data),
 # lists and extracts OrionSetup.exe, and commits the inventory back into the
 # repo. The agent cannot read the Actions log endpoint, so everything is also
-# written to extraction/ inside the repository.
+# written to extraction/ and *-log.txt inside the repository.
 on:
   push:
     paths:
       - '.github/workflows/extract.yml'
+      - 'tools/patch_innoextract.py'
   workflow_dispatch:
 
 permissions:
@@ -39,28 +40,16 @@ jobs:
           rm -rf /tmp/ie
           git clone --depth 1 -q https://github.com/dscharrer/innoextract /tmp/ie || exit 1
           cd /tmp/ie || exit 1
-          grep -n "6, 4,  0, 1" src/setup/version.cpp
-          python3 - <<'PY'
-import pathlib
-p = pathlib.Path('src/setup/version.cpp')
-s = p.read_text()
-anchor = 'INNO_VERSION_EXT(6, 4,  0, 1), version::Unicode },'
-extra = ''
-for (v, a, b, c) in [("6.5.0", 6, 5, 0), ("6.6.0", 6, 6, 0), ("6.7.0", 6, 7, 0)]:
-    extra += '\n\t{ "Inno Setup Setup Data (%s)", INNO_VERSION_EXT(%d, %d, %d, 0), version::Unicode },' % (v, a, b, c)
-if anchor in s:
-    s = s.replace(anchor, anchor + extra)
-    p.write_text(s)
-    print("patched version table")
-else:
-    print("ANCHOR NOT FOUND")
-PY
-          grep -n "6, 7,  0, 0" src/setup/version.cpp
+          echo "== patch =="
+          python3 "$GITHUB_WORKSPACE/tools/patch_innoextract.py" src/setup/version.cpp
+          grep -n "Inno Setup Setup Data (6.7.0)" src/setup/version.cpp
           echo "== cmake =="
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_STATIC_LIBS=OFF > /tmp/cmake.log 2>&1
-          echo "cmake exit=$?"; tail -30 /tmp/cmake.log
+          echo "cmake exit=$?"
+          tail -30 /tmp/cmake.log
           cmake --build build -j"$(nproc)" > /tmp/build.log 2>&1
-          echo "build exit=$?"; tail -40 /tmp/build.log
+          echo "build exit=$?"
+          tail -40 /tmp/build.log
           ./build/innoextract --version
 
       - name: List and extract
@@ -71,20 +60,20 @@ PY
           IE=/tmp/ie/build/innoextract
           mkdir -p extraction
           echo "== version =="
-          $IE --version
+          "$IE" --version
           echo "== list =="
-          $IE --list --no-warn-unused OrionSetup.exe > extraction/list.txt 2>&1
+          "$IE" --list --no-warn-unused OrionSetup.exe > extraction/list.txt 2>&1
           echo "list exit=$?"
-          head -60 extraction/list.txt
+          head -80 extraction/list.txt
           echo "== extract =="
           rm -rf /tmp/out
-          $IE --extract --output-dir /tmp/out --no-warn-unused --progress=no OrionSetup.exe > extraction/extract.txt 2>&1
+          "$IE" --extract --output-dir /tmp/out --no-warn-unused --progress=no OrionSetup.exe > extraction/extract.txt 2>&1
           echo "extract exit=$?"
           tail -40 extraction/extract.txt
           echo "== tree =="
-          find /tmp/out -type f | head -50
           echo "total files: $(find /tmp/out -type f | wc -l)"
           echo "total bytes: $(du -sb /tmp/out | cut -f1)"
+          find /tmp/out -maxdepth 2 | head -40
           ( cd /tmp/out && find . -type f -printf '%s\t%p\n' | sort -k2 > "$GITHUB_WORKSPACE/extraction/inventory.tsv" )
           head -40 extraction/inventory.tsv
           echo "== extensions =="
@@ -97,6 +86,8 @@ PY
 
       - name: Upload extracted tree as release asset
         shell: bash {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set +e +u
           exec > >(tee -a extract-log.txt) 2>&1
@@ -108,8 +99,6 @@ PY
             gh release upload orion-extracted orion-extracted.tar.gz --clobber 2>&1 | tail -5
             rm -f orion-extracted.tar.gz
           fi
-        env:
-          GH_TOKEN: ${{ github.token }}
 
       - name: Commit logs and inventory
         shell: bash {0}
