@@ -1,0 +1,331 @@
+{
+ "file": "OrionBootstrapper.exe",
+ "size": 112607232,
+ "sha256": "7107c630a0f51fef5ad4b2b4c61d2b7c1f939dcb7198abd0d4e7d8dbc54ed232",
+ "machine": "0x8664",
+ "timestamp": "2026-12-26T12:37:22+00:00",
+ "sections": [
+  {
+   "name": ".text",
+   "va": "0x1000",
+   "vsize": "0x23e0b54",
+   "raw": "0x23e1000",
+   "ptr": "0x1000"
+  },
+  {
+   "name": ".rdata",
+   "va": "0x23e2000",
+   "vsize": "0xcac0",
+   "raw": "0xd000",
+   "ptr": "0x23e2000"
+  },
+  {
+   "name": ".data",
+   "va": "0x23ef000",
+   "vsize": "0x27f0",
+   "raw": "0x2000",
+   "ptr": "0x23ef000"
+  },
+  {
+   "name": ".pdata",
+   "va": "0x23f2000",
+   "vsize": "0x1590",
+   "raw": "0x2000",
+   "ptr": "0x23f1000"
+  },
+  {
+   "name": ".rodata",
+   "va": "0x23f4000",
+   "vsize": "0x53f8",
+   "raw": "0x6000",
+   "ptr": "0x23f3000"
+  },
+  {
+   "name": ".svm_hea",
+   "va": "0x23fa000",
+   "vsize": "0x4720000",
+   "raw": "0x4720000",
+   "ptr": "0x23f9000"
+  },
+  {
+   "name": ".rsrc",
+   "va": "0x6b1a000",
+   "vsize": "0x20438",
+   "raw": "0x21000",
+   "ptr": "0x6b19000"
+  },
+  {
+   "name": ".reloc",
+   "va": "0x6b3b000",
+   "vsize": "0x29aec",
+   "raw": "0x2a000",
+   "ptr": "0x6b3a000"
+  }
+ ],
+ "data_directories": {
+  "0": [
+   "0x23eb730",
+   "0xc88"
+  ],
+  "1": [
+   "0x23ec3b8",
+   "0x1e0"
+  ],
+  "2": [
+   "0x6b1a000",
+   "0x20438"
+  ],
+  "3": [
+   "0x23f2000",
+   "0x1590"
+  ],
+  "5": [
+   "0x6b3b000",
+   "0x29aec"
+  ],
+  "6": [
+   "0x23e9d90",
+   "0x1c"
+  ],
+  "10": [
+   "0x23e9c50",
+   "0x140"
+  ],
+  "12": [
+   "0x23e2000",
+   "0xb78"
+  ]
+ },
+ "resource_types": {
+  "3": 7,
+  "14": 1,
+  "24": 1
+ },
+ "manifest": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\"><assemblyIdentity type=\"win32\" name=\"Orion.Desktop\" version=\"1.0.0.0\"></assemblyIdentity><trustInfo xmlns=\"urn:schemas-microsoft-com:asm.v3\"><security><requestedPrivileges><requestedExecutionLevel level=\"asInvoker\" uiAccess=\"false\"></requestedExecutionLevel></requestedPrivileges></security></trustInfo><application xmlns=\"urn:schemas-microsoft-com:asm.v3\"><windowsSettings><activeCodePage xmlns=\"http://schemas.microsoft.com/SMI/2019/WindowsSettings\">UTF-8</activeCodePage></windowsSettings></application></assembly>",
+ "signed": false,
+ "graalvm": {
+  "com.oracle.svm": 2036,
+  "org.graalvm": 714,
+  "svm_heap_section": true
+ },
+ "embedded_pe": [
+  {
+   "offset": 65423008,
+   "size": 12866048,
+   "sections": [
+    ".text",
+    ".rdata",
+    ".data",
+    ".pdata",
+    "_RDATA",
+    ".fptable",
+    ".rsrc",
+    ".reloc"
+   ],
+   "timestamp": "2026-06-16T17:08:42+00:00",
+   "machine": 34404,
+   "sha256": "36cfed116271a1ae58192ce86f5e50d0aaeaa35fafaeb55120ac51b0cce4adbb",
+   "dll_name": "skija.dll",
+   "exports": {
+    "functions": 1030,
+    "names": 1030
+   },
+   "path": "analysis/payload/embedded/skija.dll"
+  },
+  {
+   "offset": 88757408,
+   "size": 1986048,
+   "sections": [
+    ".text",
+    ".rdata",
+    ".data",
+    ".pdata",
+    ".fptable",
+    ".rsrc",
+    ".reloc"
+   ],
+   "timestamp": "2026-02-03T11:11:16+00:00",
+   "machine": 34404,
+   "sha256": "5d229e267dcdea81a2c20ca2de401df574ae19f2486e2563dafc43decf057615",
+   "dll_name": "OpenAL32.dll",
+   "exports": {
+    "functions": 176,
+    "names": 176
+   },
+   "path": "analysis/payload/embedded/openal32.dll"
+  },
+  {
+   "offset": 90743528,
+   "size": 399360,
+   "sections": [
+    ".text",
+    ".rdata",
+    ".data",
+    ".pdata",
+    ".fptable",
+    ".reloc"
+   ],
+   "timestamp": "2026-01-27T22:02:10+00:00",
+   "machine": 34404,
+   "sha256": "557cc5f6dc2e7b410111afe83a11f3a8da8963ca8eddf0c542559329cbc0a5c2",
+   "dll_name": "jemalloc.dll",
+   "exports": {
+    "functions": 25,
+    "names": 25
+   },
+   "path": "analysis/payload/embedded/jemalloc.dll"
+  },
+  {
+   "offset": 92195888,
+   "size": 9261568,
+   "sections": [
+    ".text",
+    ".rdata",
+    ".data",
+    ".pdata",
+    "_RDATA",
+    ".rsrc",
+    ".reloc"
+   ],
+   "timestamp": "2023-02-09T18:42:23+00:00",
+   "machine": 34404,
+   "sha256": "3a7e0e6f8a53c8afa396df463b647149d040e4cfc5b950cd3c598d11fdb51002",
+   "dll_name": "onnxruntime.dll",
+   "exports": {
+    "functions": 2,
+    "names": 2
+   },
+   "path": "analysis/payload/embedded/onnxruntime.dll"
+  }
+ ],
+ "images": [
+  {
+   "offset": 38745592,
+   "width": 176,
+   "height": 72,
+   "size": 22874,
+   "path": "analysis/payload/images/img_024f35f8_176x72.png",
+   "sha256": "fe29d742ffe05e9d5fcc48adf46dd874ac8ffb0a6ab6d62f5b156b2912bbe989"
+  },
+  {
+   "offset": 40785832,
+   "width": 470,
+   "height": 200,
+   "size": 48283,
+   "path": "analysis/payload/images/img_026e57a8_470x200.png",
+   "sha256": "115d5ddb80c5502e70563a7cf4e1975f1632591502bc3f2aa2c8abab6faa8890"
+  },
+  {
+   "offset": 40864512,
+   "width": 392,
+   "height": 8,
+   "size": 1228,
+   "path": "analysis/payload/images/img_026f8b00_392x8.png",
+   "sha256": "1900ea265b1feadaa0f4c95772f8f720b45d941ac614b21995c2c3f5ddc3d37d"
+  },
+  {
+   "offset": 41599208,
+   "width": 128,
+   "height": 128,
+   "size": 27042,
+   "path": "analysis/payload/images/img_027ac0e8_128x128.png",
+   "sha256": "b89bde771cb7dec7906ff93b1c64cbc91e2a057a3f55bb714fdd1090c5a11b20"
+  },
+  {
+   "offset": 41815768,
+   "width": 160,
+   "height": 104,
+   "size": 20929,
+   "path": "analysis/payload/images/img_027e0ed8_160x104.png",
+   "sha256": "9f8d909ef1eca6c1305a46098948226b8ca6c651b16e92ec026674bc0d5993be"
+  },
+  {
+   "offset": 42019232,
+   "width": 160,
+   "height": 104,
+   "size": 14124,
+   "path": "analysis/payload/images/img_028129a0_160x104.png",
+   "sha256": "34c2d35aaf34af4b80713396074fb64724e570d51eece35bcb8e0980e965e4ca"
+  },
+  {
+   "offset": 42108552,
+   "width": 256,
+   "height": 128,
+   "size": 10270,
+   "path": "analysis/payload/images/img_02828688_256x128.png",
+   "sha256": "de786e458bffb8e519f432d87c3f8e2e2c94ff2ac75773afff8fbc374653e729"
+  },
+  {
+   "offset": 42137952,
+   "width": 64,
+   "height": 64,
+   "size": 9133,
+   "path": "analysis/payload/images/img_0282f960_64x64.png",
+   "sha256": "12c6340a11bcf6ed747c2510847102571214d510aa432ea532d6d6a65620cd89"
+  },
+  {
+   "offset": 42268008,
+   "width": 162,
+   "height": 36,
+   "size": 4577,
+   "path": "analysis/payload/images/img_0284f568_162x36.png",
+   "sha256": "7fe26d941873022fc6ad195fbd004c8a6a063caf29f95bbc6e8632df4052ab94"
+  },
+  {
+   "offset": 42336264,
+   "width": 32,
+   "height": 32,
+   "size": 2869,
+   "path": "analysis/payload/images/img_02860008_32x32.png",
+   "sha256": "348b12b57188678eb1ac9a93cdb2e9660b2155db1f93baea5d65dd7b9eb91ccf"
+  },
+  {
+   "offset": 42390752,
+   "width": 392,
+   "height": 8,
+   "size": 1567,
+   "path": "analysis/payload/images/img_0286d4e0_392x8.png",
+   "sha256": "9731fe87100c51b5f0af834b25dfc8f29f04b41f4b58ff4fb4d5643a308f7850"
+  },
+  {
+   "offset": 42417856,
+   "width": 16,
+   "height": 16,
+   "size": 961,
+   "path": "analysis/payload/images/img_02873ec0_16x16.png",
+   "sha256": "cf6cc76a200ebcceb9ed7bf214d2c6701a74cbb295c2abfdea2b410efe9506e6"
+  },
+  {
+   "offset": 42452752,
+   "width": 390,
+   "height": 6,
+   "size": 275,
+   "path": "analysis/payload/images/img_0287c710_390x6.png",
+   "sha256": "2f2b78f10e1b64e7f3d0b579f75cfa4ebff54a07340c74211fe83d06368b2db7"
+  },
+  {
+   "offset": 112301528,
+   "width": 24,
+   "height": 24,
+   "size": 1769,
+   "path": "analysis/payload/images/img_06b195d8_24x24.png",
+   "sha256": "9f6f742d5312d328b5e31f8d69179c66fd80e8a91caca6af03068481f321aad0"
+  },
+  {
+   "offset": 112306176,
+   "width": 48,
+   "height": 48,
+   "size": 5688,
+   "path": "analysis/payload/images/img_06b1a800_48x48.png",
+   "sha256": "1764d5886550da04b9b8c7ce1d3f2f9d726af05678a5c5183a08c992d932a03e"
+  },
+  {
+   "offset": 112348048,
+   "width": 256,
+   "height": 256,
+   "size": 83370,
+   "path": "analysis/payload/images/img_06b24b90_256x256.png",
+   "sha256": "731f0b64b2bdcbe534990a2e0282ae849c8532b0e1d7590b7440d943568adfe5"
+  }
+ ]
+}
