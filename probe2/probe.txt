@@ -1,0 +1,480 @@
+### https://storage.oriononline.net/server
+    403 text/html 153
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/
+    403 text/html 153
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/robots.txt
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/swagger/v1/swagger.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/swagger/index.html
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/manifest.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/release.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/releases.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/index.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/version
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/versions.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/health
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/desktop
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/desktop/
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/desktop/manifest.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/desktop/release.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/desktop/windows-x64/manifest.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/desktop/win-x64/manifest.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/win-x64/manifest.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/windows-x64/manifest.json
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/launcher
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/game
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/assets/
+    403 text/html 153
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/manifest.ormf
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/desktop/manifest.ormf
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/api/release
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/api/manifest
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/Update
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/update
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://storage.oriononline.net/server/Update/manifest
+    404 text/html 153
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.28.0</center>
+</body>
+</html>
+
+### https://api.oriononline.net/Launcher
+    404  0
+
+### https://api.oriononline.net/Launcher/
+    404  0
+
+### https://api.oriononline.net/Launcher/robots.txt
+    404  0
+
+### https://api.oriononline.net/Launcher/swagger/v1/swagger.json
+    404  0
+
+### https://api.oriononline.net/Launcher/swagger/index.html
+    404  0
+
+### https://api.oriononline.net/Launcher/manifest.json
+    404  0
+
+### https://api.oriononline.net/Launcher/release.json
+    404  0
+
+### https://api.oriononline.net/Launcher/releases.json
+    404  0
+
+### https://api.oriononline.net/Launcher/index.json
+    404  0
+
+### https://api.oriononline.net/Launcher/version
+    404  0
+
+### https://api.oriononline.net/Launcher/versions.json
+    404  0
+
+### https://api.oriononline.net/Launcher/health
+    404  0
+
+### https://api.oriononline.net/Launcher/desktop
+    404  0
+
+### https://api.oriononline.net/Launcher/desktop/
+    404  0
+
+### https://api.oriononline.net/Launcher/desktop/manifest.json
+    404  0
+
+### https://api.oriononline.net/Launcher/desktop/release.json
+    404  0
+
+### https://api.oriononline.net/Launcher/desktop/windows-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Launcher/desktop/win-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Launcher/win-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Launcher/windows-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Launcher/launcher
+    404  0
+
+### https://api.oriononline.net/Launcher/game
+    404  0
+
+### https://api.oriononline.net/Launcher/assets/
+    404  0
+
+### https://api.oriononline.net/Launcher/manifest.ormf
+    404  0
+
+### https://api.oriononline.net/Launcher/desktop/manifest.ormf
+    404  0
+
+### https://api.oriononline.net/Launcher/api/release
+    404  0
+
+### https://api.oriononline.net/Launcher/api/manifest
+    404  0
+
+### https://api.oriononline.net/Launcher/Update
+    404  0
+
+### https://api.oriononline.net/Launcher/update
+    404  0
+
+### https://api.oriononline.net/Launcher/Update/manifest
+    404  0
+
+### https://api.oriononline.net/Api
+    404  0
+
+### https://api.oriononline.net/Api/
+    404  0
+
+### https://api.oriononline.net/Api/robots.txt
+    404  0
+
+### https://api.oriononline.net/Api/swagger/v1/swagger.json
+    404  0
+
+### https://api.oriononline.net/Api/swagger/index.html
+    404  0
+
+### https://api.oriononline.net/Api/manifest.json
+    404  0
+
+### https://api.oriononline.net/Api/release.json
+    404  0
+
+### https://api.oriononline.net/Api/releases.json
+    404  0
+
+### https://api.oriononline.net/Api/index.json
+    404  0
+
+### https://api.oriononline.net/Api/version
+    404  0
+
+### https://api.oriononline.net/Api/versions.json
+    404  0
+
+### https://api.oriononline.net/Api/health
+    404  0
+
+### https://api.oriononline.net/Api/desktop
+    404  0
+
+### https://api.oriononline.net/Api/desktop/
+    404  0
+
+### https://api.oriononline.net/Api/desktop/manifest.json
+    404  0
+
+### https://api.oriononline.net/Api/desktop/release.json
+    404  0
+
+### https://api.oriononline.net/Api/desktop/windows-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Api/desktop/win-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Api/win-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Api/windows-x64/manifest.json
+    404  0
+
+### https://api.oriononline.net/Api/launcher
+    404  0
+
+### https://api.oriononline.net/Api/game
+    404  0
+
+### https://api.oriononline.net/Api/assets/
+    404  0
+
+### https://api.oriononline.net/Api/manifest.ormf
+    404  0
+
+### https://api.oriononline.net/Api/desktop/manifest.ormf
+    404  0
+
+### https://api.oriononline.net/Api/api/release
+    404  0
+
+### https://api.oriononline.net/Api/api/manifest
+    404  0
+
+### https://api.oriononline.net/Api/Update
+    404  0
+
+### https://api.oriononline.net/Api/update
+    404  0
+
+### https://api.oriononline.net/Api/Update/manifest
+    404  0
+
