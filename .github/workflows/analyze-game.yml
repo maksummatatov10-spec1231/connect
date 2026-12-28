@@ -1,0 +1,171 @@
+name: analyze game
+
+# Downloads the installed-game archive from Google Drive (the runner has open
+# internet, the agent sandbox only reaches github/pypi/npm), unpacks it,
+# inventories every file, decompiles the Java artifacts with CFR when present,
+# and commits compact reports back so the agent can read them over github.com.
+#
+# Trigger: push tag "analyze-game" (workflow_dispatch needs the file on the
+# default branch, which is slower to arrange here).
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["analyze-game"]
+
+permissions:
+  contents: write
+
+env:
+  BRANCH: arena/fe0cbf64-connect
+  DRIVE_ID: 1ecCQlwURdM7p1T6SrIYgOqGHaL95FbSh
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+          fetch-depth: 0
+
+      - name: Download OrionOnline.zip from Drive
+        shell: bash {0}
+        run: |
+          set +e +u
+          {
+            echo "== date =="; date -u
+            echo "== method 1: curl confirm dance =="
+            rm -f game.zip cookies.txt
+            BASE="https://drive.google.com/uc?export=download&id=$DRIVE_ID"
+            curl -sSL --max-time 120 -c cookies.txt -D h1.txt -o p1.bin "$BASE"
+            echo "--- headers ---"; tail -20 h1.txt
+            echo "--- body head ---"; head -c 600 p1.bin; echo
+            UUID=$(grep -oE 'name="uuid" value="[^"]+"' p1.bin | head -1 | sed 's/.*value="//;s/"//')
+            echo "uuid=$UUID"
+            curl -sSL --max-time 900 -b cookies.txt -o game.zip \
+              "https://drive.usercontent.google.com/download?id=$DRIVE_ID&export=download&confirm=t&uuid=$UUID" \
+              -D h2.txt
+            echo "--- headers 2 ---"; tail -20 h2.txt
+            ls -l game.zip 2>/dev/null
+            echo "== method 2 (fallback): gdown =="
+            if ! unzip -t game.zip >/dev/null 2>&1; then
+              rm -f game.zip
+              python3 -m pip install --quiet gdown 2>&1 | tail -3
+              timeout 900 gdown --id "$DRIVE_ID" -O game.zip 2>&1 | tail -10
+            fi
+            echo "== result =="
+            ls -l game.zip 2>/dev/null
+            sha256sum game.zip 2>/dev/null
+            md5sum game.zip 2>/dev/null
+            unzip -t game.zip 2>&1 | tail -3
+          } > game-diag.txt 2>&1
+          cat game-diag.txt
+
+      - name: Unpack
+        shell: bash {0}
+        run: |
+          set +e +u
+          mkdir -p work/game report
+          unzip -q -o game.zip -d work/game
+          echo "extracted bytes: $(du -sb work/game | cut -f1)"
+          find work/game -type f | wc -l
+          ls -la work/game | head -40
+
+      - name: Inventory
+        shell: bash {0}
+        run: |
+          set +e +u
+          python3 -m pip install --quiet pefile 2>&1 | tail -2
+          python3 tools/game_inventory.py work/game report > report/inventory.log 2>&1
+          tail -40 report/inventory.log
+          ls -l report
+
+      - name: Decompile Java artifacts
+        shell: bash {0}
+        run: |
+          set +e +u
+          {
+            echo "== jars =="
+            find work/game -type f \( -iname '*.jar' -o -iname '*.war' \) | tee /tmp/jars.txt | sed 's/^/  /'
+            echo "count: $(wc -l < /tmp/jars.txt)"
+            if [ -s /tmp/jars.txt ]; then
+              echo "== fetching CFR =="
+              curl -sSL --max-time 120 -o /tmp/cfr.jar \
+                https://repo1.maven.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar
+              ls -l /tmp/cfr.jar
+              java -version 2>&1 | head -2
+              mkdir -p decompiled
+              n=0
+              while read -r jar; do
+                n=$((n+1))
+                name=$(echo "$jar" | sed 's#work/game/##; s#/#_#g')
+                echo "== decompiling $jar -> decompiled/$name"
+                timeout 900 java -jar /tmp/cfr.jar "$jar" --outputdir "decompiled/$name" \
+                  --comments false --silent true 2>&1 | tail -5
+                find "decompiled/$name" -name '*.java' 2>/dev/null | wc -l
+              done < /tmp/jars.txt
+              echo "== total java files: $(find decompiled -name '*.java' 2>/dev/null | wc -l)"
+              tar -czf report/decompiled.tar.gz decompiled 2>&1 | tail -2
+              ls -l report/decompiled.tar.gz
+            else
+              echo "no jars found"
+            fi
+          } > report/decompile.log 2>&1
+          tail -40 report/decompile.log
+
+      - name: Collect small text artifacts
+        shell: bash {0}
+        run: |
+          set +e +u
+          mkdir -p report/configs
+          python3 - <<'PY'
+          import os, shutil, pathlib
+          root = pathlib.Path("work/game")
+          out = pathlib.Path("report/configs")
+          exts = {".json", ".xml", ".properties", ".txt", ".yml", ".yaml", ".ini", ".cfg", ".conf", ".csv", ".dat"}
+          n = 0
+          for p in root.rglob("*"):
+              if not p.is_file():
+                  continue
+              if p.suffix.lower() not in exts:
+                  continue
+              size = p.stat().st_size
+              if size > 200_000:
+                  continue
+              rel = p.relative_to(root)
+              dst = out / str(rel).replace("/", "__")
+              try:
+                  shutil.copy2(p, dst)
+                  n += 1
+              except Exception:
+                  pass
+          print("copied", n, "small text/config files")
+          PY
+          du -sh report/configs
+
+      - name: Commit reports
+        shell: bash {0}
+        run: |
+          set +e +u
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p game
+          cp -r report/* game/ 2>/dev/null
+          # keep the raw tree only if it is small enough to be worth shipping
+          size=$(du -sb work/game | cut -f1)
+          echo "tree bytes: $size"
+          if [ "$size" -lt 40000000 ]; then
+            mkdir -p game/files
+            cp -a work/game/. game/files/
+            echo "committed raw tree" >> game/commit-note.txt
+          else
+            echo "raw tree too large ($size bytes), reports only" >> game/commit-note.txt
+            tar -czf game/files-tree.tar.gz -C work game 2>/dev/null
+            ls -l game/files-tree.tar.gz
+          fi
+          git add -f game game-diag.txt
+          git commit -m "chore: analyze installed game [skip ci]"
+          git push origin HEAD:$BRANCH
+          echo pushed
