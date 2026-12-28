@@ -42,8 +42,8 @@ jobs:
           git clone --depth 1 -q https://github.com/dscharrer/innoextract /tmp/ie || exit 1
           cd /tmp/ie || exit 1
           echo "== patch =="
-          python3 "$GITHUB_WORKSPACE/tools/patch_innoextract.py" src/setup/version.cpp
-          grep -n "Inno Setup Setup Data (6.7.0)" src/setup/version.cpp
+          python3 "$GITHUB_WORKSPACE/tools/patch_innoextract.py" .
+          grep -n "Inno Setup Setup Data (6.7.0)" src/setup/version.cpp; grep -n -A6 "find_package(Boost REQUIRED" CMakeLists.txt | head -10
           echo "== cmake =="
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_STATIC_LIBS=OFF \
                 -DBoost_NO_BOOST_CMAKE=ON > /tmp/cmake.log 2>&1
