@@ -73,10 +73,17 @@ jobs:
           mkdir -p extraction
           echo "== version =="
           "$IE" --version
+          echo "== info =="
+          "$IE" --info --debug --no-warn-unused OrionSetup.exe > extraction/info.txt 2>&1
+          echo "info exit=$?"
+          tail -40 extraction/info.txt
           echo "== list =="
           "$IE" --list --no-warn-unused OrionSetup.exe > extraction/list.txt 2>&1
           echo "list exit=$?"
           head -80 extraction/list.txt
+          "$IE" --list --debug --no-warn-unused OrionSetup.exe > extraction/list-debug.txt 2>&1
+          echo "list-debug exit=$?"
+
           echo "== extract =="
           rm -rf /tmp/out
           "$IE" --extract --output-dir /tmp/out --no-warn-unused --progress=no OrionSetup.exe > extraction/extract.txt 2>&1

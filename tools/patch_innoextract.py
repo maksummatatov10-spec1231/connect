@@ -65,10 +65,75 @@ def patch_cmake(root: pathlib.Path) -> bool:
     return True
 
 
+def patch_loader_offsets(root: pathlib.Path) -> bool:
+    """Teach innoextract the SetupLdr offset table revision 2 (Inno Setup 6.5+).
+
+    Revision 1 stored 32-bit offsets. Revision 2 (see issrc
+    Projects/Src/Shared.Struct.pas: TSetupLdrOffsetTable) is a 64-byte record:
+
+        ID[12] Version:u32 TotalSize:u64 OffsetEXE:u64 UncompressedSizeEXE:u32
+        CRCEXE:u32 Offset0:i64 Offset1:i64 ReservedPadding:u32 TableCRC:u32
+
+    Offset0 = setup-0.bin (setup headers, i.e. header_offset)
+    Offset1 = setup-1.bin (compressed file data, i.e. data_offset)
+    """
+    path = root / "src" / "loader" / "offsets.cpp"
+    src = path.read_text()
+    if "revision == 2" in src:
+        print("offsets: already patched")
+        return True
+    old = """\t\t} else if(revision != 1) {
+\t\t\tlog_warning << "Unexpected setup loader revision: " << revision;
+\t\t}
+\t}"""
+    if old not in src:
+        print("offsets: ERROR anchor not found in", path)
+        return False
+    new = """\t\t} else if(revision != 1 && revision != 2) {
+\t\t\tlog_warning << "Unexpected setup loader revision: " << revision;
+\t\t}
+\t\tif(revision == 2) {
+\t\t\t/* Inno Setup 6.5+ offset table, see Shared.Struct.pas:TSetupLdrOffsetTable */
+\t\t\tif(is.seekg(std::streamoff(pos) + 16).fail()) {
+\t\t\t\tis.clear();
+\t\t\t\treturn false;
+\t\t\t}
+\t\t\tboost::uint64_t total_size = util::load<boost::uint64_t>(is);
+\t\t\tboost::uint64_t exe_off = util::load<boost::uint64_t>(is);
+\t\t\tboost::uint32_t exe_unc = util::load<boost::uint32_t>(is);
+\t\t\tboost::uint32_t exe_crc = util::load<boost::uint32_t>(is);
+\t\t\tboost::uint64_t hdr_off = util::load<boost::uint64_t>(is);
+\t\t\tboost::uint64_t dat_off = util::load<boost::uint64_t>(is);
+\t\t\tif(is.fail()) {
+\t\t\t\tis.clear();
+\t\t\t\tdebug("could not read revision 2 offset table");
+\t\t\t\treturn false;
+\t\t\t}
+\t\t\texe_offset = static_cast<boost::uint32_t>(exe_off);
+\t\t\texe_uncompressed_size = exe_unc;
+\t\t\texe_compressed_size = 0;
+\t\t\texe_checksum.type = crypto::CRC32;
+\t\t\texe_checksum.crc32 = exe_crc;
+\t\t\theader_offset = static_cast<boost::uint32_t>(hdr_off);
+\t\t\tdata_offset = static_cast<boost::uint32_t>(dat_off);
+\t\t\tmessage_offset = 0;
+\t\t\tdebug("revision 2 offset table: total=" << total_size
+\t\t\t      << " exe=" << print_hex(exe_offset)
+\t\t\t      << " header=" << print_hex(header_offset)
+\t\t\t      << " data=" << print_hex(data_offset));
+\t\t\treturn true;
+\t\t}
+\t}"""
+    path.write_text(src.replace(old, new))
+    print("offsets: patched for SetupLdr offset table revision 2")
+    return True
+
+
 def main() -> int:
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     ok = patch_versions(root)
     patch_cmake(root)
+    ok = patch_loader_offsets(root) and ok
     return 0 if ok else 1
 
 
