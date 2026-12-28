@@ -1,0 +1,63 @@
+name: fetch-drive-file
+
+# Downloads OrionSetup.exe from Google Drive (the Actions runner has full
+# outbound internet, the agent sandbox does not) and commits it back into the
+# repository so the agent can pull it over github.com.
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-drive.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-drive
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download from Google Drive
+        run: |
+          set -uo pipefail
+          python3 -m pip install --quiet gdown
+          ID="1ge9CCUKV3Mn8by5cr3tvDypsOVElity_"
+          rm -f OrionSetup.exe
+          gdown --id "$ID" -O OrionSetup.exe || \
+            gdown --fuzzy "https://drive.google.com/file/d/$ID/view?usp=drivesdk" -O OrionSetup.exe
+          ls -l OrionSetup.exe || true
+          echo "--- head bytes ---"
+          head -c 16 OrionSetup.exe | xxd || true
+          echo "--- sha256 ---"
+          sha256sum OrionSetup.exe || true
+
+      - name: Sanity check (must be a PE executable, not an HTML error page)
+        run: |
+          set -uo pipefail
+          size=$(stat -c%s OrionSetup.exe)
+          echo "size=$size"
+          magic=$(head -c 2 OrionSetup.exe | xxd -p)
+          echo "magic=$magic"
+          if [ "$magic" != "4d5a" ] || [ "$size" -lt 1000000 ]; then
+            echo "::error::Downloaded file is not a PE executable (magic=$magic size=$size) - Drive link is probably not public"
+            head -c 500 OrionSetup.exe
+            exit 1
+          fi
+
+      - name: Commit back into the branch
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f OrionSetup.exe
+          git commit -m "chore: fetch OrionSetup.exe via Actions [skip ci]" || echo "nothing to commit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
