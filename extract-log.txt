@@ -152,3 +152,83 @@ head: cannot open 'extraction/inventory.tsv' for reading: No such file or direct
 /home/runner/work/_temp/05747966-c501-4db3-ba4e-9d48f4170ab9.sh: line 32: cd: /tmp/out: No such file or directory
 == archive for backup ==
 -rw-r--r-- 1 runner runner 20 Dec 28 00:48 /tmp/orion-extracted.tar.gz
+== version ==
+innoextract 1.10-dev + 6e9e34e
+Extracts installers created by Inno Setup 1.2.10 to 6.3.3
+== info ==
+info exit=1
+  --list-checksums              List file checksums
+  -i [ --info ]                 Print information about the installer
+  --list-languages              List languages supported by the installer
+  --gog-game-id                 Determine the installer's GOG.com game ID
+  --show-password               Show password check information
+  --check-password              Abort if the password is incorrect
+  -V [ --data-version ]         Only print the data version
+
+Modifiers:
+  --codepage arg                Encoding for ANSI strings
+  --collisions arg              How to handle duplicate files
+  --default-language arg        Default language for renaming
+  --dump                        Dump contents without converting filenames
+  -L [ --lowercase ]            Convert extracted filenames to lower-case
+  -T [ --timestamps ] arg       Timezone for file times or "local" or "none"
+  -d [ --output-dir ] arg       Extract files into the given directory
+  -P [ --password ] arg         Password for encrypted files
+  --password-file arg           File to load password from
+  -g [ --gog ]                  Extract additional archives from GOG.com 
+                                installers
+  --no-gog-galaxy               Don't re-assemble GOG Galaxy file parts
+  -n [ --no-extract-unknown ]   Don't extract unknown Inno Setup versions
+
+Filters:
+  -m [ --exclude-temp ]         Don't extract temporary files
+  --language arg                Extract only files for this language
+  --language-only               Only extract language-specific files
+  -I [ --include ] arg          Extract only files that match this path
+
+Display options:
+  -q [ --quiet ]                Output less information
+  -s [ --silent ]               Output only error/warning information
+  --no-warn-unused              Don't warn on unused .bin files
+  -c [ --color ] [=arg(=1)]     Enable/disable color output
+  -p [ --progress ] [=arg(=1)]  Enable/disable the progress bar
+
+Extracts installers created by Inno Setup 1.2.10 to 6.3.3
+
+innoextract 1.10-dev + 6e9e34e (C) 2011-2020 Daniel Scharrer <daniel@constexpr.org>
+This is free software with absolutely no warranty.
+== list ==
+list exit=2
+Warning: Unexpected Uninstall Log Mode value: 255
+Warning: Unexpected Auto Boolean value: 31
+Stream error while parsing setup headers!
+ ├─ detected setup version: 6.7.0 (unicode)
+ └─ error reason: basic_ios::clear: iostream error
+If you are sure the setup file is not corrupted, consider 
+filing a bug report at https://innoextract.constexpr.org/issues
+Done with 1 error and 2 warnings.
+list-debug exit=1
+== extract ==
+extract exit=2
+Warning: Unexpected Uninstall Log Mode value: 255
+Warning: Unexpected Auto Boolean value: 31
+Stream error while parsing setup headers!
+ ├─ detected setup version: 6.7.0 (unicode)
+ └─ error reason: basic_ios::clear: iostream error
+If you are sure the setup file is not corrupted, consider 
+filing a bug report at https://innoextract.constexpr.org/issues
+Done with 1 error and 2 warnings.
+== tree ==
+find: ‘/tmp/out’: No such file or directory
+total files: 0
+du: cannot access '/tmp/out': No such file or directory
+total bytes: 
+find: ‘/tmp/out’: No such file or directory
+/home/runner/work/_temp/ac24c25c-c8a4-4a48-a7a6-18760cae4334.sh: line 27: cd: /tmp/out: No such file or directory
+head: cannot open 'extraction/inventory.tsv' for reading: No such file or directory
+== extensions ==
+/home/runner/work/_temp/ac24c25c-c8a4-4a48-a7a6-18760cae4334.sh: line 30: cd: /tmp/out: No such file or directory
+== file types (top) ==
+/home/runner/work/_temp/ac24c25c-c8a4-4a48-a7a6-18760cae4334.sh: line 32: cd: /tmp/out: No such file or directory
+== archive for backup ==
+-rw-r--r-- 1 runner runner 20 Dec 28 00:51 /tmp/orion-extracted.tar.gz
