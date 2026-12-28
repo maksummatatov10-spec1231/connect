@@ -408,3 +408,61 @@ payload                       PE32+ x64, GraalVM 21.0.12, 8 секций, .svm_h
 сборка payload                2026-12-26 12:37:22 UTC
 версии                        bootstrapper 1.0.0 | launcher 1.0.2 | game 7.0.1
 ```
+
+---
+
+## 11. Инфраструктура релизов (разведка через CI)
+
+Установщик — только первая ступень. Дальше клиент живёт по конфигу с сервера, который я
+вытащил, прогнав запрос из GitHub Actions (в песочнице домен `oriononline.net` недоступен).
+
+### 11.1. `init.json`
+
+`https://storage.oriononline.net/server/init.json` — 1843 байта, `nginx/1.28.0` за Caddy,
+`last-modified: 2026-12-27 18:12:04 UTC`. Структура (копия — `analysis/release/init.json`):
+
+| Поле | Содержание |
+|---|---|
+| `status` | `online` |
+| `social` | 5 записей: YouTube, TikTok, ВКонтакте, Telegram, Discord (+ иконки из `…/server/assets/<md5>.png`) |
+| `documents` | `privacy` / `offer` / `rules` — сейчас `null` |
+| `endpoints.launcherApiUrl` | `https://api.oriononline.net/Launcher/` |
+| `endpoints.gameApiUrl` | `https://api.oriononline.net/Api/` |
+| `endpoints.releaseBaseUrl` | `https://storage.oriononline.net/server/` |
+| `urgentry` | `bootstrapper` / `launcher` / `game` — прямые ссылки `http://<token>@217.119.129.209:11491/<id>` (резервный канал) |
+| `discordApplicationId` | `1232690978541010944` |
+| `signature` | 128 hex = 64 байта — **Ed25519**, как и заявлено в лаунчере |
+
+### 11.2. Хосты
+
+| Хост | Стек | Что отдаёт |
+|---|---|---|
+| `storage.oriononline.net` | nginx 1.28 + Caddy | `server/init.json`, `server/assets/*.png`; листинг каталогов закрыт (403) |
+| `api.oriononline.net` | **IIS 10.0 + ASP.NET** + Caddy | корень — веб-форма входа (`/Home/Login`, POST поля `p`), `/Launcher/` и `/Api/` отвечают 404 без маршрута |
+
+Замечания: `urgentry`-ссылки сейчас отдают `404 page not found` (Go-сервер, `X-Request-Id`),
+то есть резервный канал не работает либо ссылки одноразовые/с истёкшим токеном — это стоит
+проверить на своей стороне, иначе при блокировке основного CDN у пользователей не будет фолбэка.
+
+### 11.3. Что ещё видно по классам лаунчера
+
+Из метаданных GraalVM (имена `.java` сохранились даже при обфускации `com.orion.b.*`):
+`SignedInit`, `Ed25519SignatureVerifier`, `ManifestCodec`, `VerifiedDistributionManifest`,
+`DistributionClient`, `DistributionManifest`, `ArtifactCache`, `BundleReader`,
+`BundleGroupInfo`, `BundleType`, `DesktopRelease`, `DesktopInstall`, `DesktopLaunch`,
+`DesktopProcess`, `DownloadProgress`, `Orion-InitHandoff`.
+
+Отсюда формат доставки: **бандлы** (группы артефактов) + контентная адресация по SHA-256 +
+подписанный конверт ORMF; конфиг `init.json` передаётся дочернему процессу через
+`Orion-InitHandoff`. Пути каталогов: `XDG_DATA_HOME` и `Application Support` — клиент
+собирается не только под Windows.
+
+### 11.4. Чего не хватает для разбора самой игры (7.0.1)
+
+Путь к манифесту релиза собирается в обфусцированном коде и в строковой куче отсутствует
+как литерал; перебор ~350 правдоподобных путей на `storage` и `api` дал только 403/404.
+Нужен один из трёх входов:
+
+1. точный URL манифеста релиза (или маршруты `Launcher`-API);
+2. папка игры после установки (лаунчер её скачивает) — залить в Drive;
+3. перехват запросов при первом запуске лаунчера (Fiddler / mitmproxy) — списка URL будет достаточно.
