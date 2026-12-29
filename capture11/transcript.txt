@@ -38,3 +38,6 @@ system opengl32 size: 139264
 == launch 2
   l=2 t=5 alive=True size=269MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
   l=2 t=10 alive=False size=368MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture11: launch 2
+== launch 3
+  l=3 t=5 alive=False size=368MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
