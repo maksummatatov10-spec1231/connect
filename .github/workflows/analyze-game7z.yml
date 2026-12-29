@@ -38,6 +38,15 @@ jobs:
           python tools/analyze_native.py game-raw game 2>&1 | Tee-Object -FilePath game/analyze.log
           Write-Host "exit: $LASTEXITCODE"
 
+      - name: Deep mine
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          Write-Host "dll: $dll"
+          Remove-Item -Recurse -Force game/mine, game/analyze.log -ErrorAction SilentlyContinue
+          python tools/deep_mine.py "$dll" -o game/mine 2>&1 | Tee-Object -FilePath game/mine.log
+          Write-Host "exit: $LASTEXITCODE"
+
       - name: Commit
         if: always()
         shell: pwsh
