@@ -1,0 +1,27 @@
+**********************
+PowerShell transcript start
+Start time: 20261229040910
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\26ffba2a-523b-4fc7-b35e-0cf05394d258.ps1'
+Process ID: 1184
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Compressed: 66311245
+sys opengl32 before: 880EE986004147CF29F4372A4C6C449113F336DF80D4452BADAE5AF6A4F873FB
+owner:  Volume in drive C is Windows |  Volume Serial Number is 7091-F5DD |  |  Directory of C:\Windows\System32 |  | 12/09/2026  08:14 PM           999,424 NT SERVICE\TrustedInstaopengl32.dll |                1 File(s)        999,424 bytes |                0 Dir(s)  26,412,822,528 bytes free
+takeown:  | SUCCESS: The file (or folder): "C:\Windows\System32\opengl32.dll" now owned by user "runnervm8z2it\runneradmin".
+icacls:  processed file: C:\Windows\System32\opengl32.dll | Successfully processed 1 files; Failed processing 0 files
+copy: ok
+sys opengl32 after:  096D79FD497F064D8B8876A2D836365F42F31755E08B0E80E2A86D71748FCD5F
+replaced: True
