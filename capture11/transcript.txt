@@ -1,0 +1,32 @@
+**********************
+PowerShell transcript start
+Start time: 20261229041151
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\c67e18ff-bdff-49b9-a387-cda2f2f7ac55.ps1'
+Process ID: 6992
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+system opengl32 size: 999424
+== launch 1
+  l=1 t=5 alive=False size=112MiB win=[csrss|Orion Online ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  err| [LWJGL] GLFW_API_UNAVAILABLE error
+  err| 	Description : WGL: The driver does not appear to support OpenGL
+  err| 	Stacktrace  :
+  err| 		org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:1007)
+  err| 		org.lwjgl.glfw.GLFW.glfwCreateWindow(GLFW.java:1026)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:529)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+  err| 		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
