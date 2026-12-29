@@ -1,0 +1,4 @@
+image_base 0x180000000, sections: .text(51736576), .rdata(53248), .data(8192), .pdata(8192), .rodata(28672), .svm_hea(63606784), .reloc(319488)
+строк найдено: 9
+ссылок: 0 на 0 строк
+done
