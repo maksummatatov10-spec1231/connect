@@ -47,6 +47,21 @@ jobs:
           python tools/deep_mine.py "$dll" -o game/mine 2>&1 | Tee-Object -FilePath game/mine.log
           Write-Host "exit: $LASTEXITCODE"
 
+      - name: Mine locale
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          Remove-Item -Recurse -Force game/locale -ErrorAction SilentlyContinue
+          python tools/mine_locale.py "$dll" -o game/locale 2>&1 | Tee-Object -FilePath game/locale.log
+
+      - name: Refs + disasm
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          pip install --quiet capstone
+          Remove-Item -Recurse -Force game/disasm -ErrorAction SilentlyContinue
+          python tools/find_refs.py "$dll" -o game/disasm 2>&1 | Tee-Object -FilePath game/disasm.log
+
       - name: Commit
         if: always()
         shell: pwsh
