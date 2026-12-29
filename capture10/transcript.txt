@@ -44,3 +44,12 @@ replaced: True
 == launch 2
   t=5 alive=True size=231MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
   t=10 alive=False size=467MiB win=[WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture10: launch 2
+== launch 3
+  t=5 alive=True size=467MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  t=10 alive=False size=594MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture10: launch 3
+**********************
+PowerShell transcript end
+End time: 20261229041008
+**********************
