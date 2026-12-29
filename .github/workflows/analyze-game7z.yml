@@ -28,29 +28,11 @@ jobs:
           Get-ChildItem game-raw -Recurse -File | ForEach-Object { Write-Host ("{0}`t{1}" -f $_.FullName, $_.Length) }
           Get-ChildItem game-raw -Recurse -File | ForEach-Object { "{0}`t{1}" -f $_.FullName, $_.Length } | Set-Content game/files.txt
 
-      - name: Inventory
+      - name: Analyze
         shell: pwsh
         run: |
-          python -m pip install --quiet --disable-pip-version-check pefile
-          python tools/game_inventory.py game-raw game
-
-      - name: Carve embedded resources
-        shell: pwsh
-        run: |
-          $dll = Get-ChildItem game-raw -Recurse -Filter *.dll | Where-Object { $_.Name -match 'OrionGame' } | Select-Object -First 1
-          if ($dll) {
-            Write-Host "carving $($dll.FullName) ($([math]::Round($dll.Length/1MB,1)) MiB)"
-            python tools/carve_assets.py $dll.FullName -o game/assets -j game/carve-report.json
-          } else { Write-Host "OrionGame.dll not found" }
-
-      - name: Strings
-        if: always()
-        shell: pwsh
-        run: |
-          $dll = Get-ChildItem game-raw -Recurse -Filter *.dll -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'OrionGame' } | Select-Object -First 1
-          if ($dll) {
-            python tools/mine_strings.py $dll.FullName -o game/strings.txt.gz
-          } else { Write-Host "OrionGame.dll not found" }
+          Remove-Item -Force game/summary.md, game/inventory.tsv, game/pe/*.json -ErrorAction SilentlyContinue
+          python tools/analyze_native.py game-raw game
 
       - name: Commit
         if: always()
