@@ -35,8 +35,19 @@ def find_all(buf: bytes, sig: bytes, start: int = 0):
 
 
 def png_end(buf: bytes, off: int) -> int | None:
-    j = buf.find(b"IEND", off)
-    return j + 8 if j != -1 else None
+    # идём по чанкам, а не ищем первое "IEND" в файле: иначе в данных картинки
+    # может попасться чужой IEND и размер получится мусорным
+    p = off + 8
+    n = len(buf)
+    while p + 8 <= n:
+        length = struct.unpack_from(">I", buf, p)[0]
+        ctype = buf[p + 4:p + 8]
+        p += 12 + length
+        if ctype == b"IEND":
+            return p if p <= n else None
+        if length > 64 * 1024 * 1024 or p > n:
+            return None
+    return None
 
 
 def ogg_end(buf: bytes, off: int) -> int | None:
@@ -62,8 +73,37 @@ def riff_end(buf: bytes, off: int) -> int | None:
 
 
 def jpeg_end(buf: bytes, off: int) -> int | None:
-    j = buf.find(b"\xff\xd9", off + 2)
-    return j + 2 if j != -1 else None
+    # полноценный обход маркеров: раньше искали первый FF D9 и получали
+    # «картинки» на 6 МиБ из мусора
+    n = len(buf)
+    i = off + 2
+    while i + 1 < n:
+        if buf[i] != 0xFF:
+            return None
+        marker = buf[i + 1]
+        if marker == 0xD9:
+            return i + 2
+        if marker == 0x01 or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        if i + 4 > n:
+            return None
+        seglen = struct.unpack_from(">H", buf, i + 2)[0]
+        if seglen < 2:
+            return None
+        if marker != 0xDA:
+            i += 2 + seglen
+            continue
+        # SOS: энтропийные данные до следующего маркера, кроме 00 и RSTn
+        j = i + 2 + seglen
+        while j + 1 < n:
+            if buf[j] == 0xFF and buf[j + 1] not in (0x00,) and not (0xD0 <= buf[j + 1] <= 0xD7):
+                break
+            j += 1
+        else:
+            return None
+        i = j
+    return None
 
 
 def woff2_end(buf: bytes, off: int) -> int | None:
