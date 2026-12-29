@@ -466,3 +466,105 @@ payload                       PE32+ x64, GraalVM 21.0.12, 8 секций, .svm_h
 1. точный URL манифеста релиза (или маршруты `Launcher`-API);
 2. папка игры после установки (лаунчер её скачивает) — залить в Drive;
 3. перехват запросов при первом запуске лаунчера (Fiddler / mitmproxy) — списка URL будет достаточно.
+
+## 12. Живой запуск клиента на Windows-раннере
+
+Раздел 11 упёрся в то, что путь к манифесту релиза в строках отсутствует. Значит, нужен
+запуск. В песочнице Windows нет, поэтому клиент запускается на `windows-latest` в GitHub
+Actions — там настоящий интерактивный рабочий стол (сессия `console`, `explorer.exe`), а не
+сессия 0. Скрипты: `tools/ci-capture.ps1` … `tools/ci-capture5.ps1`, воркфлоу
+`.github/workflows/capture-win*.yml`. Артефакты прогонов — в каталогах `capture*/`.
+
+### 12.1. Установка молча проходит и ставит ровно три файла
+
+`OrionSetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG=…` — установка успешна,
+`[Run]`-запись в тихом режиме не выполняется (`Wait=yes` + `skipifsilent`), поэтому клиент
+запускается отдельно. Появляется:
+
+| Файл | Размер |
+|---|---|
+| `%LOCALAPPDATA%\OrionOnline\OrionBootstrapper.exe` | 112 607 232 B |
+| `%LOCALAPPDATA%\OrionOnline\unins000.exe` | 5 088 514 B |
+| `%LOCALAPPDATA%\OrionOnline\unins000.dat` | 2 124 B |
+
+Плюс, как и положено Inno: ярлык в меню «Пуск», ключи `HKCU\Software\Classes\oriononline`
+(протокол `oriononline://`), `HKCU\Software\OrionOnline\Installer\ToastAppId`, запись
+`Uninstall\OrionOnline.Desktop_is1`.
+
+### 12.2. Первый запуск: без OpenGL окно не создаётся
+
+На виртуалке раннера нет GPU-драйвера, и libGDX падает ещё до окна:
+
+```
+[LWJGL] GLFW_API_UNAVAILABLE error
+    Description : WGL: The driver does not appear to support OpenGL
+    at org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:1007)
+    at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:529)
+    at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+[OrionBootstrapper] Orion desktop startup failed [Error code: fecb4d62-…]
+com.badlogic.gdx.utils.GdxRuntimeException: Couldn't create window
+```
+
+Наружу это выглядит как модальное окно «Orion Online — A critical error occurred. Error code:
+<uuid>» — то есть **UUID в диалоге ошибки и есть тот самый код из лога**, по нему поддержка
+ищет инцидент. Полезно знать: у пользователя без драйвера OpenGL (RDP-сессии, урезанные
+VDI, старые Intel-драйверы) будет ровно это окно.
+
+Обход, который работает: положить рядом с exe **Mesa llvmpipe** (`opengl32.dll`,
+`libgallium_wgl.dll`, `dxil.dll` из `pal1000/mesa-dist-win`) и выставить
+`GALLIUM_DRIVER=llvmpipe`, `LIBGL_ALWAYS_SOFTWARE=1`, `MESA_GL_VERSION_OVERRIDE=4.6`.
+
+### 12.3. Что клиент делает дальше (реальная последовательность)
+
+С рабочим OpenGL (`capture2/shots/run2_003s.png`, `capture3/shots/l01..l03*`):
+
+1. Открывается окно **Orion Updater** (собственный libGDX-экран бутстраппера, логотип ORION).
+2. Бутстраппер проверяет себя: `[BootstrapperSelfUpdate] Installing bootstrapper update:` →
+   скачивает новый себя **124 112 896 B** в `OrionOnline\self-update\update-<id>\`,
+   кладёт старый в `.orion-bootstrapper-<id>.bak` и подменяет exe.
+   Если exe занят — `AccessDeniedException` и код ошибки `a68e3327-…` (наблюдали).
+3. Скачивается **`launcher\`** — 12 файлов, среди них `OrionLauncher.dll` **99 815 424 B**,
+   `jvm.dll`, `awt.dll`, `jawt.dll`, `freetype.dll`, `lcms.dll`, `fontmanager.dll`,
+   `javaaccessbridge.dll`, `msvcp140.dll`, `vcruntime140*.dll`.
+4. Скачивается **`runtime\<sha256-образа>\`** — `glfw.dll`, `lwjgl.dll`, `lwjgl_opengl.dll`,
+   `lwjgl_stb.dll`, `OpenAL.dll`, `jemalloc.dll`, `icudtl.dat`, `skija.dll` (12 866 048 B),
+   `gdx\gdx64.dll`, `gdx\gdx-freetype64.dll`.
+   Имя каталога — это SHA-256, то есть рантайм адресуется контентом, как и заявлено в §11.3.
+5. Запускается сам лаунчер (`com.orion.launcher.lwjgl3.NativeEntryPoint` → `Lwjgl3Launcher`)
+   отдельным процессом с наследственными stdout/stderr: поэтому его стектрейсы попадают в
+   лог родителя — удобно.
+
+Итого на диске после трёх запусков: ~311 МиБ (112 exe → 124 после апдейта + 99 launcher +
+~60 runtime + прочее), и это ещё **без игры**.
+
+### 12.4. Где именно ломается запуск лаунчера на раннере
+
+```
+[OrionLauncher] OrionLauncher stopped unexpectedly [Error code: 65922ddf-…]
+java.lang.IllegalStateException: There is no OpenGL context current in the current thread.
+    at org.lwjgl.opengl.GL.createCapabilities(GL.java:429)
+    at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:581)
+    at com.orion.launcher.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:83)
+[OrionBootstrapper] Launcher update failed [Error code: 20578404-…]
+java.nio.file.FileSystemException: …\launcher -> …\launcher-discard-a4a01ae8-…: the process cannot access the file
+```
+
+То есть бутстраппер запускает дочерний лаунчер, ждёт «launcher finished starting», не
+дожидается, помечает старый каталог `launcher-discard-<uuid>` и откатывается. Две причины
+видны прямо здесь:
+
+* дочерний процесс не получает llvmpipe, потому что mesa лежит рядом с бутстраппером, а DLL
+  ищутся в каталоге *своего* exe и в System32 (копия в System32 требует elevation, у
+  `runneradmin` его нет — кладём через задачу планировщика от SYSTEM);
+* откат падает на «файл занят», если процесс лаунчера ещё не умер — это **баг обработки
+  ошибок**, а не окружения: на боевой машине при аварии лаунчера пользователь получит
+  `launcher-discard-…` мусор в каталоге установки и, возможно, второй такой же каталог при
+  следующей попытке.
+
+### 12.5. Что это значит для самой игры
+
+Пока не пройден этот шаг, содержимое `game` не скачивается вообще: за 9 запусков суммарный
+размер каталога не вырос ни на байт после `runtime`. То есть **вся загрузка игры идёт после
+успешного старта лаунчера**, и без него манифест 7.0.1 недостижим. Поэтому следующий шаг —
+заставить `OrionLauncher` получить OpenGL-контекст (mesa системно / GLES-эмуляция), а затем
+снять с диска уже скачанный `game`-каталог и прогнать его через `tools/game_inventory.py`.
