@@ -120,7 +120,27 @@ def main() -> int:
             fh.write(s + "\n")
     print(f"asset names: {len(assets)}", flush=True)
 
-    # 6. краткий отчёт ------------------------------------------------------
+    # 6. кириллица (UTF-8 и UTF-16LE) — это тексты интерфейса и сообщений боя
+    cyr: set[str] = set()
+    cyr8 = re.compile(
+        "(?:[\x20-\x7e]|[\u0400-\u04ff]){5,}"
+    )
+    text = buf.decode("utf-8", "ignore")
+    for m in cyr8.finditer(text):
+        run = m.group()
+        if sum(1 for ch in run if "\u0400" <= ch <= "\u04ff") >= 3:
+            cyr.add(run.strip())
+    u16 = buf.decode("utf-16le", "ignore")
+    for m in cyr8.finditer(u16):
+        run = m.group()
+        if sum(1 for ch in run if "\u0400" <= ch <= "\u04ff") >= 3:
+            cyr.add(run.strip())
+    with open(os.path.join(args.out, "cyrillic.txt"), "w", encoding="utf-8") as fh:
+        for s in sorted(cyr):
+            fh.write(s + "\n")
+    print(f"cyrillic: {len(cyr)}", flush=True)
+
+    # 7. краткий отчёт ------------------------------------------------------
     app_pkgs = [(p, n) for p, n in pkgs.most_common() if not p.startswith(("com.oracle", "jdk.", "sun."))]
     md = ["# Deep mine: `OrionGame.dll` 7.0.1", ""]
     md.append(f"* размер: {len(buf):,} B")
@@ -141,6 +161,12 @@ def main() -> int:
     for u, n in sorted(urls.items()):
         if "orion" in u.lower() or "bundle" in u.lower() or u.startswith(("oriononline://", "ws")):
             md.append(f"{n}\t{u}")
+    md.append("```")
+    md.append("")
+    md.append("## Русские строки (первые 120)")
+    md.append("")
+    md.append("```")
+    md.extend(sorted(cyr)[:120])
     md.append("```")
     md.append("")
     md.append("## Магии")
