@@ -1,0 +1,62 @@
+== new/changed files under profile and TEMP (run2) ==
+CHG	8192	C:\Users\runneradmin\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\SystemAppData\Helium\User.dat.LOG2
+NEW	124112896	C:\Users\runneradmin\AppData\Local\OrionOnline\self-update\update-9951943006986113254\OrionBootstrapper.exe
+NEW	11087872	C:\Users\runneradmin\AppData\Local\OrionOnline\msh265enchmft.dll
+CHG	319488	C:\Users\runneradmin\ntuser.dat.LOG1
+NEW	45	C:\Users\runneradmin\AppData\Roaming\Microsoft\Crypto\RSA\S-1-5-21-1326781838-1725453237-3268527573-500\83aa4cc77f591dfc2374580bbd95f6ba_8ceab305-32c2-4bd0-adad-bf3bc36438a7
+NEW	1986048	C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\OpenAL.dll
+NEW	112607232	C:\Users\runneradmin\AppData\Local\OrionOnline\.orion-bootstrapper-661202749084606502.bak
+NEW	2070824	C:\Users\runneradmin\AppData\Local\OrionOnline\dxil.dll
+NEW	107520	C:\Users\runneradmin\AppData\Local\OrionOnline\va_win32.dll
+NEW	283648	C:\Users\runneradmin\AppData\Local\OrionOnline\libEGL.dll
+NEW	359936	C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll
+NEW	276	C:\Users\runneradmin\AppData\LocalLow\Microsoft\CryptnetUrlCache\MetaData\0AB73D4EDFC8E10C1B698AC0F9A3BCCB
+NEW	521216	C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll
+NEW	119808	C:\Users\runneradmin\AppData\Local\OrionOnline\libGLESv1_CM.dll
+NEW	10112000	C:\Users\runneradmin\AppData\Local\OrionOnline\spirv_to_dxil.dll
+CHG	28001	C:\Users\runneradmin\AppData\Local\Packages\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\TempState\StartUnifiedTileModelCache.dat
+NEW	142848	C:\Users\runneradmin\AppData\Local\OrionOnline\libGLESv2.dll
+NEW	399360	C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\jemalloc.dll
+NEW	4282368	C:\Users\runneradmin\AppData\Local\OrionOnline\openclon12.dll
+NEW	773	C:\Users\runneradmin\AppData\LocalLow\Microsoft\CryptnetUrlCache\Content\0AB73D4EDFC8E10C1B698AC0F9A3BCCB
+CHG	124112896	C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+NEW	11592704	C:\Users\runneradmin\AppData\Local\OrionOnline\vulkan_dzn.dll
+NEW	61739008	C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll
+NEW	386048	C:\Users\runneradmin\AppData\Local\OrionOnline\va.dll
+NEW	123924480	C:\Users\runneradmin\AppData\Local\OrionOnline\clon12compiler.dll
+NEW	10468208	C:\Users\runneradmin\AppData\Local\Temp\skija_0.143.17_x64\icudtl.dat
+NEW	55962112	C:\Users\runneradmin\AppData\Local\OrionOnline\vulkan_lvp.dll
+NEW	139264	C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll
+NEW	11095040	C:\Users\runneradmin\AppData\Local\OrionOnline\msh264enchmft.dll
+NEW	12866048	C:\Users\runneradmin\AppData\Local\Temp\skija_0.143.17_x64\skija.dll
+NEW	10955264	C:\Users\runneradmin\AppData\Local\OrionOnline\vaon12_drv_video.dll
+NEW	11072000	C:\Users\runneradmin\AppData\Local\OrionOnline\msav1enchmft.dll
+NEW	534016	C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll
+CHG	28005	C:\Users\runneradmin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TempState\SearchUnifiedTileModelCache.dat
+NEW	130280	C:\Users\runneradmin\AppData\Local\Temp\libgdxrunneradmin\e2775780\gdx64.dll
+
+== application event log (errors/warnings) ==
+12/29/2026 2:26:54 AM [Warning] Microsoft-Windows-AppModel-State :: Repair of state locations for operation InitializeDataChangedSignaler against package Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy with error -2147024894 returned Error Code: 0
+12/29/2026 2:26:54 AM [Warning] Microsoft-Windows-AppModel-State :: Triggered repair of state locations because operation InitializeDataChangedSignaler against package Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy hit error -2147024894.
+12/29/2026 2:26:53 AM [Warning] Microsoft-Windows-AppModel-State :: Repair of state locations for operation InitializeDataChangedSignaler against package Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy with error -2147024894 returned Error Code: 0
+12/29/2026 2:26:53 AM [Warning] Microsoft-Windows-AppModel-State :: Triggered repair of state locations because operation InitializeDataChangedSignaler against package Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy hit error -2147024894.
+12/29/2026 2:26:23 AM [Error] Microsoft-Windows-Security-SPP :: Error occured during grace period 0x80070490 at No grace timer found.
+12/29/2026 2:26:23 AM [Error] Microsoft-Windows-Security-SPP :: Error occured during grace period 0x80070490 at No grace timer found.
+12/29/2026 2:26:23 AM [Error] Microsoft-Windows-Security-SPP :: Error occured during grace period 0x80070490 at No grace timer found.
+12/29/2026 2:26:21 AM [Error] Microsoft-Windows-Security-SPP :: Error occured during grace period 0x80070490 at No grace timer found.
+12/29/2026 2:26:21 AM [Error] Microsoft-Windows-Security-SPP :: Error occured during grace period 0x80070490 at No grace timer found.
+12/29/2026 2:26:13 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\buildkit\content]
+12/29/2026 2:26:10 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\content\data]
+12/29/2026 2:26:10 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\plugins\storage]
+12/14/2026 2:58:28 AM [Error] Microsoft-Windows-Security-SPP :: Error occured during grace period 0x80070490 at No grace timer found.
+12/14/2026 2:58:21 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\buildkit\content]
+12/14/2026 2:58:15 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\content\data]
+12/14/2026 2:58:15 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\plugins\storage]
+12/14/2026 2:29:12 AM [Warning] docker :: failed check for fsverity support [path=C:\ProgramData\docker\buildkit\content error=fsverity is only supported on Linux systems]
+12/14/2026 2:29:10 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\content\data]
+12/14/2026 2:29:10 AM [Warning] docker :: failed check for fsverity support [error=fsverity is only supported on Linux systems path=C:\ProgramData\docker\plugins\storage]
+
+== WER report archives ==
+
+== processes with windows ==
+csrss|7916|Orion Online ;; WindowsTerminal|1572|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
