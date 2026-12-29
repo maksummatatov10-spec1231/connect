@@ -1,0 +1,39 @@
+name: run launcher
+
+# mesa в System32 даёт лаунчеру GL-контекст (окно "Orion Launcher" в capture10).
+# Теперь даём ему доработать несколько запусков подряд и смотрим, что он качает.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["run-launcher-win"]
+
+permissions: write-all
+
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Run
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path capture11 | Out-Null
+          Start-Transcript -Path capture11/transcript.txt -Force | Out-Null
+          try { ./tools/ci-run.ps1 -OutDir capture11 }
+          catch { Write-Host "ERROR: $_"; Write-Host $_.ScriptStackTrace }
+          finally { Stop-Transcript | Out-Null }
+
+      - name: Commit
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f capture11
+          if (git diff --cached --quiet) { Write-Host "nothing to commit" }
+          else { git commit -m "capture11 [skip ci]"; git push origin HEAD:arena/fe0cbf64-connect }
