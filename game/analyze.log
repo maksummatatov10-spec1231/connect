@@ -1,13 +1,14 @@
-Traceback (most recent call last):
-  File "D:\a\connect\connect\tools\analyze_native.py", line 176, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "D:\a\connect\connect\tools\analyze_native.py", line 114, in main
-    carve_report = carve(main_dll, os.path.join(outdir, "assets"), min_size=48)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\a\connect\connect\tools\carve_assets.py", line 129, in carve
-    print(f"  {kind}: {len(items)} \u0448\u0442, {total / 1048576:.1f} \u041c\u0438\u0411")
-  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\encodings\cp1252.py", line 19, in encode
-    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-UnicodeEncodeError: 'charmap' codec can't encode characters in position 10-11: character maps to <undefined>
+  png: 10 objects, 0.1 MiB
+  jpg: 11 objects, 17.3 MiB
+#  Orion Online 7.0.1   
+
+* : **12**
+* : **114.6 **
+
+## 
+
+|  | sha256 (16) |  |
+|---|---|---|
+| 110.40  | `9a220002df021eb2` | `game\bin\OrionGame.dll` |
+| 1.44  | `8f7dcd20ae2e5e22` | `game\bin\awt.dll` |
+| 0.96  | `1f5e8e676a0a15a4` | `game\bin\fontmanager.dll` |
