@@ -1,0 +1,11 @@
+whoami: runnervm8z2it\runneradmin
+admin group: BUILTIN\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
+elevated: Mandatory Label\High Mandatory Level                          Label            S-1-16-12288                                                                
+mesa opengl32 sha256: 096D79FD497F064D8B8876A2D836365F42F31755E08B0E80E2A86D71748FCD5F
+== attempt 1: S4U task, runLevel Highest ==
+system32 now mesa: False
+== attempt 2: SYSTEM task ==
+system32 now mesa: False
+== attempt 3: Start-Process -Verb RunAs ==
+system32 now mesa: False
+elevated marker: True
