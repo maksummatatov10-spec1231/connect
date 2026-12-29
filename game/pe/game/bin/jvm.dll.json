@@ -1,0 +1,53 @@
+{
+ "file": "game-raw\\game\\bin\\jvm.dll",
+ "size": 9728,
+ "machine": "0x8664",
+ "timestamp": 1798420387,
+ "subsystem": 2,
+ "entrypoint": "0x1314",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0xe00"
+  ],
+  [
+   ".rdata",
+   "0x1200",
+   "0xe00"
+  ],
+  [
+   ".data",
+   "0x2000",
+   "0x200"
+  ],
+  [
+   ".pdata",
+   "0x2200",
+   "0x200"
+  ],
+  [
+   ".reloc",
+   "0x2400",
+   "0x200"
+  ]
+ ],
+ "signed": false,
+ "is_dotnet": false,
+ "imports": [
+  "KERNEL32.dll",
+  "OrionGame.dll",
+  "VCRUNTIME140.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll"
+ ],
+ "dll_name": "jvm.dll",
+ "exports": 6,
+ "export_sample": [
+  "JNI_CreateJavaVM",
+  "JNI_GetCreatedJavaVMs",
+  "JNI_GetDefaultJavaVMInitArgs",
+  "JVM_CurrentTimeMillis",
+  "JVM_RaiseSignal",
+  "jio_snprintf"
+ ]
+}

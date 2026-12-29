@@ -1,0 +1,83 @@
+{
+ "file": "game-raw\\game\\bin\\javaaccessbridge.dll",
+ "size": 312976,
+ "machine": "0x8664",
+ "timestamp": 3128408320,
+ "subsystem": 2,
+ "entrypoint": "0x11890",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0x2a600"
+  ],
+  [
+   ".rdata",
+   "0x2aa00",
+   "0x1b600"
+  ],
+  [
+   ".data",
+   "0x46000",
+   "0xc00"
+  ],
+  [
+   ".pdata",
+   "0x46c00",
+   "0x2000"
+  ],
+  [
+   ".fptable",
+   "0x48c00",
+   "0x200"
+  ],
+  [
+   ".rsrc",
+   "0x48e00",
+   "0x800"
+  ],
+  [
+   ".reloc",
+   "0x49600",
+   "0x800"
+  ]
+ ],
+ "signed": true,
+ "is_dotnet": false,
+ "imports": [
+  "KERNEL32.dll",
+  "USER32.dll",
+  "jawt.dll"
+ ],
+ "dll_name": "javaaccessbridge.dll",
+ "exports": 30,
+ "export_sample": [
+  "Java_com_sun_java_accessibility_internal_AccessBridge_caretUpdate",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_focusGained",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_focusLost",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_javaShutdown",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_jawtGetComponentFromNativeWindowHandle",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_jawtGetNativeWindowHandleFromComponent",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_menuCanceled",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_menuDeselected",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_menuSelected",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_mouseClicked",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_mouseEntered",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_mouseExited",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_mousePressed",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_mouseReleased",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_popupMenuCanceled",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_popupMenuWillBecomeInvisible",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_popupMenuWillBecomeVisible",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_propertyActiveDescendentChange",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_propertyCaretChange",
+  "Java_com_sun_java_accessibility_internal_AccessBridge_propertyChildChange"
+ ],
+ "version_info": {
+  "CompanyName": "Oracle Corporation",
+  "FileDescription": "Java(TM) Platform SE binary",
+  "FileVersion": "21.0.12.0",
+  "OriginalFilename": "javaaccessbridge.dll",
+  "ProductName": "Java(TM) Platform SE 21.0.12"
+ }
+}

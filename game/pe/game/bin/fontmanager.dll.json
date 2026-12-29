@@ -1,0 +1,95 @@
+{
+ "file": "game-raw\\game\\bin\\fontmanager.dll",
+ "size": 1005704,
+ "machine": "0x8664",
+ "timestamp": 722708036,
+ "subsystem": 2,
+ "entrypoint": "0xae960",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0xae200"
+  ],
+  [
+   ".rdata",
+   "0xae600",
+   "0x3ba00"
+  ],
+  [
+   ".data",
+   "0xea000",
+   "0xc00"
+  ],
+  [
+   ".pdata",
+   "0xeac00",
+   "0x7c00"
+  ],
+  [
+   "_RDATA",
+   "0xf2800",
+   "0x200"
+  ],
+  [
+   ".rsrc",
+   "0xf2a00",
+   "0x400"
+  ],
+  [
+   ".reloc",
+   "0xf2e00",
+   "0x200"
+  ]
+ ],
+ "signed": true,
+ "is_dotnet": false,
+ "imports": [
+  "ADVAPI32.dll",
+  "GDI32.dll",
+  "KERNEL32.dll",
+  "USER32.dll",
+  "VCRUNTIME140.dll",
+  "api-ms-win-crt-convert-l1-1-0.dll",
+  "api-ms-win-crt-environment-l1-1-0.dll",
+  "api-ms-win-crt-heap-l1-1-0.dll",
+  "api-ms-win-crt-math-l1-1-0.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll",
+  "api-ms-win-crt-stdio-l1-1-0.dll",
+  "api-ms-win-crt-string-l1-1-0.dll",
+  "awt.dll",
+  "freetype.dll",
+  "java.dll"
+ ],
+ "dll_name": "fontmanager.dll",
+ "exports": 38,
+ "export_sample": [
+  "Java_sun_awt_Win32FontManager_getFontPath",
+  "Java_sun_awt_Win32FontManager_populateFontFileNameMap0",
+  "Java_sun_font_ColorGlyphSurfaceData_initOps",
+  "Java_sun_font_ColorGlyphSurfaceData_setCurrentGlyph",
+  "Java_sun_font_FileFontStrike__1getGlyphImageFromWindows",
+  "Java_sun_font_FileFontStrike_initNative",
+  "Java_sun_font_FreetypeFontScaler_createScalerContextNative",
+  "Java_sun_font_FreetypeFontScaler_disposeNativeScaler",
+  "Java_sun_font_FreetypeFontScaler_getFontMetricsNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphAdvanceNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphCodeNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphImageNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphMetricsNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphOutlineBoundsNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphOutlineNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphPointNative",
+  "Java_sun_font_FreetypeFontScaler_getGlyphVectorOutlineNative",
+  "Java_sun_font_FreetypeFontScaler_getMissingGlyphCodeNative",
+  "Java_sun_font_FreetypeFontScaler_getNumGlyphsNative",
+  "Java_sun_font_FreetypeFontScaler_getUnitsPerEMNative"
+ ],
+ "version_info": {
+  "CompanyName": "Oracle Corporation",
+  "FileDescription": "Java(TM) Platform SE binary",
+  "FileVersion": "21.0.12.0",
+  "OriginalFilename": "fontmanager.dll",
+  "ProductName": "Java(TM) Platform SE 21.0.12"
+ }
+}

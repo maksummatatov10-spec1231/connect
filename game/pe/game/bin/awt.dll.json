@@ -1,0 +1,94 @@
+{
+ "file": "game-raw\\game\\bin\\awt.dll",
+ "size": 1505400,
+ "machine": "0x8664",
+ "timestamp": 992520273,
+ "subsystem": 2,
+ "entrypoint": "0xf0fa0",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0xf3000"
+  ],
+  [
+   ".rdata",
+   "0xf3400",
+   "0x47200"
+  ],
+  [
+   ".data",
+   "0x13a600",
+   "0xd200"
+  ],
+  [
+   ".pdata",
+   "0x147800",
+   "0xd000"
+  ],
+  [
+   ".rsrc",
+   "0x154800",
+   "0x14e00"
+  ],
+  [
+   ".reloc",
+   "0x169600",
+   "0x3a00"
+  ]
+ ],
+ "signed": true,
+ "is_dotnet": false,
+ "imports": [
+  "ADVAPI32.dll",
+  "KERNEL32.dll",
+  "MSVCP140.dll",
+  "OLEAUT32.dll",
+  "VCRUNTIME140.dll",
+  "VCRUNTIME140_1.dll",
+  "api-ms-win-crt-convert-l1-1-0.dll",
+  "api-ms-win-crt-environment-l1-1-0.dll",
+  "api-ms-win-crt-filesystem-l1-1-0.dll",
+  "api-ms-win-crt-heap-l1-1-0.dll",
+  "api-ms-win-crt-locale-l1-1-0.dll",
+  "api-ms-win-crt-math-l1-1-0.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll",
+  "api-ms-win-crt-stdio-l1-1-0.dll",
+  "api-ms-win-crt-string-l1-1-0.dll",
+  "api-ms-win-crt-time-l1-1-0.dll",
+  "api-ms-win-crt-utility-l1-1-0.dll",
+  "java.dll",
+  "jvm.dll"
+ ],
+ "dll_name": "awt.dll",
+ "exports": 660,
+ "export_sample": [
+  "AWTIsHeadless",
+  "AccelGlyphCache_RemoveAllCellInfos",
+  "DSFreeDrawingSurface",
+  "DSGetComponent",
+  "DSGetDrawingSurface",
+  "DSLockAWT",
+  "DSUnlockAWT",
+  "Disposer_AddRecord",
+  "GDIWinSD_InitDC",
+  "GDIWindowSurfaceData_GetComp",
+  "GDIWindowSurfaceData_GetOps",
+  "GDIWindowSurfaceData_GetOpsNoSetup",
+  "GDIWindowSurfaceData_GetWindow",
+  "GetNativePrim",
+  "GrPrim_CompGetAlphaInfo",
+  "GrPrim_CompGetXorColor",
+  "GrPrim_CompGetXorInfo",
+  "GrPrim_Sg2dGetClip",
+  "GrPrim_Sg2dGetCompInfo",
+  "GrPrim_Sg2dGetEaRGB"
+ ],
+ "version_info": {
+  "CompanyName": "Oracle Corporation",
+  "FileDescription": "Java(TM) Platform SE binary",
+  "FileVersion": "21.0.12.0",
+  "OriginalFilename": "awt.dll",
+  "ProductName": "Java(TM) Platform SE 21.0.12"
+ }
+}

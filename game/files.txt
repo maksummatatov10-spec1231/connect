@@ -1,0 +1,12 @@
+D:\a\connect\connect\game-raw\game\bin\awt.dll	1505400
+D:\a\connect\connect\game-raw\game\bin\fontmanager.dll	1005704
+D:\a\connect\connect\game-raw\game\bin\freetype.dll	562816
+D:\a\connect\connect\game-raw\game\bin\java.dll	10752
+D:\a\connect\connect\game-raw\game\bin\javaaccessbridge.dll	312976
+D:\a\connect\connect\game-raw\game\bin\jawt.dll	21624
+D:\a\connect\connect\game-raw\game\bin\jvm.dll	9728
+D:\a\connect\connect\game-raw\game\bin\lcms.dll	261240
+D:\a\connect\connect\game-raw\game\bin\msvcp140.dll	575568
+D:\a\connect\connect\game-raw\game\bin\OrionGame.dll	115765248
+D:\a\connect\connect\game-raw\game\bin\vcruntime140_1.dll	49776
+D:\a\connect\connect\game-raw\game\bin\vcruntime140.dll	120400

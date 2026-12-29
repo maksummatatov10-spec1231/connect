@@ -1,0 +1,91 @@
+{
+ "file": "game-raw\\game\\bin\\vcruntime140.dll",
+ "size": 120400,
+ "machine": "0x8664",
+ "timestamp": 2016175142,
+ "subsystem": 3,
+ "entrypoint": "0xf690",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0x11400"
+  ],
+  [
+   "fothk",
+   "0x11800",
+   "0x1000"
+  ],
+  [
+   ".rdata",
+   "0x12800",
+   "0x4400"
+  ],
+  [
+   ".data",
+   "0x16c00",
+   "0x400"
+  ],
+  [
+   ".pdata",
+   "0x17000",
+   "0xc00"
+  ],
+  [
+   "_RDATA",
+   "0x17c00",
+   "0x200"
+  ],
+  [
+   ".rsrc",
+   "0x17e00",
+   "0x400"
+  ],
+  [
+   ".reloc",
+   "0x18200",
+   "0x400"
+  ]
+ ],
+ "signed": true,
+ "is_dotnet": false,
+ "imports": [
+  "KERNEL32.dll",
+  "api-ms-win-crt-convert-l1-1-0.dll",
+  "api-ms-win-crt-heap-l1-1-0.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll",
+  "api-ms-win-crt-stdio-l1-1-0.dll",
+  "api-ms-win-crt-string-l1-1-0.dll"
+ ],
+ "dll_name": "VCRUNTIME140.dll",
+ "exports": 71,
+ "export_sample": [
+  "_CreateFrameInfo",
+  "_CxxThrowException",
+  "_FindAndUnlinkFrame",
+  "_IsExceptionObjectToBeDestroyed",
+  "_SetWinRTOutOfMemoryExceptionCallback",
+  "__AdjustPointer",
+  "__BuildCatchObject",
+  "__BuildCatchObjectHelper",
+  "__C_specific_handler",
+  "__C_specific_handler_noexcept",
+  "__CxxDetectRethrow",
+  "__CxxExceptionFilter",
+  "__CxxFrameHandler",
+  "__CxxFrameHandler2",
+  "__CxxFrameHandler3",
+  "__CxxQueryExceptionSize",
+  "__CxxRegisterExceptionObject",
+  "__CxxUnregisterExceptionObject",
+  "__DestructExceptionObject",
+  "__FrameUnwindFilter"
+ ],
+ "version_info": {
+  "CompanyName": "Microsoft Corporation",
+  "FileDescription": "Microsoft\u00ae C Runtime Library",
+  "FileVersion": "14.42.34438.0",
+  "OriginalFilename": "vcruntime140.dll",
+  "ProductName": "Microsoft\u00ae Visual Studio\u00ae"
+ }
+}
