@@ -126,7 +126,7 @@ def carve(path: str, outdir: str, min_size: int = 64) -> dict:
         if items:
             report["objects"][kind] = items
             total = sum(i["size"] for i in items)
-            print(f"  {kind}: {len(items)} шт, {total / 1048576:.1f} МиБ")
+            print(f"  {kind}: {len(items)} objects, {total / 1048576:.1f} MiB")
             sys.stdout.flush()
     return report
 
@@ -142,7 +142,7 @@ def main() -> int:
     reports = [carve(p, args.out) for p in args.files]
     with open(args.json, "w", encoding="utf-8") as fh:
         json.dump(reports, fh, ensure_ascii=False, indent=1)
-    print(f"отчёт: {args.json}")
+    print(f"report: {args.json}")
     return 0
 
 

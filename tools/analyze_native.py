@@ -168,7 +168,7 @@ def main() -> int:
 
     with open(os.path.join(outdir, "summary.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(md))
-    print("\n".join(md[:12]))
+    print("\n".join(md[:12]).encode("ascii", "ignore").decode())
     return 0
 
 
