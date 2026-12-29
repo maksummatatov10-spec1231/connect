@@ -21,3 +21,11 @@ whoami: runnervm8z2it\runneradmin
 admin group: BUILTIN\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
 elevated: Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
 Compressed: 66311245
+  pushed: capture9: elevation attempts
+  t=5 alive=True size=234MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  t=10 alive=False size=471MiB win=[WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture9: run after elevation
+**********************
+PowerShell transcript end
+End time: 20261229040723
+**********************
