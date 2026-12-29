@@ -1,23 +1,14 @@
-[LWJGL] GLFW_API_UNAVAILABLE error
-	Description : WGL: The driver does not appear to support OpenGL
-	Stacktrace  :
-		org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:1007)
-		org.lwjgl.glfw.GLFW.glfwCreateWindow(GLFW.java:1026)
-		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:529)
-		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
-		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
-		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
-		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
-		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:119)
-		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:51)
-		java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
-[OrionBootstrapper] Orion desktop startup failed [Error code: 71b7bf33-74cd-4af7-b251-45dcc1c99a9a]
-com.badlogic.gdx.utils.GdxRuntimeException: Couldn't create window
-	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:539)
-	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
-	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
-	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
-	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
-	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:119)
-	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:51)
-	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+[BootstrapperSelfUpdate] Could not finish bootstrapper cleanup [Error code: 442a6358-71f4-4249-96f2-073b3075439e]
+java.nio.file.AccessDeniedException: C:\Users\runneradmin\AppData\Local\OrionOnline\self-update\update-336211565801350515\OrionBootstrapper.exe
+	at java.base@21.0.12/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+	at java.base@21.0.12/sun.nio.fs.AbstractFileSystemProvider.deleteIfExists(AbstractFileSystemProvider.java:109)
+	at java.base@21.0.12/java.nio.file.Files.deleteIfExists(Files.java:1191)
+	at com.orion.a.a.c.finishHandoff(BootstrapperSelfUpdate.java:168)
+	at com.orion.a.a.h.execute(LauncherUpdateService.java:51)
+	at com.orion.a.a.h.lambda$start$1(LauncherUpdateService.java:42)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base@21.0.12/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base@21.0.12/java.lang.Thread.run(Thread.java:1583)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:896)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:872)
