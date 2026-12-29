@@ -14,6 +14,7 @@ capstone нужен только для красивой расшифровки;
 from __future__ import annotations
 
 import argparse
+import bisect
 import os
 import re
 import struct
@@ -31,13 +32,8 @@ TARGETS_DEFAULT = [
     "Invalid ORMF payload length: ",
 ]
 
-# lea/mov r64, [rip+disp32]  и  32-битные варианты
-REF_RX = re.compile(
-    rb"(?:[\x48-\x4f][\x8b\x8d][\x05\x0d\x15\x1d\x25\x2d\x35\x3d]"      # REX + op + modrm(rip)
-    rb"|[\x8b\x8d][\x05\x0d\x15\x1d\x25\x2d\x35\x3d])"                  # без REX
-    rb"(....)",
-    re.S,
-)
+# modrm с mod=00, rm=101 — это единственный способ адресовать [rip+disp32]
+RIP_MODRM = re.compile(rb"[\x05\x0d\x15\x1d\x25\x2d\x35\x3d]")
 
 
 def parse_pe_sections(buf: bytes):
@@ -133,25 +129,47 @@ def main() -> int:
                     targets[va] = s
     print(f"строк найдено: {len(targets)}", flush=True)
 
-    # ссылки ищем только в .text
+    # окна вокруг каждой строки: ссылка может указывать на заголовок объекта
+    # (String или byte[]), а не на первый байт текста
+    spans = []
+    for va, s in targets.items():
+        off = off_of(sections, image_base, va)
+        if off:
+            spans.append((va - 0x80, va + len(s) + 16, va))
+    spans.sort()
+    starts = [s[0] for s in spans]
+
+    def which_string(target: int):
+        i = bisect.bisect_right(starts, target) - 1
+        while i >= 0 and i < len(spans):
+            lo, hi, va = spans[i]
+            if lo <= target <= hi:
+                return va
+            i -= 1
+            if i >= 0 and spans[i][1] < target - 0x400:
+                break
+        return None
+
+    # ссылки ищем только в .text: байт modrm, следом disp32, конец = modrm+5
     t_lo, t_hi = text["raw_ptr"], text["raw_ptr"] + text["raw_size"]
     hits: dict[int, list[int]] = {}
-    for m in REF_RX.finditer(buf, t_lo, t_hi):
-        disp_off = m.start(1)
-        if disp_off + 4 > t_hi:
+    for m in RIP_MODRM.finditer(buf, t_lo, t_hi):
+        pos = m.start()
+        if pos + 5 > t_hi:
             continue
-        disp = struct.unpack_from("<i", buf, disp_off)[0]
-        end_va = va_of(sections, image_base, disp_off + 4)
+        disp = struct.unpack_from("<i", buf, pos + 1)[0]
+        end_va = va_of(sections, image_base, pos + 5)
         if end_va is None:
             continue
-        target = end_va + disp
-        if target in targets:
-            hits.setdefault(target, []).append(m.start())
+        va = which_string(end_va + disp)
+        if va is not None:
+            hits.setdefault(va, []).append(pos - 3)
     print(f"ссылок: {sum(len(v) for v in hits.values())} на {len(hits)} строк", flush=True)
 
     index = ["# Ссылки на строки форматов в коде `OrionGame.dll`", ""]
     for n, (va, s) in enumerate(sorted(targets.items())):
         if va not in hits:
+            index.append(f"* `{s}` — ссылок в коде не найдено")
             continue
         slug = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:50]
         body = [f"# `{s}` @ VA 0x{va:x}\n"]

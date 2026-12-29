@@ -54,6 +54,13 @@ jobs:
           Remove-Item -Recurse -Force game/locale -ErrorAction SilentlyContinue
           python tools/mine_locale.py "$dll" -o game/locale 2>&1 | Tee-Object -FilePath game/locale.log
 
+      - name: Mine params
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          Remove-Item -Recurse -Force game/params -ErrorAction SilentlyContinue
+          python tools/mine_params.py "$dll" -o game/params --locale game/locale/ru.properties 2>&1 | Tee-Object -FilePath game/params.log
+
       - name: Refs + disasm
         shell: pwsh
         run: |
