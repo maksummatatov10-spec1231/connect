@@ -1,0 +1,80 @@
+**********************
+PowerShell transcript start
+Start time: 20261229035512
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\2a0b20ff-606e-47b2-a848-ee23f3f55cb8.ps1'
+Process ID: 8284
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Compressed: 66311245
+  mesa -> C:\Users\runneradmin\AppData\Local\OrionOnline
+  mesa -> C:\Users\runneradmin\AppData\Local\OrionOnline\launcher
+== [1] noargs:
+   exit=running out=[] err=[]
+== [2] help: --help
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: 31cb560d-e2ba-4f16-8394-6faa886c4870]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [3] h: -h
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: e2dd504f-a8f4-410d-98a0-ee289cede60b]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [4] version: --version
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: 866ffef3-1958-4eb2-a1f7-14d9e07509fd]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [5] print-manifest: --print-manifest
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: fe6f729e-ed8a-496b-bbf6-8748c0530978]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [6] manifest: --manifest
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: de47b592-9b6b-4cff-89a3-2b5c17754b9b]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [7] headless: --headless
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: 2c65b1c4-9aef-4898-b1aa-30eea5c32d16]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [8] download-only: --download-only
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: fdb2718a-8d18-44c6-af0e-7d5740a86a79]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [9] cli: --cli
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: 25a2600e-630b-4e7b-95d2-978344035726]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [10] status: --status
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: fac23826-5863-4284-86a9-1e08c73e8346]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [11] runlib-help: --run-library launcher --help
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: 0dec2d07-94a8-4227-8e69-8e5f06020a21]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.]
+== [12] runlib: --run-library launcher
+   exit=86 out=[] err=[[OrionBootstrapper] Orion desktop startup failed [Error code: 0c279a01-b875-4dcd-8807-c2daff6e6d8e]
+java.io.IOException: The handle is invalid
+	at java.base@21.0.12/java.io.FileInputStream.readBytes(Native Method)
+	at java.base@21.0.12/java.io.FileInputStream.read(FileInputStream.java:287)
+	at java.]

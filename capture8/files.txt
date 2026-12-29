@@ -1,0 +1,16 @@
+C:\Users\runneradmin\AppData\Local\OrionOnline\.orion-bootstrapper-5391686804150384921.exe	124112896
+C:\Users\runneradmin\AppData\Local\OrionOnline\dxil.dll	2070824
+C:\Users\runneradmin\AppData\Local\OrionOnline\libEGL.dll	283648
+C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll	61739008
+C:\Users\runneradmin\AppData\Local\OrionOnline\libGLESv2.dll	142848
+C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll	139264
+C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe	112607232
+C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.dat	2124
+C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.exe	5088514
+C:\Users\runneradmin\AppData\Local\OrionOnline\launcher\dxil.dll	2070824
+C:\Users\runneradmin\AppData\Local\OrionOnline\launcher\libEGL.dll	283648
+C:\Users\runneradmin\AppData\Local\OrionOnline\launcher\libgallium_wgl.dll	61739008
+C:\Users\runneradmin\AppData\Local\OrionOnline\launcher\libGLESv2.dll	142848
+C:\Users\runneradmin\AppData\Local\OrionOnline\launcher\opengl32.dll	139264
+C:\Users\runneradmin\AppData\Local\OrionOnline\self-update\update-18112673866803877318\OrionBootstrapper.exe	124112896
+C:\Users\runneradmin\AppData\Local\OrionOnline\self-update\update-9220495337529042609\6da460bb5116f63599ff913c24d43220f2aacd36da60641001c8a040c6562371.18416356242264421853.part	119177216
