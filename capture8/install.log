@@ -1,0 +1,72 @@
+﻿2026-12-29 03:55:14.054   Log opened. (Time zone: UTC+00:00)
+2026-12-29 03:55:14.055   Setup version: Inno Setup version 6.7.4
+2026-12-29 03:55:14.055   Original Setup EXE: D:\a\connect\connect\OrionSetup.exe
+2026-12-29 03:55:14.055   Setup command line: /SL5="$2018A,34152054,969216,D:\a\connect\connect\OrionSetup.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG=capture8\install.log
+2026-12-29 03:55:14.055   Windows version: 10.0.26100
+2026-12-29 03:55:14.055   Windows architecture: x64 (64-bit)
+2026-12-29 03:55:14.055   Machine types supported by system: x86 x64
+2026-12-29 03:55:14.055   User privileges: Administrative
+2026-12-29 03:55:14.059   Administrative install mode: No
+2026-12-29 03:55:14.059   Install mode root key: HKEY_CURRENT_USER
+2026-12-29 03:55:14.059   64-bit install mode: Yes
+2026-12-29 03:55:14.059   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-29 03:55:14.061   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-9MHEJUVQZ2.tmp
+2026-12-29 03:55:14.583   Found 1 files to register with RestartManager.
+2026-12-29 03:55:14.583   Calling RestartManager's RmGetList.
+2026-12-29 03:55:14.587   RmGetList finished successfully.
+2026-12-29 03:55:14.587   RestartManager found no applications using one of our files.
+2026-12-29 03:55:14.593   Starting the installation process.
+2026-12-29 03:55:14.593   Creating directory: C:\Users\runneradmin\AppData\Local\OrionOnline
+2026-12-29 03:55:14.595   Directory for uninstall files: C:\Users\runneradmin\AppData\Local\OrionOnline
+2026-12-29 03:55:14.595   Creating new uninstall log: C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.dat
+2026-12-29 03:55:14.682   -- File entry --
+2026-12-29 03:55:14.684   Dest filename: C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.exe
+2026-12-29 03:55:14.684   Non-default bitness: 32-bit
+2026-12-29 03:55:14.829   Time stamp of our file: 2026-12-29 03:55:13.605
+2026-12-29 03:55:14.829   Installing the file.
+2026-12-29 03:55:14.844   Successfully installed the file.
+2026-12-29 03:55:14.844   -- File entry --
+2026-12-29 03:55:14.844   Dest filename: C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+2026-12-29 03:55:14.844   Time stamp of our file: 2026-12-26 12:37:22.000
+2026-12-29 03:55:14.844   Installing the file.
+2026-12-29 03:55:18.128   Successfully installed the file.
+2026-12-29 03:55:18.128   -- Icon entry --
+2026-12-29 03:55:18.128   Dest filename: C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Orion Online.lnk
+2026-12-29 03:55:18.129   Creating the icon.
+2026-12-29 03:55:18.714   Successfully created the icon.
+2026-12-29 03:55:18.719   -- Registry entry --
+2026-12-29 03:55:18.719   Key: HKEY_CURRENT_USER\Software\Classes\oriononline
+2026-12-29 03:55:18.719   Creating or opening the key.
+2026-12-29 03:55:18.719   Creating or setting the value.
+2026-12-29 03:55:18.719   Successfully created or set the value.
+2026-12-29 03:55:18.720   -- Registry entry --
+2026-12-29 03:55:18.720   Key: HKEY_CURRENT_USER\Software\Classes\oriononline
+2026-12-29 03:55:18.720   Value name: URL Protocol
+2026-12-29 03:55:18.720   Creating or opening the key.
+2026-12-29 03:55:18.720   Creating or setting the value.
+2026-12-29 03:55:18.720   Successfully created or set the value.
+2026-12-29 03:55:18.720   -- Registry entry --
+2026-12-29 03:55:18.720   Key: HKEY_CURRENT_USER\Software\Classes\oriononline\DefaultIcon
+2026-12-29 03:55:18.720   Creating or opening the key.
+2026-12-29 03:55:18.720   Creating or setting the value.
+2026-12-29 03:55:18.720   Successfully created or set the value.
+2026-12-29 03:55:18.720   -- Registry entry --
+2026-12-29 03:55:18.720   Key: HKEY_CURRENT_USER\Software\Classes\oriononline\shell\open\command
+2026-12-29 03:55:18.720   Creating or opening the key.
+2026-12-29 03:55:18.720   Creating or setting the value.
+2026-12-29 03:55:18.720   Successfully created or set the value.
+2026-12-29 03:55:18.720   -- Registry entry --
+2026-12-29 03:55:18.720   Key: HKEY_CURRENT_USER\Software\OrionOnline\Installer
+2026-12-29 03:55:18.720   Value name: ToastAppId
+2026-12-29 03:55:18.720   Creating or opening the key.
+2026-12-29 03:55:18.721   Creating or setting the value.
+2026-12-29 03:55:18.721   Successfully created or set the value.
+2026-12-29 03:55:18.721   Saving uninstall information.
+2026-12-29 03:55:18.721   Creating new uninstall key: HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\OrionOnline.Desktop_is1
+2026-12-29 03:55:18.721   Writing uninstall key values.
+2026-12-29 03:55:18.721   Detected previous administrative 64-bit install? No
+2026-12-29 03:55:18.721   Detected previous administrative 32-bit install? No
+2026-12-29 03:55:18.732   Installation process succeeded.
+2026-12-29 03:55:18.734   Need to restart Windows? No
+2026-12-29 03:55:18.737   Deinitializing Setup.
+2026-12-29 03:55:18.744   Log closed.
