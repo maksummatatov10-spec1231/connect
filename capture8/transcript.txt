@@ -78,3 +78,12 @@ java.io.IOException: The handle is invalid
 	at java.base@21.0.12/java.io.FileInputStream.readBytes(Native Method)
 	at java.base@21.0.12/java.io.FileInputStream.read(FileInputStream.java:287)
 	at java.]
+  pushed: capture8: argument probing
+== normal run 45 s ==
+  t=5 pid=9788 cmd="C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe" gl=[opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll;lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll]
+  t=10 pid=9276 cmd=C:\Users\runneradmin\AppData\Local\OrionOnline\self-update\update-18112673866803877318\OrionBootstrapper.exe --orion-self-update C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe 9788 6da460bb5116f63599ff913c24d43220f2aacd36da60641001c8a040c6562371 45 gl=[]
+  pushed: capture8: normal run with mesa in runtime dir
+**********************
+PowerShell transcript end
+End time: 20261229035559
+**********************
