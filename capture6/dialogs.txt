@@ -1,0 +1,3 @@
+l=2 t=15 win='Orion Online' texts=[A critical error occurred.
+
+Error code: 5ab02bb9-d207-43f9-93e7-bcdf662a292f] buttons=[OK,Close]

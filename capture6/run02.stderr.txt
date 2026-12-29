@@ -1,0 +1,30 @@
+[OrionLauncher] OrionLauncher stopped unexpectedly [Error code: 5ab02bb9-d207-43f9-93e7-bcdf662a292f]
+java.lang.IllegalStateException: There is no OpenGL context current in the current thread.
+	at org.lwjgl.opengl.GL.createCapabilities(GL.java:429)
+	at org.lwjgl.opengl.GL.createCapabilities(GL.java:358)
+	at org.lwjgl.opengl.GL.createCapabilities(GL.java:342)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:581)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:83)
+	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:62)
+	at com.orion.launcher.lwjgl3.NativeEntryPoint.run(NativeEntryPoint.java:13)
+[OrionBootstrapper] Launcher update failed [Error code: 703b9ede-d8ae-4030-93db-c6cefd25542c]
+com.orion.a.a.f: Launcher did not start
+	at com.orion.a.a.h.update(LauncherUpdateService.java:128)
+	at com.orion.a.a.h.execute(LauncherUpdateService.java:64)
+	at com.orion.a.a.h.lambda$start$1(LauncherUpdateService.java:42)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base@21.0.12/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base@21.0.12/java.lang.Thread.run(Thread.java:1583)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:896)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:872)
+Caused by: java.io.IOException: launcher did not finish starting
+	at com.orion.b.c.k.startAndWait(DesktopProcess.java:86)
+	at com.orion.b.c.k.startAndWait(DesktopProcess.java:70)
+	at com.orion.a.a.h.lambda$update$3(LauncherUpdateService.java:118)
+	at com.orion.b.c.i.replace(DesktopInstall.java:221)
+	at com.orion.a.a.h.update(LauncherUpdateService.java:123)
+	... 8 more
