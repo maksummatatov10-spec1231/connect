@@ -82,3 +82,16 @@ system opengl32 size: 999424
   err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
   err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
   err| 		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+  pushed: capture11: launch 5
+== launch 6
+  l=6 t=5 alive=False size=112MiB win=[csrss|Orion Online ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  err| [LWJGL] GLFW_API_UNAVAILABLE error
+  err| 	Description : WGL: The driver does not appear to support OpenGL
+  err| 	Stacktrace  :
+  err| 		org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:1007)
+  err| 		org.lwjgl.glfw.GLFW.glfwCreateWindow(GLFW.java:1026)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:529)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+  err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+  err| 		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
