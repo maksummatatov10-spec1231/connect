@@ -1,12 +1,12 @@
-D:\a\connect\connect\game-raw\game\bin\awt.dll	1505400
-D:\a\connect\connect\game-raw\game\bin\fontmanager.dll	1005704
-D:\a\connect\connect\game-raw\game\bin\freetype.dll	562816
-D:\a\connect\connect\game-raw\game\bin\java.dll	10752
-D:\a\connect\connect\game-raw\game\bin\javaaccessbridge.dll	312976
-D:\a\connect\connect\game-raw\game\bin\jawt.dll	21624
-D:\a\connect\connect\game-raw\game\bin\jvm.dll	9728
-D:\a\connect\connect\game-raw\game\bin\lcms.dll	261240
-D:\a\connect\connect\game-raw\game\bin\msvcp140.dll	575568
-D:\a\connect\connect\game-raw\game\bin\OrionGame.dll	115765248
-D:\a\connect\connect\game-raw\game\bin\vcruntime140_1.dll	49776
-D:\a\connect\connect\game-raw\game\bin\vcruntime140.dll	120400
+115765248	9a220002df021eb2aa796c56e221c4746fe652cbe7c2f7c183a9f2e93fd42620	game\bin\OrionGame.dll
+1505400	8f7dcd20ae2e5e22472f237d87777659f96af2d22a9c9ba6a3b4650e93605bac	game\bin\awt.dll
+1005704	1f5e8e676a0a15a4752d60c1d4c0ecf7897734c45e558e448975823e23736bac	game\bin\fontmanager.dll
+562816	a992256a1adb86386c2c546b77d211218824ed9d61cd9ce44bb786f2de7cd01e	game\bin\freetype.dll
+10752	fb030f108036f66934ff47d99868143f913100cd6ad1bc464d4fa65e6ebd7e90	game\bin\java.dll
+312976	9fa8d2c023ad4a7162183d571b23730dfaafac3a8d165face12612448d623ec9	game\bin\javaaccessbridge.dll
+21624	81895833928575b6b3822915762bf86a281805480b94c71fb7c86fb60a3085ed	game\bin\jawt.dll
+9728	c187c8da1bb3d7affc1f953682789be4ce60d842e2b7d460884942e1e9cc1236	game\bin\jvm.dll
+261240	e6a316e1d9afd8a9416df52455791a6fc2e60d4c8bd778bb257778d05296ea84	game\bin\lcms.dll
+575568	b99eb28a471311113f5c4109cb3c463f39cfd9bdb3b07f706204dedddb4516a1	game\bin\msvcp140.dll
+120400	052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4	game\bin\vcruntime140.dll
+49776	6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8	game\bin\vcruntime140_1.dll

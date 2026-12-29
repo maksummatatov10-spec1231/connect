@@ -1,0 +1,620 @@
+[
+ {
+  "file": "OrionGame.dll",
+  "size": 115765248,
+  "sha256": "9a220002df021eb2aa796c56e221c4746fe652cbe7c2f7c183a9f2e93fd42620",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 51736576,
+    "entropy": 6.19
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x3158000",
+    "raw_size": 53248,
+    "entropy": 6.132
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x3165000",
+    "raw_size": 8192,
+    "entropy": 3.624
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x3168000",
+    "raw_size": 8192,
+    "entropy": 4.646
+   },
+   {
+    "name": ".rodata",
+    "vaddr": "0x316a000",
+    "raw_size": 28672,
+    "entropy": 6.463
+   },
+   {
+    "name": ".svm_hea",
+    "vaddr": "0x3171000",
+    "raw_size": 63606784,
+    "entropy": 6.691
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x6e1a000",
+    "raw_size": 319488,
+    "entropy": 5.467
+   }
+  ],
+  "timestamp": 1798420386,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 115769344
+ },
+ {
+  "file": "awt.dll",
+  "size": 1505400,
+  "sha256": "8f7dcd20ae2e5e22472f237d87777659f96af2d22a9c9ba6a3b4650e93605bac",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 995328,
+    "entropy": 6.376
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0xf4000",
+    "raw_size": 291328,
+    "entropy": 5.491
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x13c000",
+    "raw_size": 53760,
+    "entropy": 3.463
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x16e000",
+    "raw_size": 53248,
+    "entropy": 6.111
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x17b000",
+    "raw_size": 85504,
+    "entropy": 4.971
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x190000",
+    "raw_size": 14848,
+    "entropy": 5.443
+   }
+  ],
+  "timestamp": 992520273,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 1654784
+ },
+ {
+  "file": "fontmanager.dll",
+  "size": 1005704,
+  "sha256": "1f5e8e676a0a15a4752d60c1d4c0ecf7897734c45e558e448975823e23736bac",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 713216,
+    "entropy": 6.525
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0xb0000",
+    "raw_size": 244224,
+    "entropy": 5.96
+   },
+   {
+    "name": ".data",
+    "vaddr": "0xec000",
+    "raw_size": 3072,
+    "entropy": 3.53
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0xef000",
+    "raw_size": 31744,
+    "entropy": 5.994
+   },
+   {
+    "name": "_RDATA",
+    "vaddr": "0xf7000",
+    "raw_size": 512,
+    "entropy": 0.247
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0xf8000",
+    "raw_size": 1024,
+    "entropy": 3.226
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0xf9000",
+    "raw_size": 512,
+    "entropy": 4.182
+   }
+  ],
+  "timestamp": 722708036,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 1024000
+ },
+ {
+  "file": "freetype.dll",
+  "size": 562816,
+  "sha256": "a992256a1adb86386c2c546b77d211218824ed9d61cd9ce44bb786f2de7cd01e",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 374784,
+    "entropy": 6.411
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x5d000",
+    "raw_size": 142336,
+    "entropy": 6.211
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x80000",
+    "raw_size": 7680,
+    "entropy": 2.969
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x83000",
+    "raw_size": 23040,
+    "entropy": 5.759
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x89000",
+    "raw_size": 1024,
+    "entropy": 3.204
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x8a000",
+    "raw_size": 2560,
+    "entropy": 5.131
+   }
+  ],
+  "timestamp": 2239573700,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 569344
+ },
+ {
+  "file": "java.dll",
+  "size": 10752,
+  "sha256": "fb030f108036f66934ff47d99868143f913100cd6ad1bc464d4fa65e6ebd7e90",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 3584,
+    "entropy": 6.014
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x2000",
+    "raw_size": 4608,
+    "entropy": 4.464
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x4000",
+    "raw_size": 512,
+    "entropy": 0.518
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x5000",
+    "raw_size": 512,
+    "entropy": 2.891
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x6000",
+    "raw_size": 512,
+    "entropy": 0.572
+   }
+  ],
+  "timestamp": 1798420387,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 28672
+ },
+ {
+  "file": "javaaccessbridge.dll",
+  "size": 312976,
+  "sha256": "9fa8d2c023ad4a7162183d571b23730dfaafac3a8d165face12612448d623ec9",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 173568,
+    "entropy": 6.363
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x2c000",
+    "raw_size": 112128,
+    "entropy": 5.525
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x48000",
+    "raw_size": 3072,
+    "entropy": 2.136
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x4a000",
+    "raw_size": 8192,
+    "entropy": 5.236
+   },
+   {
+    "name": ".fptable",
+    "vaddr": "0x4c000",
+    "raw_size": 512,
+    "entropy": -0.0
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x4d000",
+    "raw_size": 2048,
+    "entropy": 3.333
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x4e000",
+    "raw_size": 2048,
+    "entropy": 4.974
+   }
+  ],
+  "timestamp": 3128408320,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 323584
+ },
+ {
+  "file": "jawt.dll",
+  "size": 21624,
+  "sha256": "81895833928575b6b3822915762bf86a281805480b94c71fb7c86fb60a3085ed",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 4096,
+    "entropy": 5.699
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x2000",
+    "raw_size": 3584,
+    "entropy": 4.088
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x3000",
+    "raw_size": 512,
+    "entropy": 0.518
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x4000",
+    "raw_size": 512,
+    "entropy": 2.943
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x5000",
+    "raw_size": 1024,
+    "entropy": 3.164
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x6000",
+    "raw_size": 512,
+    "entropy": 0.552
+   }
+  ],
+  "timestamp": 3225959476,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 28672
+ },
+ {
+  "file": "jvm.dll",
+  "size": 9728,
+  "sha256": "c187c8da1bb3d7affc1f953682789be4ce60d842e2b7d460884942e1e9cc1236",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 3584,
+    "entropy": 5.958
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x2000",
+    "raw_size": 3584,
+    "entropy": 3.982
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x3000",
+    "raw_size": 512,
+    "entropy": 0.518
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x4000",
+    "raw_size": 512,
+    "entropy": 2.923
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x5000",
+    "raw_size": 512,
+    "entropy": 0.545
+   }
+  ],
+  "timestamp": 1798420387,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 24576
+ },
+ {
+  "file": "lcms.dll",
+  "size": 261240,
+  "sha256": "e6a316e1d9afd8a9416df52455791a6fc2e60d4c8bd778bb257778d05296ea84",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 190464,
+    "entropy": 6.45
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x30000",
+    "raw_size": 33280,
+    "entropy": 5.425
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x39000",
+    "raw_size": 12288,
+    "entropy": 1.69
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x3d000",
+    "raw_size": 11264,
+    "entropy": 5.425
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x40000",
+    "raw_size": 1024,
+    "entropy": 3.156
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x41000",
+    "raw_size": 1536,
+    "entropy": 4.949
+   }
+  ],
+  "timestamp": 780373671,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 2,
+  "size_of_image": 270336
+ },
+ {
+  "file": "msvcp140.dll",
+  "size": 575568,
+  "sha256": "b99eb28a471311113f5c4109cb3c463f39cfd9bdb3b07f706204dedddb4516a1",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 342528,
+    "entropy": 6.374
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x55000",
+    "raw_size": 185344,
+    "entropy": 5.639
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x83000",
+    "raw_size": 7680,
+    "entropy": 3.887
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x87000",
+    "raw_size": 14848,
+    "entropy": 5.642
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x8b000",
+    "raw_size": 1024,
+    "entropy": 3.18
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x8c000",
+    "raw_size": 2560,
+    "entropy": 4.923
+   }
+  ],
+  "timestamp": 728352552,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 3,
+  "size_of_image": 577536
+ },
+ {
+  "file": "vcruntime140.dll",
+  "size": 120400,
+  "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 70656,
+    "entropy": 6.471
+   },
+   {
+    "name": "fothk",
+    "vaddr": "0x13000",
+    "raw_size": 4096,
+    "entropy": 0.016
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x14000",
+    "raw_size": 17408,
+    "entropy": 4.675
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x19000",
+    "raw_size": 1024,
+    "entropy": 2.54
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x1a000",
+    "raw_size": 3072,
+    "entropy": 4.847
+   },
+   {
+    "name": "_RDATA",
+    "vaddr": "0x1b000",
+    "raw_size": 512,
+    "entropy": 4.05
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0x1c000",
+    "raw_size": 1024,
+    "entropy": 3.205
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0x1d000",
+    "raw_size": 1024,
+    "entropy": 3.818
+   }
+  ],
+  "timestamp": 2016175142,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 3,
+  "size_of_image": 122880
+ },
+ {
+  "file": "vcruntime140_1.dll",
+  "size": 49776,
+  "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+  "machine": "0x8664",
+  "machine_name": "x64",
+  "sections": [
+   {
+    "name": ".text",
+    "vaddr": "0x1000",
+    "raw_size": 15360,
+    "entropy": 6.342
+   },
+   {
+    "name": ".rdata",
+    "vaddr": "0x5000",
+    "raw_size": 9216,
+    "entropy": 4.158
+   },
+   {
+    "name": ".data",
+    "vaddr": "0x8000",
+    "raw_size": 512,
+    "entropy": 1.659
+   },
+   {
+    "name": ".pdata",
+    "vaddr": "0x9000",
+    "raw_size": 1536,
+    "entropy": 3.074
+   },
+   {
+    "name": ".rsrc",
+    "vaddr": "0xa000",
+    "raw_size": 1024,
+    "entropy": 3.22
+   },
+   {
+    "name": ".reloc",
+    "vaddr": "0xb000",
+    "raw_size": 512,
+    "entropy": 3.748
+   }
+  ],
+  "timestamp": 392599414,
+  "characteristics": "0x2022",
+  "optional_magic": "0x20b",
+  "subsystem": 3,
+  "size_of_image": 49152
+ }
+]
