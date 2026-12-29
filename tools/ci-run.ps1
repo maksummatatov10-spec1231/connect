@@ -66,21 +66,22 @@ if (-not (Test-Path -LiteralPath $exe)) {
     for ($w = 0; $w -lt 120 -and -not (Test-Path -LiteralPath $exe); $w += 2) { Start-Sleep -Seconds 2 }
 }
 
-# страховка: если mesa в System32 нет, ставим
-$sysHash = (Get-FileHash "C:\Windows\System32\opengl32.dll" -Algorithm SHA256).Hash
-if ((Get-Item "C:\Windows\System32\opengl32.dll").Length -lt 200000) {
-    Write-Host "== fixing system opengl32 =="
-    $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest" -Headers @{ 'User-Agent'='ci' }
-    $asset = ($rel.assets | Where-Object { $_.name -like '*release-msvc.7z' } | Select-Object -First 1)
-    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile mesa.7z
-    & 7z e mesa.7z "-omesa_tmp" -y "x64\opengl32.dll" "x64\libgallium_wgl.dll" "x64\dxil.dll" 2>&1 | Select-Object -Last 1
-    $mesaFull = (Resolve-Path mesa_tmp).Path
-    & takeown /f "C:\Windows\System32\opengl32.dll" | Out-Null
-    & icacls "C:\Windows\System32\opengl32.dll" /grant "*S-1-5-32-544:(F)" | Out-Null
-    Copy-Item "$mesaFull\opengl32.dll" "C:\Windows\System32\opengl32.dll" -Force
-    Copy-Item "$mesaFull\libgallium_wgl.dll" "C:\Windows\System32\libgallium_wgl.dll" -Force
-    Copy-Item "$mesaFull\dxil.dll" "C:\Windows\System32\dxil.dll" -Force
-}
+# Всегда подменяем System32\opengl32.dll на mesa: у раннера там родная заглушка
+# GDI (999 424 B), у mesa — 139 264 B, так что проверять надо не размер, а факт
+# подмены. Файл принадлежит TrustedInstaller'у -> takeown + icacls.
+Write-Host "== system opengl32 -> mesa =="
+$rel = Invoke-RestMethod -Uri "https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest" -Headers @{ 'User-Agent'='ci' }
+$asset = ($rel.assets | Where-Object { $_.name -like '*release-msvc.7z' } | Select-Object -First 1)
+Invoke-WebRequest -Uri $asset.browser_download_url -OutFile mesa.7z
+& 7z e mesa.7z "-omesa_tmp" -y "x64\opengl32.dll" "x64\libgallium_wgl.dll" "x64\dxil.dll" 2>&1 | Select-Object -Last 1
+$mesaFull = (Resolve-Path mesa_tmp).Path
+$mesaHash = (Get-FileHash "$mesaFull\opengl32.dll" -Algorithm SHA256).Hash
+& takeown /f "C:\Windows\System32\opengl32.dll" | Out-Null
+& icacls "C:\Windows\System32\opengl32.dll" /grant "*S-1-5-32-544:(F)" | Out-Null
+Copy-Item "$mesaFull\opengl32.dll" "C:\Windows\System32\opengl32.dll" -Force
+Copy-Item "$mesaFull\libgallium_wgl.dll" "C:\Windows\System32\libgallium_wgl.dll" -Force
+Copy-Item "$mesaFull\dxil.dll" "C:\Windows\System32\dxil.dll" -Force
+"system opengl32 replaced: $(((Get-FileHash 'C:\Windows\System32\opengl32.dll' -Algorithm SHA256).Hash) -eq $mesaHash)" | Tee-Object -FilePath "$OutDir\sysgl.txt"
 Write-Host "system opengl32 size: $((Get-Item 'C:\Windows\System32\opengl32.dll').Length)"
 $env:GALLIUM_DRIVER = 'llvmpipe'; $env:MESA_LOADER_DRIVER_OVERRIDE = 'llvmpipe'
 $env:LIBGL_ALWAYS_SOFTWARE = '1'; $env:MESA_GL_VERSION_OVERRIDE = '4.6'; $env:MESA_GLSL_VERSION_OVERRIDE = '460'
