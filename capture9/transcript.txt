@@ -1,0 +1,23 @@
+**********************
+PowerShell transcript start
+Start time: 20261229040557
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\3d23d2b4-04fe-4642-9b92-a40705749084.ps1'
+Process ID: 4072
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+whoami: runnervm8z2it\runneradmin
+admin group: BUILTIN\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
+elevated: Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
+Compressed: 66311245
