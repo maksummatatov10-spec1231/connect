@@ -1,0 +1,11 @@
+[BootstrapperSelfUpdate] Bootstrapper installation failed [Error code: a68e3327-5447-481a-b8b9-2d48b64aadfe]
+java.nio.file.AccessDeniedException: C:\Users\runneradmin\AppData\Local\OrionOnline\.orion-bootstrapper-1675785394898520263.exe -> C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+	at java.base@21.0.12/sun.nio.fs.WindowsFileCopy.move(WindowsFileCopy.java:328)
+	at java.base@21.0.12/sun.nio.fs.WindowsFileSystemProvider.move(WindowsFileSystemProvider.java:291)
+	at java.base@21.0.12/java.nio.file.Files.move(Files.java:1430)
+	at com.orion.a.a.c.replaceAndRestart(BootstrapperSelfUpdate.java:226)
+	at com.orion.a.a.c.apply(BootstrapperSelfUpdate.java:205)
+	at com.orion.a.a.c.consumeArguments(BootstrapperSelfUpdate.java:52)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:81)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:57)
+	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
