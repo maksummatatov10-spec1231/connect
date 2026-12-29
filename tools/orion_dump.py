@@ -143,6 +143,12 @@ def walk_payload(data: bytes, depth: int, notes: list[str]) -> list[tuple[str, s
 
 
 def main() -> int:
+    # консоль Windows по умолчанию cp1252 и падает на кириллице
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser(description="читаемый дамп файлов Orion Online")
     ap.add_argument("path", nargs="?", default="")
     ap.add_argument("-o", "--out", default="")
