@@ -1,4 +1,4 @@
-[OrionLauncher] OrionLauncher stopped unexpectedly [Error code: 5ab02bb9-d207-43f9-93e7-bcdf662a292f]
+[OrionLauncher] OrionLauncher stopped unexpectedly [Error code: 99cd2f6a-8428-4955-81b0-5aecae726f66]
 java.lang.IllegalStateException: There is no OpenGL context current in the current thread.
 	at org.lwjgl.opengl.GL.createCapabilities(GL.java:429)
 	at org.lwjgl.opengl.GL.createCapabilities(GL.java:358)
@@ -10,7 +10,7 @@ java.lang.IllegalStateException: There is no OpenGL context current in the curre
 	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:83)
 	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:62)
 	at com.orion.launcher.lwjgl3.NativeEntryPoint.run(NativeEntryPoint.java:13)
-[OrionBootstrapper] Launcher update failed [Error code: 703b9ede-d8ae-4030-93db-c6cefd25542c]
+[OrionBootstrapper] Launcher update failed [Error code: 06c44aa4-3897-4d71-a441-780f94f3a032]
 com.orion.a.a.f: Launcher did not start
 	at com.orion.a.a.h.update(LauncherUpdateService.java:128)
 	at com.orion.a.a.h.execute(LauncherUpdateService.java:64)
