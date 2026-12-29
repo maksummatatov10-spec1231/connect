@@ -44,26 +44,13 @@ jobs:
           } else { Write-Host "OrionGame.dll not found" }
 
       - name: Strings
+        if: always()
         shell: pwsh
         run: |
-          $dll = Get-ChildItem game-raw -Recurse -Filter *.dll | Where-Object { $_.Name -match 'OrionGame' } | Select-Object -First 1
-          if (-not $dll) { return }
-          python -c @"
-import gzip, re, sys
-p = sys.argv[1]
-buf = open(p, 'rb').read()
-rx = re.compile(rb'[ -~]{6,}')
-keep = re.compile(rb'oriononline|/server/|/api/|\.ormf|manifest|bundle|artifact|sha-?256|ed25519|https?://|libgdx|skija|onnx|opengl|discord|planet|profile', re.I)
-hits = []
-for m in rx.finditer(buf):
-    s = m.group()
-    if keep.search(s):
-        hits.append(s.decode('latin1'))
-with gzip.open('game/strings.txt.gz', 'wt', encoding='utf-8') as fh:
-    for h in sorted(set(hits)):
-        fh.write(h + '\n')
-print('hits:', len(set(hits)))
-"@ $dll.FullName
+          $dll = Get-ChildItem game-raw -Recurse -Filter *.dll -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'OrionGame' } | Select-Object -First 1
+          if ($dll) {
+            python tools/mine_strings.py $dll.FullName -o game/strings.txt.gz
+          } else { Write-Host "OrionGame.dll not found" }
 
       - name: Commit
         if: always()
