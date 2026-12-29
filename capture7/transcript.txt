@@ -1,0 +1,81 @@
+**********************
+PowerShell transcript start
+Start time: 20261229035107
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\694f1c06-6d22-43a7-8531-6451691a4362.ps1'
+Process ID: 7676
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Size:       225957160
+Compressed: 66311245
+  mesa: dxil.dll 2070824
+  mesa: libEGL.dll 283648
+  mesa: libgallium_wgl.dll 61739008
+  mesa: libGLESv2.dll 142848
+  mesa: opengl32.dll 139264
+    modules:
+    modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; skija.dll=C:\Users\runneradmin\AppData\Local\Temp\skija_0.143.17_x64\skija.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+    modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; skija.dll=C:\Users\runneradmin\AppData\Local\Temp\skija_0.143.17_x64\skija.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+    modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; skija.dll=C:\Users\runneradmin\AppData\Local\Temp\skija_0.143.17_x64\skija.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+    modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; skija.dll=C:\Users\runneradmin\AppData\Local\Temp\skija_0.143.17_x64\skija.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+    modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; skija.dll=C:\Users\runneradmin\AppData\Local\Temp\skija_0.143.17_x64\skija.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+== stderr ==
+[BootstrapperSelfUpdate] Bootstrapper installation failed [Error code: c89be3e1-68fd-43d7-b16b-9086381a39c2]
+java.nio.file.AccessDeniedException: C:\Users\runneradmin\AppData\Local\OrionOnline\.orion-bootstrapper-15355397699175395267.exe -> C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+	at java.base@21.0.12/sun.nio.fs.WindowsFileCopy.move(WindowsFileCopy.java:328)
+	at java.base@21.0.12/sun.nio.fs.WindowsFileSystemProvider.move(WindowsFileSystemProvider.java:291)
+	at java.base@21.0.12/java.nio.file.Files.move(Files.java:1430)
+	at com.orion.a.a.c.replaceAndRestart(BootstrapperSelfUpdate.java:226)
+	at com.orion.a.a.c.apply(BootstrapperSelfUpdate.java:205)
+	at com.orion.a.a.c.consumeArguments(BootstrapperSelfUpdate.java:52)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:81)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:57)
+	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+[OrionLauncher] OrionLauncher stopped unexpectedly [Error code: 62239e3c-f88c-417f-95a2-baa7d9b782db]
+java.lang.IllegalStateException: There is no OpenGL context current in the current thread.
+	at org.lwjgl.opengl.GL.createCapabilities(GL.java:429)
+	at org.lwjgl.opengl.GL.createCapabilities(GL.java:358)
+	at org.lwjgl.opengl.GL.createCapabilities(GL.java:342)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:581)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:83)
+	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:62)
+	at com.orion.launcher.lwjgl3.NativeEntryPoint.run(NativeEntryPoint.java:13)
+[OrionBootstrapper] Launcher update failed [Error code: a3c5773e-c392-42f8-9d3d-ba3ef5caea3b]
+com.orion.a.a.f: Launcher did not start
+	at com.orion.a.a.h.update(LauncherUpdateService.java:128)
+	at com.orion.a.a.h.execute(LauncherUpdateService.java:64)
+	at com.orion.a.a.h.lambda$start$1(LauncherUpdateService.java:42)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base@21.0.12/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base@21.0.12/java.lang.Thread.run(Thread.java:1583)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:896)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:872)
+Caused by: java.io.IOException: launcher did not finish starting
+	at com.orion.b.c.j.startAndWait(DesktopProcess.java:86)
+	at com.orion.b.c.j.startAndWait(DesktopProcess.java:70)
+	at com.orion.a.a.h.lambda$update$3(LauncherUpdateService.java:118)
+	at com.orion.b.c.h.replace(DesktopInstall.java:221)
+	at com.orion.a.a.h.update(LauncherUpdateService.java:123)
+== stdout ==
+[BootstrapperSelfUpdate] Installing bootstrapper update: C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+[BootstrapperSelfUpdate] Previous bootstrapper restarted.
+  pushed: capture7: process trace
+**********************
+PowerShell transcript end
+End time: 20261229035144
+**********************
