@@ -1,0 +1,88 @@
+name: capture on windows
+
+# Runs the real thing on a real Windows runner: GitHub-hosted windows-latest VMs
+# have an interactive desktop session ("console"), so the launcher can start,
+# talk to its update server and download the game. Everything it leaves on disk
+# is inventoried; screenshots show the UI so the next run can drive it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to watch after launch"
+        default: "10"
+      clicks:
+        description: "Optional click list, e.g. 640,400:10 640,520:20"
+        default: ""
+  push:
+    tags: ["capture-win"]
+
+permissions:
+  contents: write
+
+env:
+  BRANCH: arena/fe0cbf64-connect
+
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Capture
+        shell: pwsh
+        run: |
+          $minutes = 10
+          $clicks = @()
+          if ("${{ inputs.minutes }}" -ne "") { $minutes = [int]"${{ inputs.minutes }}" }
+          if ("${{ inputs.clicks }}" -ne "") { $clicks = "${{ inputs.clicks }}".Split(" ") }
+          ./tools/ci-capture.ps1 -Minutes $minutes -Clicks $clicks -OutDir capture
+
+      - name: Inventory what was downloaded
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:LOCALAPPDATA "OrionOnline"
+          if (Test-Path $root) {
+            python tools/game_inventory.py $root capture/report
+          }
+          Get-ChildItem capture | ForEach-Object { Write-Host "$($_.Name) $($_.Length)" }
+
+      - name: Decompile jars if the launcher shipped Java code
+        shell: pwsh
+        run: |
+          $jars = Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA "OrionOnline") -Recurse -Include *.jar -ErrorAction SilentlyContinue
+          Write-Host "jars: $($jars.Count)"
+          if ($jars.Count -gt 0) {
+            Invoke-WebRequest -Uri "https://repo1.maven.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar" -OutFile cfr.jar
+            New-Item -ItemType Directory -Force -Path decompiled | Out-Null
+            foreach ($jar in $jars) {
+              $name = ($jar.FullName -replace '[\\/:*?"<>|]', '_')
+              Write-Host "decompiling $($jar.FullName)"
+              & java -jar cfr.jar $jar.FullName --outputdir "decompiled\$name" --comments false --silent true 2>&1 | Select-Object -Last 5
+            }
+            $count = (Get-ChildItem decompiled -Recurse -Filter *.java -ErrorAction SilentlyContinue).Count
+            Write-Host "java files: $count"
+            if ($count -gt 0) {
+              tar -czf capture/decompiled.tar.gz decompiled
+            }
+          }
+
+      - name: Commit capture
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # keep screenshots + reports; the full tree only if it is small
+          $zip = "capture/orion-tree.zip"
+          if ((Test-Path $zip) -and ((Get-Item $zip).Length -lt 40MB)) {
+            Write-Host "shipping the tree zip too"
+          } else {
+            Remove-Item $zip -ErrorAction SilentlyContinue
+          }
+          Get-ChildItem capture -Recurse -File | Where-Object { $_.Length -gt 10MB } | Remove-Item -Force -ErrorAction SilentlyContinue
+          git add -f capture
+          git commit -m "chore: windows capture of the game install [skip ci]"
+          git push origin HEAD:arena/fe0cbf64-connect
