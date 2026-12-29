@@ -38,12 +38,22 @@ jobs:
           $minutes = 10
           $clicks = @()
           if ("${{ inputs.minutes }}" -ne "") { $minutes = [int]"${{ inputs.minutes }}" }
-          if ("${{ inputs.clicks }}" -ne "") { $clicks = "${{ inputs.clicks }}".Split(" ") }
-          ./tools/ci-capture.ps1 -Minutes $minutes -Clicks $clicks -OutDir capture
+          if ("${{ inputs.clicks }}".Trim() -ne "") {
+            $clicks = "${{ inputs.clicks }}".Trim() -split '\s+' | Where-Object { $_ }
+          }
+          New-Item -ItemType Directory -Force -Path capture | Out-Null
+          Start-Transcript -Path capture/transcript.txt -Force | Out-Null
+          $code = 0
+          try { ./tools/ci-capture.ps1 -Minutes $minutes -Clicks $clicks -OutDir capture }
+          catch { Write-Host "CAPTURE ERROR: $_"; Write-Host $_.ScriptStackTrace; $code = 1 }
+          finally { Stop-Transcript | Out-Null }
+          Write-Host "capture exit: $code"
 
       - name: Inventory what was downloaded
+        if: always()
         shell: pwsh
         run: |
+          python -m pip install --quiet --disable-pip-version-check pefile
           $root = Join-Path $env:LOCALAPPDATA "OrionOnline"
           if (Test-Path $root) {
             python tools/game_inventory.py $root capture/report
@@ -51,6 +61,7 @@ jobs:
           Get-ChildItem capture | ForEach-Object { Write-Host "$($_.Name) $($_.Length)" }
 
       - name: Decompile jars if the launcher shipped Java code
+        if: always()
         shell: pwsh
         run: |
           $jars = Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA "OrionOnline") -Recurse -Include *.jar -ErrorAction SilentlyContinue
@@ -66,11 +77,19 @@ jobs:
             $count = (Get-ChildItem decompiled -Recurse -Filter *.java -ErrorAction SilentlyContinue).Count
             Write-Host "java files: $count"
             if ($count -gt 0) {
-              tar -czf capture/decompiled.tar.gz decompiled
+              tar -czf decompiled.tar.gz decompiled
+              if ((Get-Item decompiled.tar.gz).Length -lt 60MB) {
+                Move-Item decompiled.tar.gz capture/decompiled.tar.gz
+              } else {
+                Write-Host "decompiled.tar.gz is too big, keeping only a file list"
+                Get-ChildItem decompiled -Recurse -File | ForEach-Object { $_.FullName } |
+                  Set-Content capture/decompiled-files.txt
+              }
             }
           }
 
       - name: Commit capture
+        if: always()
         shell: pwsh
         run: |
           git config user.name  "github-actions[bot]"
@@ -84,5 +103,9 @@ jobs:
           }
           Get-ChildItem capture -Recurse -File | Where-Object { $_.Length -gt 10MB } | Remove-Item -Force -ErrorAction SilentlyContinue
           git add -f capture
-          git commit -m "chore: windows capture of the game install [skip ci]"
-          git push origin HEAD:arena/fe0cbf64-connect
+          if (git diff --cached --quiet) {
+            Write-Host "nothing to commit"
+          } else {
+            git commit -m "chore: windows capture of the game install [skip ci]"
+            git push origin HEAD:arena/fe0cbf64-connect
+          }

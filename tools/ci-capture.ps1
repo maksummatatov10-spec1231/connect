@@ -14,6 +14,9 @@ param(
     [string]$OutDir = "capture"
 )
 
+# пустые элементы (например, "" из разбора строки) ломают разбор координат
+$Clicks = @($Clicks | Where-Object { $_ -match '^\s*\d+\s*,\s*\d+' })
+
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
 
@@ -122,10 +125,9 @@ for ($i = 0; $i -lt $steps; $i++) {
 
     if ($clickIndex -lt $Clicks.Count -and ($elapsed % 60) -eq 0) {
         $spec = $Clicks[$clickIndex]
-        $parts = $spec.Split(':')
-        $coords = $parts[0].Split(',')
+        $coords = $spec.Split(':')[0].Split(',')
         Write-Host "click #$($clickIndex + 1) at $($coords[0]),$($coords[1]) (t=$elapsed s)"
-        Click-At ([int]$coords[0]) ([int]$coords[1])
+        try { Click-At ([int]$coords[0]) ([int]$coords[1]) } catch { Write-Host "click failed: $_" }
         Start-Sleep -Seconds 2
         $clickIndex++
     }
@@ -184,6 +186,35 @@ $lines += (Get-NetTCPConnection -ErrorAction SilentlyContinue |
            Where-Object { $_.RemoteAddress -notmatch '^(127\.|::1|0\.0\.0\.0|10\.|172\.1[6-9]\.|172\.2|172\.3|192\.168)' } |
            ForEach-Object { "$($_.State) $($_.RemoteAddress):$($_.RemotePort)" } | Sort-Object -Unique)
 $lines | Set-Content -LiteralPath "$OutDir\tree.txt" -Encoding UTF8
+
+# где вообще появились данные: верхние каталоги профиля и корня диска
+$lines += ""
+$lines += "== top-level dirs of C:\ =="
+Get-ChildItem "C:\" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+    $sz = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -ErrorAction SilentlyContinue |
+           Measure-Object -Property Length -Sum).Sum
+    $lines += ("{0}`t{1:N1} MiB`t{2}" -f $_.Name, ($sz / 1MB), $_.LastWriteTimeUtc)
+}
+$lines += ""
+$lines += "== top-level dirs of LOCALAPPDATA / APPDATA (newest first) =="
+foreach ($base in @($env:LOCALAPPDATA, $env:APPDATA, $env:PROGRAMDATA)) {
+    Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 15 |
+        ForEach-Object {
+            $sz = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -ErrorAction SilentlyContinue |
+                   Measure-Object -Property Length -Sum).Sum
+            $lines += ("{0} | {1}`t{2:N1} MiB`t{3}" -f (Split-Path $base -Leaf), $_.Name, ($sz / 1MB), $_.LastWriteTimeUtc)
+        }
+}
+$lines | Set-Content -LiteralPath "$OutDir\tree2.txt" -Encoding UTF8
+
+# манифест релиза: он и есть карта всей игры
+Get-ChildItem -Path $env:LOCALAPPDATA, $env:APPDATA -Recurse -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Length -lt 2MB -and ($_.Extension -in '.ormf', '.json', '.yml', '.yaml') } |
+    ForEach-Object {
+        $safe = ($_.FullName -replace '[\\/:*?"<>|]', '_')
+        Copy-Item -LiteralPath $_.FullName -Destination "$OutDir\mfst-$safe" -Force -ErrorAction SilentlyContinue
+    }
 
 # логи, которые мог написать лаунчер
 foreach ($dir in $watch) {
