@@ -22,11 +22,13 @@ jobs:
           ref: arena/fe0cbf64-connect
 
       - name: Elevate and run
-        shell: powershell
+        shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path capture9 | Out-Null
+          Start-Transcript -Path capture9/transcript.txt -Force | Out-Null
           try { & .\tools\ci-elevate.ps1 -OutDir capture9 }
-          catch { Write-Host "ERROR: $_" }
+          catch { Write-Host "ERROR: $_"; Write-Host $_.ScriptStackTrace }
+          finally { Stop-Transcript | Out-Null }
 
       - name: Commit
         if: always()
