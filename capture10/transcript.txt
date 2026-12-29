@@ -25,3 +25,18 @@ icacls:  processed file: C:\Windows\System32\opengl32.dll | Successfully process
 copy: ok
 sys opengl32 after:  096D79FD497F064D8B8876A2D836365F42F31755E08B0E80E2A86D71748FCD5F
 replaced: True
+  pushed: capture10: system opengl32 = mesa
+== launch 1
+  t=5 alive=True size=112MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  t=10 alive=False size=231MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  err| [BootstrapperSelfUpdate] Bootstrapper installation failed [Error code: f788033c-2039-439d-84bb-2ae3654fbc53]
+  err| java.nio.file.AccessDeniedException: C:\Users\runneradmin\AppData\Local\OrionOnline\.orion-bootstrapper-7568369849335940995.exe -> C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+  err| 	at java.base@21.0.12/sun.nio.fs.WindowsFileCopy.move(WindowsFileCopy.java:328)
+  err| 	at java.base@21.0.12/sun.nio.fs.WindowsFileSystemProvider.move(WindowsFileSystemProvider.java:291)
+  err| 	at java.base@21.0.12/java.nio.file.Files.move(Files.java:1430)
+  err| 	at com.orion.a.a.c.replaceAndRestart(BootstrapperSelfUpdate.java:226)
+  err| 	at com.orion.a.a.c.apply(BootstrapperSelfUpdate.java:205)
+  err| 	at com.orion.a.a.c.consumeArguments(BootstrapperSelfUpdate.java:52)
+  err| 	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:81)
+  err| 	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:57)
+  err| 	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
