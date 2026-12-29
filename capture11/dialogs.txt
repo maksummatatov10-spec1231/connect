@@ -7,3 +7,6 @@ Error code: 71b7bf33-74cd-4af7-b251-45dcc1c99a9a] buttons=[OK,Close]
 l=3 t=5 win='Orion Online' texts=[A critical error occurred.
 
 Error code: 71b7bf33-74cd-4af7-b251-45dcc1c99a9a] buttons=[OK,Close]
+l=4 t=5 win='Orion Online' texts=[A critical error occurred.
+
+Error code: 71b7bf33-74cd-4af7-b251-45dcc1c99a9a] buttons=[OK,Close]
