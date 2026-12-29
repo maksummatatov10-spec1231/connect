@@ -1,0 +1,23 @@
+[LWJGL] GLFW_API_UNAVAILABLE error
+	Description : WGL: The driver does not appear to support OpenGL
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:1007)
+		org.lwjgl.glfw.GLFW.glfwCreateWindow(GLFW.java:1026)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:529)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:119)
+		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:51)
+		java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+[OrionBootstrapper] Orion desktop startup failed [Error code: 3dffe5bc-f28e-45e6-ab64-0b768d8e2496]
+com.badlogic.gdx.utils.GdxRuntimeException: Couldn't create window
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:539)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:119)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:51)
+	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)

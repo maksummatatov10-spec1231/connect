@@ -1,0 +1,36 @@
+**********************
+PowerShell transcript start
+Start time: 20261229032628
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\0ecc8186-c804-4f1c-b8c9-5a0ac0cccd29.ps1'
+Process ID: 6084
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+== install ==
+exe: True
+== one run, no GL, 90 s ==
+t=5 exited=True
+== files ==
+  C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe 112607232
+  C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.dat 2124
+  C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.exe 5088514
+== mine OrionBootstrapper.exe (107.4 MiB)
+  hits: 1057
+== mine unins000.exe (4.9 MiB)
+  hits: 23
+== done ==
+**********************
+PowerShell transcript end
+End time: 20261229032647
+**********************
