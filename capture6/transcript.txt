@@ -45,3 +45,58 @@ Compressed: 66311245
   err| 	at java.base@21.0.12/java.lang.Thread.run(Thread.java:1583)
   err| 	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:896)
   err| 	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:872)
+  pushed: capture6: launch 1 done
+== launch 2
+  launch=2 t=  5 alive=True root=364MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 10 alive=True root=490MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  DIALOG l=2 t=15 win='Orion Online' texts=[A critical error occurred.
+
+Error code: 99cd2f6a-8428-4955-81b0-5aecae726f66] buttons=[OK,Close]
+  proc| pid=6008 ppid=6604 path=C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe cmd="C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe" ws=377995264
+  proc|   modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+  launch=2 t= 15 alive=True root=391MiB win=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 20 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 25 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 30 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 35 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 40 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  proc| pid=6008 ppid=6604 path=C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe cmd="C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe" ws=377585664
+  proc|   modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+  launch=2 t= 45 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 50 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 55 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 60 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 65 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 70 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 75 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 80 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 85 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  proc| pid=6008 ppid=6604 path=C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe cmd="C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe" ws=377901056
+  proc|   modules: lwjgl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl.dll ; glfw.dll=C:\Users\RUNNER~1\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\glfw.dll ; opengl32.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\opengl32.dll ; libgallium_wgl.dll=C:\Users\runneradmin\AppData\Local\OrionOnline\libgallium_wgl.dll ; lwjgl_opengl.dll=C:\Users\runneradmin\AppData\Local\Temp\OrionOnline\lwjgl\3.4.1+2\x64\lwjgl_opengl.dll ; D3DCOMPILER_47.dll=C:\Windows\SYSTEM32\D3DCOMPILER_47.dll ; d3d12.dll=C:\Windows\SYSTEM32\d3d12.dll
+  launch=2 t= 90 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 95 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t=100 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t=105 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t=110 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t=115 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t=120 alive=True root=391MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  err| [OrionLauncher] OrionLauncher stopped unexpectedly [Error code: 99cd2f6a-8428-4955-81b0-5aecae726f66]
+  err| java.lang.IllegalStateException: There is no OpenGL context current in the current thread.
+  err| 	at org.lwjgl.opengl.GL.createCapabilities(GL.java:429)
+  err| 	at org.lwjgl.opengl.GL.createCapabilities(GL.java:358)
+  err| 	at org.lwjgl.opengl.GL.createCapabilities(GL.java:342)
+  err| 	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:581)
+  err| 	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+  err| 	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+  err| 	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+  err| 	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:83)
+  err| 	at com.orion.launcher.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:62)
+  err| 	at com.orion.launcher.lwjgl3.NativeEntryPoint.run(NativeEntryPoint.java:13)
+  err| [OrionBootstrapper] Launcher update failed [Error code: 06c44aa4-3897-4d71-a441-780f94f3a032]
+  err| com.orion.a.a.f: Launcher did not start
+  err| 	at com.orion.a.a.h.update(LauncherUpdateService.java:128)
+  err| 	at com.orion.a.a.h.execute(LauncherUpdateService.java:64)
+  err| 	at com.orion.a.a.h.lambda$start$1(LauncherUpdateService.java:42)
+  err| 	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+  err| 	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+  err| 	at java.base@21.0.12/java.lang.Thread.runWith(Thread.java:1596)
