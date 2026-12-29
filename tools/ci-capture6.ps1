@@ -117,7 +117,15 @@ Invoke-WebRequest -Uri $asset.browser_download_url -OutFile mesa.7z
 & 7z e mesa.7z "-omesa_tmp" -y "x64\opengl32.dll" "x64\libgallium_wgl.dll" "x64\dxil.dll" 2>&1 | Select-Object -Last 1
 $mesaFull = (Resolve-Path mesa_tmp).Path
 
-foreach ($t in @($root, (Join-Path $root "launcher"))) {
+# mesa нужна во всех каталогах, откуда её грузят разные процессы:
+#   $root            — сам бутстраппер
+#   $root\launcher    — OrionLauncher.dll
+#   runtime\<sha>\    — lwjgl_opengl.dll лаунчера (он же грузит opengl32)
+$dirs = @($root, (Join-Path $root "launcher"))
+if (Test-Path (Join-Path $root "runtime")) {
+    $dirs += Get-ChildItem (Join-Path $root "runtime") -Directory | ForEach-Object { $_.FullName }
+}
+foreach ($t in $dirs) {
     if (-not (Test-Path -LiteralPath $t)) { New-Item -ItemType Directory -Force -Path $t | Out-Null }
     Get-ChildItem -LiteralPath mesa_tmp -File | ForEach-Object {
         try { Copy-Item -LiteralPath $_.FullName -Destination $t -Force } catch { Write-Host "  copy->$t failed: $_" }
