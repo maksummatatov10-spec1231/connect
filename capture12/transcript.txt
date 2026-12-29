@@ -268,3 +268,9 @@ system opengl32 size: 139264
   l=4 t=290 procs=1 size=250MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
   l=4 t=295 procs=1 size=250MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
   l=4 t=300 procs=1 size=250MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture12: launch 4
+  pushed: capture12: log
+**********************
+PowerShell transcript end
+End time: 20261229044231
+**********************
