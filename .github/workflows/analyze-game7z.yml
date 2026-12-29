@@ -31,8 +31,9 @@ jobs:
       - name: Analyze
         shell: pwsh
         run: |
-          Remove-Item -Force game/summary.md, game/inventory.tsv, game/pe/*.json -ErrorAction SilentlyContinue
-          python tools/analyze_native.py game-raw game
+          Remove-Item -Force game/summary.md, game/inventory.tsv -ErrorAction SilentlyContinue
+          python tools/analyze_native.py game-raw game 2>&1 | Tee-Object -FilePath game/analyze.log
+          Write-Host "exit: $LASTEXITCODE"
 
       - name: Commit
         if: always()

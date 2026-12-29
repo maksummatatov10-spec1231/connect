@@ -99,26 +99,26 @@ def carve(path: str, outdir: str, min_size: int = 64) -> dict:
     report = {"file": os.path.basename(path), "size": len(buf),
               "sha256": hashlib.sha256(buf).hexdigest(), "objects": {}}
     for kind, sig, endfn in CARVERS:
-        seen = set()
+        # все смещения сигнатуры считаем один раз, дальше идём линейно:
+        # раньше на каждый найденный объект делался повторный find_all до конца
+        # файла, и на 115-МиБ образе это превращалось в O(n^2)
+        offsets = list(find_all(buf, sig))
         items = []
-        for off in find_all(buf, sig):
-            if off in seen:
-                continue
+        i = 0
+        while i < len(offsets):
+            off = offsets[i]
             end = endfn(buf, off)
-            if end is None or end <= off:
+            if end is None or end <= off or end - off < min_size:
+                i += 1
                 continue
+            while i < len(offsets) and offsets[i] < end:
+                i += 1
             size = end - off
-            if size < min_size:
-                continue
-            # жадный проход: помечаем все сигнатуры внутри найденного объекта,
-            # чтобы не резать один и тот же ресурс повторно
-            inner = set(x for x in find_all(buf, sig, off + 1) if x < end)
-            seen |= inner
             digest = hashlib.sha256(buf[off:end]).hexdigest()
-            d = os.path.join(outdir, kind)
-            os.makedirs(d, exist_ok=True)
             name = f"{off:08x}_{size}.{kind}"
             if kind != "zip":
+                d = os.path.join(outdir, kind)
+                os.makedirs(d, exist_ok=True)
                 with open(os.path.join(d, name), "wb") as fh:
                     fh.write(buf[off:end])
             items.append({"offset": off, "size": size, "sha256": digest[:16],
@@ -126,7 +126,8 @@ def carve(path: str, outdir: str, min_size: int = 64) -> dict:
         if items:
             report["objects"][kind] = items
             total = sum(i["size"] for i in items)
-            print(f"  {kind}: {len(items)} шт, {total/1048576:.1f} МиБ")
+            print(f"  {kind}: {len(items)} шт, {total / 1048576:.1f} МиБ")
+            sys.stdout.flush()
     return report
 
 
