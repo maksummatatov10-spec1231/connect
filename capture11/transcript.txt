@@ -95,3 +95,9 @@ system opengl32 size: 999424
   err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
   err| 		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
   err| 		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+  pushed: capture11: launch 6
+  pushed: capture11: log
+**********************
+PowerShell transcript end
+End time: 20261229041300
+**********************
