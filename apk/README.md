@@ -1,5 +1,9 @@
 # Аудит APK `1797745401_claude-by-anthropic.apk`
 
+> **Итог аудита: [`verdict.md`](verdict.md).** Коротко: файл целый и подлинный, но это base-модуль
+> из Play (split-APK) без конфиг-сплитов, minSdk 32 — на Android 14+ установка отвергается
+> (`INSTALL_FAILED_MISSING_SPLIT`), нужен полный набор сплитов или Play.
+
 Файл в Google Drive (`1ijhIfVFIG8DJyhZV6r4PTQ3sBzzVZu8f`, 64 707 439 байт):
 
 | | |
