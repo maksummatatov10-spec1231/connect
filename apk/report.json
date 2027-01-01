@@ -1,0 +1,667 @@
+{
+  "file": {
+    "name": "download.apk",
+    "size": 64707439,
+    "sha256": "a4b543e6c137dd599dfc512fde9642fdac0c47906c764420c59fe803a06b2a75",
+    "md5": "81bb79f8bcc13df59ad48ae23d4d3050"
+  },
+  "archive": {
+    "entries": 1241,
+    "bad_entries": [],
+    "traversal": [],
+    "duplicates": [],
+    "dex": [
+      {
+        "name": "classes.dex",
+        "size": 10735108
+      },
+      {
+        "name": "classes2.dex",
+        "size": 8672160
+      },
+      {
+        "name": "classes3.dex",
+        "size": 11280644
+      },
+      {
+        "name": "classes4.dex",
+        "size": 13550496
+      },
+      {
+        "name": "classes5.dex",
+        "size": 11045076
+      },
+      {
+        "name": "classes6.dex",
+        "size": 5714164
+      }
+    ],
+    "native": {},
+    "assets_payloads": [],
+    "uncompressed_size": 67151360,
+    "abis": []
+  },
+  "manifest": {
+    "package": "com.anthropic.claude",
+    "version_name": "1.261124.19",
+    "version_code": "26112419",
+    "min_sdk": "32",
+    "target_sdk": "37",
+    "max_sdk": null,
+    "effective_target_sdk": 37,
+    "permissions": [
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.CHANGE_NETWORK_STATE",
+      "android.permission.DETECT_SCREEN_CAPTURE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+      "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+      "android.permission.HIDE_OVERLAY_WINDOWS",
+      "android.permission.INTERNET",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.READ_CALENDAR",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.USE_BIOMETRIC",
+      "android.permission.VIBRATE",
+      "android.permission.WAKE_LOCK",
+      "android.permission.WRITE_CALENDAR",
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+      "android.permission.health.READ_BASAL_BODY_TEMPERATURE",
+      "android.permission.health.READ_BASAL_METABOLIC_RATE",
+      "android.permission.health.READ_BLOOD_GLUCOSE",
+      "android.permission.health.READ_BLOOD_PRESSURE",
+      "android.permission.health.READ_BODY_FAT",
+      "android.permission.health.READ_BODY_TEMPERATURE",
+      "android.permission.health.READ_BODY_WATER_MASS",
+      "android.permission.health.READ_BONE_MASS",
+      "android.permission.health.READ_CERVICAL_MUCUS",
+      "android.permission.health.READ_CYCLING_PEDALING_CADENCE",
+      "android.permission.health.READ_DISTANCE",
+      "android.permission.health.READ_ELEVATION_GAINED",
+      "android.permission.health.READ_EXERCISE",
+      "android.permission.health.READ_FLOORS_CLIMBED",
+      "android.permission.health.READ_HEALTH_DATA_HISTORY",
+      "android.permission.health.READ_HEART_RATE",
+      "android.permission.health.READ_HEART_RATE_VARIABILITY",
+      "android.permission.health.READ_HEIGHT",
+      "android.permission.health.READ_HYDRATION",
+      "android.permission.health.READ_INTERMENSTRUAL_BLEEDING",
+      "android.permission.health.READ_LEAN_BODY_MASS",
+      "android.permission.health.READ_MENSTRUATION",
+      "android.permission.health.READ_MINDFULNESS",
+      "android.permission.health.READ_NUTRITION",
+      "android.permission.health.READ_OVULATION_TEST",
+      "android.permission.health.READ_OXYGEN_SATURATION",
+      "android.permission.health.READ_PLANNED_EXERCISE",
+      "android.permission.health.READ_POWER",
+      "android.permission.health.READ_RESPIRATORY_RATE",
+      "android.permission.health.READ_RESTING_HEART_RATE",
+      "android.permission.health.READ_SEXUAL_ACTIVITY",
+      "android.permission.health.READ_SKIN_TEMPERATURE",
+      "android.permission.health.READ_SLEEP",
+      "android.permission.health.READ_SPEED",
+      "android.permission.health.READ_STEPS",
+      "android.permission.health.READ_STEPS_CADENCE",
+      "android.permission.health.READ_TOTAL_CALORIES_BURNED",
+      "android.permission.health.READ_VO2_MAX",
+      "android.permission.health.READ_WEIGHT",
+      "android.permission.health.READ_WHEELCHAIR_PUSHES",
+      "com.android.alarm.permission.SET_ALARM",
+      "com.android.vending.BILLING",
+      "com.anthropic.claude.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "com.google.android.c2dm.permission.RECEIVE",
+      "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
+    ],
+    "activities": [
+      "androidx.credentials.playservices.controllers.identityauth.HiddenActivity",
+      "androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity",
+      "androidx.glance.appwidget.action.ActionTrampolineActivity",
+      "androidx.glance.appwidget.action.InvisibleActionTrampolineActivity",
+      "androidx.media3.session.BluetoothValidationActivity",
+      "com.android.billingclient.api.ProxyBillingActivity",
+      "com.android.billingclient.api.ProxyBillingActivityV2",
+      "com.anthropic.claude.artifactapp.ArtifactAppActivity",
+      "com.anthropic.claude.deeplink.BringToFrontActivity",
+      "com.anthropic.claude.deeplink.CallWindowActivity",
+      "com.anthropic.claude.deeplink.DeepLinkActivity",
+      "com.anthropic.claude.deeplink.NewWindowActivity",
+      "com.anthropic.claude.deeplink.PasswordManagerReturnActivity",
+      "com.anthropic.claude.deeplink.SecretLinkActivity",
+      "com.anthropic.claude.filedownload.OpenDownloadActivity",
+      "com.anthropic.claude.mainactivity.AssistantOverlayActivity",
+      "com.anthropic.claude.mainactivity.MainActivity",
+      "com.anthropic.claude.notification.NotificationAnswerActivity",
+      "com.anthropic.claude.personalfinance.plaidscreens.PlaidScreensLockActivity",
+      "com.anthropic.claude.policy.PermissionsRationaleActivity",
+      "com.anthropic.claude.widget.ClaudeWidgetConfigActivity",
+      "com.google.android.gms.common.api.GoogleApiActivity",
+      "com.google.android.play.agesignals.AgeSharingConsentWrapperActivity",
+      "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+      "com.plaid.internal.link.LinkActivity",
+      "com.plaid.internal.redirect.LinkRedirectActivity"
+    ],
+    "services": [
+      "androidx.core.widget.RemoteViewsCompatService",
+      "androidx.credentials.playservices.CredentialProviderMetadataHolder",
+      "androidx.glance.appwidget.GlanceRemoteViewsService",
+      "androidx.health.platform.client.impl.sdkservice.HealthDataSdkService",
+      "androidx.room.MultiInstanceInvalidationService",
+      "androidx.room3.MultiInstanceInvalidationService",
+      "androidx.work.impl.background.systemjob.SystemJobService",
+      "androidx.work.impl.foreground.SystemForegroundService",
+      "com.anthropic.claude.bell.VoiceModeService",
+      "com.anthropic.claude.bell.assist.ClaudeRecognitionService",
+      "com.anthropic.claude.bell.assist.ClaudeVoiceInteractionService",
+      "com.anthropic.claude.bell.assist.ClaudeVoiceInteractionSessionService",
+      "com.anthropic.claude.bell.tts.TTSPlaybackService",
+      "com.anthropic.claude.chat.MessageSseService",
+      "com.anthropic.claude.firebase.fcm.AnthropicFirebaseMessagingService",
+      "com.anthropic.claude.media.player.service.FilePlaybackService",
+      "com.anthropic.claude.observability.EventFlushJob",
+      "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+      "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+      "com.google.android.gms.metadata.ModuleDependencies",
+      "com.google.firebase.components.ComponentDiscoveryService",
+      "com.google.firebase.messaging.FirebaseMessagingService",
+      "com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+    ],
+    "receivers": [
+      "androidx.glance.appwidget.MyPackageReplacedReceiver",
+      "androidx.glance.appwidget.UnmanagedSessionReceiver",
+      "androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver",
+      "androidx.profileinstaller.ProfileInstallReceiver",
+      "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+      "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+      "com.anthropic.claude.artifactapp.ArtifactAppPinnedReceiver",
+      "com.anthropic.claude.code.remote.notification.CCRPermissionActionReceiver",
+      "com.anthropic.claude.code.remote.notification.CodeProjectGroupDismissReceiver",
+      "com.anthropic.claude.code.remote.notification.SessionReplyActionReceiver",
+      "com.anthropic.claude.notification.HubPermissionActionReceiver",
+      "com.anthropic.claude.shortcut.ShortcutPinnedReceiver",
+      "com.anthropic.claude.update.InstallAppUpdateReceiver",
+      "com.anthropic.claude.widget.ClaudeAppWidgetReceiver",
+      "com.anthropic.claude.widget.CodeShortcutsWidgetReceiver",
+      "com.anthropic.claude.widget.WidgetPinnedReceiver",
+      "com.anthropic.claude.widget.usage.UsageWidgetReceiver",
+      "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+      "com.google.firebase.iid.FirebaseInstanceIdReceiver"
+    ],
+    "providers": [
+      "androidx.core.content.FileProvider",
+      "androidx.startup.InitializationProvider",
+      "com.datadog.android.profiling.DdProfilingContentProvider",
+      "com.datadog.android.rum.DdRumContentProvider",
+      "com.google.mlkit.common.internal.MlKitInitProvider",
+      "com.plaid.internal.webview.PlaidFileProvider",
+      "io.sentry.android.core.SentryInitProvider",
+      "io.sentry.android.core.SentryPerformanceProvider",
+      "org.jetbrains.compose.resources.AndroidContextProvider"
+    ],
+    "split": null,
+    "is_feature_split": null,
+    "meta_data": [
+      [
+        "io.sentry.auto-init",
+        "false"
+      ],
+      [
+        "android.support.FILE_PROVIDER_PATHS",
+        "@7F170008"
+      ],
+      [
+        "com.anthropic.claude.personalfinance.plaidscreens.PlaidWindowsStartup",
+        "androidx.startup"
+      ],
+      [
+        "androidx.profileinstaller.ProfileInstallerInitializer",
+        "androidx.startup"
+      ],
+      [
+        "androidx.lifecycle.ProcessLifecycleInitializer",
+        "androidx.startup"
+      ],
+      [
+        "android.app.shortcuts",
+        "@7F17000D"
+      ],
+      [
+        "photopicker_activity:0:required",
+        ""
+      ],
+      [
+        "android.content.APP_RESTRICTIONS",
+        "@7F170000"
+      ],
+      [
+        "com.google.android.geo.API_KEY",
+        "AIzaSyCXwR57UpRfok8poBStnqrHKxnzFG8cx-Y"
+      ],
+      [
+        "android.voice_interaction",
+        "@7F17000F"
+      ],
+      [
+        "android.appwidget.provider",
+        "@7F170002"
+      ],
+      [
+        "com.anthropic.claude.widget.provider.three_rows",
+        "@7F170003"
+      ],
+      [
+        "android.appwidget.provider",
+        "@7F170004"
+      ],
+      [
+        "com.anthropic.claude.widget.provider.responsive",
+        "@7F170005"
+      ],
+      [
+        "android.appwidget.provider",
+        "@7F17000E"
+      ],
+      [
+        "com.google.firebase.messaging.default_notification_icon",
+        "@7F08025F"
+      ],
+      [
+        "com.google.firebase.messaging.default_notification_color",
+        "@7F060036"
+      ],
+      [
+        "delivery_metrics_exported_to_big_query_enabled",
+        "true"
+      ],
+      [
+        "android.support.FILE_PROVIDER_PATHS",
+        "@7F17000C"
+      ],
+      [
+        "com.google.android.play.billingclient.version",
+        "9.1.0"
+      ],
+      [
+        "com.google.firebase.components:com.google.mlkit.nl.languageid.thin.internal.ThinLanguageIdRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED",
+        "true"
+      ],
+      [
+        "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar",
+        "com.google.firebase.components.ComponentRegistrar"
+      ],
+      [
+        "androidx.credentials.CREDENTIAL_PROVIDER_KEY",
+        "androidx.credentials.playservices.CredentialProviderPlayServicesImpl"
+      ],
+      [
+        "com.google.android.gms.version",
+        "@7F0C000E"
+      ],
+      [
+        "backend:com.google.android.datatransport.cct.CctBackendFactory",
+        "cct"
+      ],
+      [
+        "com.android.vending.splits.required",
+        "true"
+      ],
+      [
+        "com.android.stamp.source",
+        "https://play.google.com/store"
+      ],
+      [
+        "com.android.stamp.type",
+        "STAMP_TYPE_DISTRIBUTION_APK"
+      ],
+      [
+        "com.android.vending.splits",
+        "@7F170010"
+      ],
+      [
+        "com.android.vending.derived.apk.id",
+        "4"
+      ]
+    ],
+    "application_attrs": {
+      "allowBackup": "true",
+      "extractNativeLibs": "false",
+      "networkSecurityConfig": "@7F17000B",
+      "name": "com.anthropic.claude.application.ClaudeApplication"
+    }
+  },
+  "signature": {
+    "schemes": {
+      "v1": false,
+      "v2": true,
+      "v3": true
+    },
+    "certs": [
+      {
+        "scheme": "v2",
+        "subject": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US",
+        "issuer": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US",
+        "sha256": "305a1e8a432e5ec0c612b2465359c3b88e3c95d6253599ac6088562b818b64a0",
+        "self_signed": true,
+        "not_before": "2024-05-31 18:30:20+00:00",
+        "not_after": "2054-05-31 18:30:20+00:00"
+      },
+      {
+        "scheme": "v3",
+        "subject": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US",
+        "issuer": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US",
+        "sha256": "305a1e8a432e5ec0c612b2465359c3b88e3c95d6253599ac6088562b818b64a0",
+        "self_signed": true,
+        "not_before": "2024-05-31 18:30:20+00:00",
+        "not_after": "2054-05-31 18:30:20+00:00"
+      }
+    ],
+    "v1_files": [],
+    "debug_signed": false,
+    "distinct_signers": 1
+  },
+  "dex": {
+    "high_indicators": [
+      "PackageInstaller"
+    ],
+    "hosts": [
+      [
+        "claude.ai",
+        10
+      ],
+      [
+        "github.com",
+        9
+      ],
+      [
+        "www.google.com",
+        9
+      ],
+      [
+        "developer.android.com",
+        8
+      ],
+      [
+        "www.anthropic.com",
+        8
+      ],
+      [
+        "example.com",
+        8
+      ],
+      [
+        "cdn.jsdelivr.net",
+        8
+      ],
+      [
+        "example.org",
+        7
+      ],
+      [
+        "officeproxy.local",
+        7
+      ],
+      [
+        "assets.claude.ai",
+        6
+      ],
+      [
+        "privacy.claude.com",
+        5
+      ],
+      [
+        "www.w3.org",
+        5
+      ],
+      [
+        "issuetracker.google.com",
+        4
+      ],
+      [
+        "api.anthropic.com",
+        4
+      ],
+      [
+        "privacy.anthropic.com",
+        4
+      ],
+      [
+        "support.claude.com",
+        4
+      ],
+      [
+        "firebase.google.com",
+        3
+      ],
+      [
+        "claude.com",
+        3
+      ],
+      [
+        "docs.google.com",
+        3
+      ],
+      [
+        "code.claude.com",
+        3
+      ],
+      [
+        "mcp.example.com",
+        3
+      ],
+      [
+        "picsum.photos",
+        3
+      ],
+      [
+        "xml.org",
+        3
+      ],
+      [
+        "support.google.com",
+        3
+      ],
+      [
+        "goo.gle",
+        2
+      ],
+      [
+        "ns.adobe.com",
+        2
+      ],
+      [
+        "schemas.android.com",
+        2
+      ],
+      [
+        "docs.sentry.io",
+        2
+      ],
+      [
+        "t0.gstatic.com",
+        2
+      ],
+      [
+        "cdn.sheetjs.com",
+        2
+      ],
+      [
+        "pdfproxy.local",
+        2
+      ],
+      [
+        "status-page.invalid",
+        2
+      ],
+      [
+        "127.0.0.1",
+        2
+      ],
+      [
+        "localhost",
+        2
+      ],
+      [
+        "play.google.com",
+        2
+      ],
+      [
+        "plaid.com",
+        2
+      ],
+      [
+        "xmlpull.org",
+        2
+      ],
+      [
+        "10.0.2.2:8000",
+        1
+      ],
+      [
+        "localhost:8000",
+        1
+      ],
+      [
+        "claude-ai.staging.ant.dev",
+        1
+      ],
+      [
+        "api-staging.anthropic.com",
+        1
+      ],
+      [
+        "api.claude.ai",
+        1
+      ],
+      [
+        "api.claude-ai.staging.ant.dev",
+        1
+      ],
+      [
+        "www.claudeusercontent.com",
+        1
+      ],
+      [
+        "staging.claudeusercontent.com",
+        1
+      ],
+      [
+        "youtrack.jetbrains.com",
+        1
+      ],
+      [
+        "g.co",
+        1
+      ],
+      [
+        "schemas.microsoft.com",
+        1
+      ],
+      [
+        "319c8a3f9b835a5d37221a81401d500e@o1158394.ingest.us.sentry.io",
+        1
+      ],
+      [
+        "api3.siftscience.com",
+        1
+      ],
+      [
+        "default.url",
+        1
+      ],
+      [
+        "fcmregistrations.googleapis.com",
+        1
+      ],
+      [
+        "firebaseinstallations.googleapis.com",
+        1
+      ],
+      [
+        "sdk-configuration.",
+        1
+      ],
+      [
+        "((?:[a-z0-9-]+",
+        1
+      ],
+      [
+        "((?:preview",
+        1
+      ],
+      [
+        "(?:[",
+        1
+      ],
+      [
+        "([0-9a-f]",
+        1
+      ],
+      [
+        "([a-z0-9.-]+)",
+        1
+      ],
+      [
+        "accounts.acmetravel.example",
+        1
+      ]
+    ],
+    "raw_ips": [],
+    "indicator_apis": [
+      [
+        "xposed",
+        4
+      ],
+      [
+        "getDeviceId",
+        3
+      ],
+      [
+        "PackageInstaller",
+        1
+      ],
+      [
+        "PathClassLoader",
+        1
+      ]
+    ]
+  },
+  "findings": [
+    "DEX содержит PackageInstaller — приложение умеет ставить другие APK."
+  ]
+}
