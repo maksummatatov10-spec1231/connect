@@ -1,0 +1,52 @@
+name: strings2 from launcher binaries
+
+# Fast lane, no GUI at all: the bootstrapper self-update runs before it creates a
+# window, so one short launch is enough to pull the 124 MiB bootstrapper and the
+# 99 MiB OrionLauncher.dll. Strings mined out of them should contain the release
+# manifest path, which would let us download the game with curl.
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Seconds to run the bootstrapper"
+        default: "90"
+  push:
+    tags: ["strings2-win"]
+
+permissions:
+  contents: write
+
+jobs:
+  strings2:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Mine strings
+        shell: pwsh
+        run: |
+          $secs = if ("${{ inputs.seconds }}" -ne "") { [int]"${{ inputs.seconds }}" } else { 90 }
+          New-Item -ItemType Directory -Force -Path strings2 | Out-Null
+          Start-Transcript -Path strings2/transcript.txt -Force | Out-Null
+          try { ./tools/strings2.ps1 -OutDir strings2 -RunSeconds $secs }
+          catch { Write-Host "ERROR: $_"; Write-Host $_.ScriptStackTrace }
+          finally { Stop-Transcript | Out-Null }
+
+      - name: Commit
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          Get-ChildItem strings2 -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Length -gt 8MB } | Remove-Item -Force -ErrorAction SilentlyContinue
+          git add -f strings2
+          if (git diff --cached --quiet) { Write-Host "nothing to commit" }
+          else {
+            git commit -m "chore: strings from launcher binaries (no gui) [skip ci]"
+            git push origin HEAD:arena/fe0cbf64-connect
+          }

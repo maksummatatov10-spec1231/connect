@@ -1,0 +1,83 @@
+name: analyze the game archive
+
+# Пользователь отдал папку game целиком (game.7z, BCJ2-фильтр — py7zr такое не
+# умеет, а 7z на раннере умеет). Здесь: распаковка, инвентарь, карвинг встроенных
+# ресурсов из OrionGame.dll, строки, отчёт — и всё это коммитится в репозиторий.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["analyze-game7z"]
+
+permissions: write-all
+
+jobs:
+  analyze:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Unpack
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path game, game-raw | Out-Null
+          & 7z x game-archive/game.7z -ogame-raw -y | Select-Object -Last 5
+          Get-ChildItem game-raw -Recurse -File | ForEach-Object { Write-Host ("{0}`t{1}" -f $_.FullName, $_.Length) }
+          Get-ChildItem game-raw -Recurse -File | ForEach-Object { "{0}`t{1}" -f $_.FullName, $_.Length } | Set-Content game/files.txt
+
+      - name: Analyze
+        shell: pwsh
+        run: |
+          Remove-Item -Force game/summary.md, game/inventory.tsv -ErrorAction SilentlyContinue
+          python tools/analyze_native.py game-raw game 2>&1 | Tee-Object -FilePath game/analyze.log
+          Write-Host "exit: $LASTEXITCODE"
+
+      - name: Deep mine
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          Write-Host "dll: $dll"
+          Remove-Item -Recurse -Force game/mine, game/analyze.log -ErrorAction SilentlyContinue
+          python tools/deep_mine.py "$dll" -o game/mine 2>&1 | Tee-Object -FilePath game/mine.log
+          Write-Host "exit: $LASTEXITCODE"
+
+      - name: Mine locale
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          Remove-Item -Recurse -Force game/locale -ErrorAction SilentlyContinue
+          python tools/mine_locale.py "$dll" -o game/locale 2>&1 | Tee-Object -FilePath game/locale.log
+
+      - name: Mine params
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          Remove-Item -Recurse -Force game/params -ErrorAction SilentlyContinue
+          python tools/mine_params.py "$dll" -o game/params --locale game/locale/ru.properties 2>&1 | Tee-Object -FilePath game/params.log
+
+      - name: Refs + disasm
+        shell: pwsh
+        run: |
+          $dll = (Get-ChildItem game-raw -Recurse -Filter OrionGame.dll | Select-Object -First 1).FullName
+          pip install --quiet capstone
+          Remove-Item -Recurse -Force game/disasm -ErrorAction SilentlyContinue
+          python tools/find_refs.py "$dll" -o game/disasm 2>&1 | Tee-Object -FilePath game/disasm.log
+
+      - name: Commit
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # большие бинарники в git не тянем: только отчёт, ассеты и строки
+          Get-ChildItem game -Recurse -File | Where-Object { $_.Length -gt 12MB } | Remove-Item -Force -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force game-raw -ErrorAction SilentlyContinue
+          git add -f game game-archive
+          if (git diff --cached --quiet) { Write-Host "nothing to commit" }
+          else { git commit -m "game: inventory + carved assets of 7.0.1 [skip ci]"; git push origin HEAD:arena/fe0cbf64-connect }

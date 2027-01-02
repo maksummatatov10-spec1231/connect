@@ -1,0 +1,13 @@
+loaded 115765248 bytes
+magic b'ORION RESOURCE BUNDLE': 2 hits
+magic b'ORION BUNDLE': 2 hits
+magic b'ORION_DESKTOP_APP_MANIFEST': 1 hits
+magic b'ORION_DESKTOP_RUNTIME_MANIFEST': 1 hits
+magic b'orion-bundle': 1 hits
+magic b'ORMF': 4 hits
+urls: 5602
+packages: 2043, classes: 1023
+net strings: 5119
+asset names: 785
+cyrillic: 3159
+done -> game/mine

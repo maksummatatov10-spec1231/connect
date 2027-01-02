@@ -1,0 +1,111 @@
+**********************
+PowerShell transcript start
+Start time: 20261229021933
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\11a90d5c-2db0-48e1-98d6-acb0aafa1639.ps1'
+Process ID: 9984
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+== session info ==
+ SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE
+ services                                            0  Disc
+>console                   runneradmin               2  Active
+ 31c5ce94259d4006a9e4                            65536  Listen
+ rdp-tcp                                         65537  Listen
+user: runneradmin  localappdata: C:\Users\runneradmin\AppData\Local
+== installing silently ==
+installer pid 8252; exe present: True
+  localappdata: .IdentityService
+  localappdata: AzureFunctionsTools
+  localappdata: D3DSCache
+  localappdata: Google
+  localappdata: Microsoft
+  localappdata: OrionOnline
+  localappdata: Packages
+  localappdata: Temp
+files before launch: 3
+== launching launcher ==
+  OrionBootstrapper.exe                         112607232
+  unins000.dat                                  2124
+  unins000.exe                                  5088514
+started: pid 9636
+t= 15s  size=   112.2 MiB  windows=[csrss:Orion Online | WindowsTerminal:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+launcher process exited at t=15
+== stopping everything ==
+== dumping trees ==
+zip: 48.3 MiB
+== done ==
+  shots 1
+  install.log 5001
+  mfst-C__Users_runneradmin_AppData_Local_.IdentityService_GitHubV3AccountStore.json 0
+  mfst-C__Users_runneradmin_AppData_Local_.IdentityService_V3AccountStore.json 0
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_1.13.2_cli_x64_azurefunctions_proxy_RequestResponseOverride.json 368
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_1.13.2_cli_x64_azurefunctions_proxy_SampleProxy.json 130
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_1.13.2_manifest-v2167102.json 864
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_2.60.0_cli_x64_func.deps.json 389416
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_2.60.0_cli_x64_func.runtimeconfig.json 60
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_2.60.0_cli_x64_templates_templates.json 131549
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_2.60.0_manifest-v2167102.json 978
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_3.50.0_cli_x64__manifest_manifest.json 167989
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_3.50.0_cli_x64__manifest_spdx_2.2_manifest.spdx.json 483218
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_3.50.0_cli_x64_func.deps.json 334819
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_3.50.0_cli_x64_func.runtimeconfig.json 385
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_3.50.0_cli_x64_templates_templates.json 131770
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_3.50.0_manifest-v2167102.json 1975
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0_cli_x64_artifactsconfig.json 30
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0_cli_x64_func.deps.json 159745
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0_cli_x64_func.runtimeconfig.json 551
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0_cli_x64_templates_templates.json 131770
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0_manifest-v2167102.json 9248
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0-inprocess_cli_x64_in-proc6_func.deps.json 275546
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0-inprocess_cli_x64_in-proc6_func.runtimeconfig.json 461
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0-inprocess_cli_x64_in-proc6_templates_templates.json 131770
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0-inprocess_cli_x64_in-proc8_func.deps.json 269989
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0-inprocess_cli_x64_in-proc8_func.runtimeconfig.json 546
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0-inprocess_cli_x64_in-proc8_templates_templates.json 131770
+  mfst-C__Users_runneradmin_AppData_Local_AzureFunctionsTools_Releases_4.136.0-inprocess_manifest-v2167102.json 2067
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_InstalledTemplates.json 13849
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_RecentlyInstalledTemplates.json 2128
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_settings.json 105
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_.releases.json 6968
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_10.0.releases.json 1257699
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_11.0.releases.json 648135
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_8.0.releases.json 1704519
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_9.0.releases.json 1244506
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_ReleaseCache_.releases.json 6968
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_ReleaseCache_10.0.releases.json 1257699
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_ReleaseCache_11.0.releases.json 648135
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_ReleaseCache_8.0.releases.json 1704519
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_ReleaseCache_9.0.releases.json 1244506
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_UpdatedTemplatePacks_last-checked.json 65
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_vs_templatecache.json 1671446
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_vs-AzureFunctions-v1_templatecache.json 104244
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_vs-AzureFunctions-v4-net10-isolated_templatecache.json 163335
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_vs-AzureFunctions-v4-net11-isolated_templatecache.json 163334
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_TemplateEngineHost_vs-AzureFunctions-v4-netfx-isolated_templatecache.json 158730
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1_UnifiedSettings_CodeLens.json 6892
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_18.0_5a125ac1Exp_settings.json 37
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_Packages__Channels_6127e2dd_channelManifest.json 118268
+  mfst-C__Users_runneradmin_AppData_Local_Microsoft_VisualStudio_Packages__Instances_5a125ac1_state.json 439
+  mfst-C__Users_runneradmin_AppData_Local_Packages_Microsoft.WindowsTerminal_8wekyb3d8bbwe_LocalState_elevated-state.json 2
+  mfst-C__Users_runneradmin_AppData_Local_Packages_Microsoft.WindowsTerminal_8wekyb3d8bbwe_LocalState_settings.json 2251
+  mfst-C__Users_runneradmin_AppData_Local_Packages_Microsoft.WindowsTerminal_8wekyb3d8bbwe_LocalState_state.json 263
+  orion-tree.zip 50636703
+  transcript.txt 0
+  tree.txt 1587
+  tree2.txt 4756
+**********************
+PowerShell transcript end
+End time: 20261229022628
+**********************

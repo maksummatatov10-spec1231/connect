@@ -1,0 +1,105 @@
+== C:\Users\runneradmin\AppData\Local\OrionOnline  (3 files, 112.2 MiB)
+== C:\Users\runneradmin\AppData\Local\Orion  (missing)
+== C:\Users\runneradmin\AppData\Local\Programs\OrionOnline  (missing)
+== C:\Users\runneradmin\AppData\Roaming\OrionOnline  (missing)
+== C:\Users\runneradmin\AppData\Roaming\Orion  (missing)
+== C:\ProgramData\OrionOnline  (missing)
+
+== files (path<TAB>size<TAB>new?) ==
+C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe	112607232	changed
+C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.dat	2124	changed
+C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.exe	5088514	changed
+
+== DNS cache ==
+storage.oriononline.net -> 217.119.129.209
+runnervm8z2it -> runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net
+runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net -> 
+runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net -> 10.1.0.31
+31.0.1.10.in-addr.arpa -> runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net
+ye2.c.lencr.org -> 104.18.21.213
+ye2.c.lencr.org -> 104.18.20.213
+
+== tcp connections ==
+Bound :::0
+Established 104.18.21.213:80
+Established 140.82.114.22:443
+Established 168.63.129.16:32526
+Established 168.63.129.16:80
+Established 169.254.169.254:80
+Established 172.172.255.217:443
+Established 20.75.202.224:443
+Established 20.85.130.105:443
+Established 23.222.17.202:80
+Established 23.39.213.128:80
+Established 52.110.14.196:443
+Established 52.110.14.206:443
+Established 57.150.4.193:443
+Listen :::0
+TimeWait 217.119.129.209:11491
+
+== top-level dirs of C:\ ==
+actionarchivecache	291.7 MiB	12/13/2026 11:32:10 PM
+actions-runner	417.1 MiB	12/29/2026 2:14:09 AM
+Android	0.0 MiB	12/13/2026 11:41:51 PM
+azureCli	0.0 MiB	12/14/2026 1:43:20 AM
+azureDevOpsCli	0.0 MiB	12/13/2026 11:18:22 PM
+cobertura-2.1.1	4.6 MiB	2/26/2015 11:23:10 PM
+ghcup	4,294.3 MiB	12/14/2026 12:45:56 AM
+hostedtoolcache	4,982.9 MiB	12/13/2026 11:24:51 PM
+image	0.5 MiB	12/13/2026 9:09:00 PM
+inetpub	0.5 MiB	12/13/2026 10:08:59 PM
+Julia	1,067.7 MiB	12/13/2026 11:21:16 PM
+mingw32	724.4 MiB	2/19/2026 12:59:53 PM
+mingw64	738.7 MiB	2/19/2026 6:43:50 PM
+Miniconda	1,666.7 MiB	12/14/2026 12:47:28 AM
+Modules	573.3 MiB	12/13/2026 11:58:32 PM
+msys64	275.0 MiB	12/14/2026 12:13:41 AM
+npm	217.0 MiB	12/13/2026 11:40:25 PM
+Packages	0.0 MiB	12/13/2026 9:03:51 PM
+PerfLogs	0.0 MiB	4/1/2024 7:02:26 AM
+post-generation	0.7 MiB	12/14/2026 2:57:30 AM
+PostgreSQL	39.4 MiB	12/14/2026 12:59:44 AM
+Program Files	62,597.0 MiB	12/14/2026 12:59:59 AM
+Program Files (x86)	31,643.2 MiB	12/14/2026 12:21:30 AM
+PSModuleAnalysisCachePath	1.9 MiB	12/13/2026 9:09:54 PM
+rtools45	3,152.9 MiB	12/14/2026 12:15:11 AM
+selenium	54.3 MiB	12/14/2026 12:11:12 AM
+SeleniumWebDrivers	62.8 MiB	12/14/2026 12:11:33 AM
+shells	0.0 MiB	12/14/2026 1:12:52 AM
+Strawberry	980.3 MiB	12/13/2026 11:24:00 PM
+Temp	0.0 MiB	12/9/2026 9:17:42 PM
+tools	243.3 MiB	12/14/2026 12:48:58 AM
+Users	1,233.9 MiB	12/14/2026 2:29:22 AM
+vcpkg	26.9 MiB	12/14/2026 12:49:43 AM
+Windows	27,333.7 MiB	12/14/2026 2:33:47 AM
+WindowsAzure	38.4 MiB	12/29/2026 2:13:32 AM
+
+== top-level dirs of LOCALAPPDATA / APPDATA (newest first) ==
+Local | Temp	373.3 MiB	12/29/2026 2:20:32 AM
+Local | Mozilla	0.0 MiB	12/29/2026 2:20:32 AM
+Local | OrionOnline	112.2 MiB	12/29/2026 2:19:46 AM
+Local | Microsoft	120.6 MiB	12/29/2026 2:19:32 AM
+Local | Packages	9.3 MiB	12/29/2026 2:14:42 AM
+Local | D3DSCache	0.1 MiB	12/29/2026 2:13:59 AM
+Local | Google	0.0 MiB	12/29/2026 2:13:52 AM
+Local | AzureFunctionsTools	911.7 MiB	12/14/2026 2:55:32 AM
+Local | .IdentityService	0.0 MiB	12/14/2026 2:50:38 AM
+Roaming | Mozilla	0.0 MiB	12/29/2026 2:20:32 AM
+Roaming | Microsoft	0.4 MiB	12/29/2026 2:14:40 AM
+Roaming | Adobe	0.0 MiB	12/29/2026 2:13:51 AM
+Roaming | NuGet	0.0 MiB	12/14/2026 2:55:17 AM
+ProgramData | primer	0.0 MiB	12/29/2026 2:14:46 AM
+ProgramData | Microsoft	2,418.3 MiB	12/29/2026 2:14:06 AM
+ProgramData | Packages	0.0 MiB	12/29/2026 2:14:03 AM
+ProgramData | regid.1991-06.com.microsoft	0.0 MiB	12/29/2026 2:13:49 AM
+ProgramData | docker	0.3 MiB	12/29/2026 2:13:25 AM
+ProgramData | ssh	0.0 MiB	12/14/2026 2:58:36 AM
+ProgramData | runner	315.7 MiB	12/14/2026 2:38:17 AM
+ProgramData | GitHub	29.0 MiB	12/14/2026 2:30:57 AM
+ProgramData | dbg	0.0 MiB	12/14/2026 12:57:23 AM
+ProgramData | Package Cache	1,688.6 MiB	12/14/2026 12:20:57 AM
+ProgramData | Mozilla-1de4eec8-1241-4177-a864-e594e8d1fb38	0.0 MiB	12/14/2026 12:10:46 AM
+ProgramData | Microsoft Service Fabric	1.7 MiB	12/13/2026 11:29:24 PM
+ProgramData | m2	0.0 MiB	12/13/2026 11:26:52 PM
+ProgramData | chocolatey	2,755.8 MiB	12/13/2026 11:19:02 PM
+ProgramData | shimgen	0.0 MiB	12/13/2026 10:53:30 PM

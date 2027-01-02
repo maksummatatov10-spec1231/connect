@@ -1,0 +1,54 @@
+name: strings on windows
+
+# Fast lane: install, let the bootstrapper update itself once (that pulls the
+# 124 MiB bootstrapper and the 99 MiB OrionLauncher.dll), then mine the strings
+# out of both binaries. Manifest paths and endpoints found there would let us
+# download the game with curl, no GUI at all.
+
+on:
+  workflow_dispatch:
+    inputs:
+      total:
+        description: "Minutes of relaunching the launcher"
+        default: "25"
+      launches:
+        description: "Max launches"
+        default: "8"
+  push:
+    tags: ["strings-win"]
+
+permissions:
+  contents: write
+
+jobs:
+  strings:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Strings
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path strings | Out-Null
+          Start-Transcript -Path strings/transcript.txt -Force | Out-Null
+          try { ./tools/strings-win.ps1 -OutDir strings }
+          catch { Write-Host "ERROR: $_"; Write-Host $_.ScriptStackTrace }
+          finally { Stop-Transcript | Out-Null }
+
+      - name: Commit strings
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          Get-ChildItem strings -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Length -gt 8MB } | Remove-Item -Force -ErrorAction SilentlyContinue
+          git add -f strings
+          if (git diff --cached --quiet) { Write-Host "nothing to commit" }
+          else {
+            git commit -m "chore: strings from the launcher binaries [skip ci]"
+            git push origin HEAD:arena/fe0cbf64-connect
+          }

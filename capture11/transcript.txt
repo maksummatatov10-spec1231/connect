@@ -1,0 +1,58 @@
+**********************
+PowerShell transcript start
+Start time: 20261229041540
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\2fe1b38d-6e8d-4317-b406-79ab41099c68.ps1'
+Process ID: 1080
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+== system opengl32 -> mesa ==
+Compressed: 66311245
+system opengl32 replaced: True
+system opengl32 size: 139264
+== launch 1
+  l=1 t=5 alive=True size=231MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  l=1 t=10 alive=False size=269MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  err| [BootstrapperSelfUpdate] Could not finish bootstrapper cleanup [Error code: 442a6358-71f4-4249-96f2-073b3075439e]
+  err| java.nio.file.AccessDeniedException: C:\Users\runneradmin\AppData\Local\OrionOnline\self-update\update-336211565801350515\OrionBootstrapper.exe
+  err| 	at java.base@21.0.12/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+  err| 	at java.base@21.0.12/sun.nio.fs.AbstractFileSystemProvider.deleteIfExists(AbstractFileSystemProvider.java:109)
+  err| 	at java.base@21.0.12/java.nio.file.Files.deleteIfExists(Files.java:1191)
+  err| 	at com.orion.a.a.c.finishHandoff(BootstrapperSelfUpdate.java:168)
+  err| 	at com.orion.a.a.h.execute(LauncherUpdateService.java:51)
+  err| 	at com.orion.a.a.h.lambda$start$1(LauncherUpdateService.java:42)
+  err| 	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+  err| 	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+  pushed: capture11: launch 1
+== launch 2
+  l=2 t=5 alive=True size=269MiB win=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  l=2 t=10 alive=False size=368MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture11: launch 2
+== launch 3
+  l=3 t=5 alive=False size=368MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture11: launch 3
+== launch 4
+  l=4 t=5 alive=False size=368MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture11: launch 4
+== launch 5
+  l=5 t=5 alive=False size=368MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture11: launch 5
+== launch 6
+  l=6 t=5 alive=False size=368MiB win=[OrionBootstrapper|Orion Launcher ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  pushed: capture11: launch 6
+  pushed: capture11: log
+**********************
+PowerShell transcript end
+End time: 20261229041703
+**********************

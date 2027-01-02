@@ -1,0 +1,316 @@
+**********************
+PowerShell transcript start
+Start time: 20261229022929
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\0e237bc9-05cc-4c91-b79a-e82ef62000d0.ps1'
+Process ID: 6708
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+== installing ==
+exe: True
+== mesa ==
+Size:       225957160
+Compressed: 66311245
+  mesa: dxil.dll 2070824
+  mesa: libgallium_wgl.dll 61739008
+  mesa: opengl32.dll 139264
+== launch 1  exe sha256=7107C630A0F5 size=112607232
+  launch=1 t=  5s alive=True root=173 MiB windows=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=1 t= 10s alive=False root=292 MiB windows=[WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  exit code 0
+  --- stdout ---
+[BootstrapperSelfUpdate] Installing bootstrapper update: C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+[BootstrapperSelfUpdate] Previous bootstrapper restarted.
+  --- stderr ---
+[BootstrapperSelfUpdate] Bootstrapper installation failed [Error code: a68e3327-5447-481a-b8b9-2d48b64aadfe]
+java.nio.file.AccessDeniedException: C:\Users\runneradmin\AppData\Local\OrionOnline\.orion-bootstrapper-1675785394898520263.exe -> C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+	at java.base@21.0.12/sun.nio.fs.WindowsFileCopy.move(WindowsFileCopy.java:328)
+	at java.base@21.0.12/sun.nio.fs.WindowsFileSystemProvider.move(WindowsFileSystemProvider.java:291)
+	at java.base@21.0.12/java.nio.file.Files.move(Files.java:1430)
+	at com.orion.a.a.c.replaceAndRestart(BootstrapperSelfUpdate.java:226)
+	at com.orion.a.a.c.apply(BootstrapperSelfUpdate.java:205)
+	at com.orion.a.a.c.consumeArguments(BootstrapperSelfUpdate.java:52)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:81)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:57)
+	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+== launch 2  exe sha256=7107C630A0F5 size=112607232
+  launch=2 t=  5s alive=True root=173 MiB windows=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 10s alive=True root=292 MiB windows=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=2 t= 15s alive=False root=184 MiB windows=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  exit code 0
+  --- stdout ---
+[BootstrapperSelfUpdate] Installing bootstrapper update: C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+[BootstrapperSelfUpdate] Updated bootstrapper started successfully.
+  --- stderr ---
+== launch 3  exe sha256=6DA460BB5116 size=124112896
+  launch=3 t=  5s alive=True root=211 MiB windows=[OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 10s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 15s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 20s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 25s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 30s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 35s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 40s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 45s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 50s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 55s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 60s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 65s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 70s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 75s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 80s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 85s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 90s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t= 95s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=100s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=105s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=110s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=115s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=120s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=125s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=130s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=135s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=140s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=145s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=150s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=155s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=160s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=165s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=170s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=175s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=3 t=180s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  still alive after 180 s -> leaving it running for the remaining time
+== launch 4  exe sha256=6DA460BB5116 size=124112896
+  launch=4 t=  5s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 10s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 15s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 20s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 25s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 30s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 35s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 40s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 45s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 50s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 55s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 60s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 65s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 70s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 75s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 80s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 85s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 90s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t= 95s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=100s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=105s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=110s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=115s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=120s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=125s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=130s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=135s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=140s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=145s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=150s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=155s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=160s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=165s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=170s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=175s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=4 t=180s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  still alive after 180 s -> leaving it running for the remaining time
+== launch 5  exe sha256=6DA460BB5116 size=124112896
+  launch=5 t=  5s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 10s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 15s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 20s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 25s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 30s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 35s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 40s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 45s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 50s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 55s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 60s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 65s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 70s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 75s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 80s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 85s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 90s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t= 95s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=100s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=105s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=110s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=115s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=120s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=125s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=130s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=135s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=140s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=145s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=150s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=155s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=160s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=165s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=170s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=175s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=5 t=180s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  still alive after 180 s -> leaving it running for the remaining time
+== launch 6  exe sha256=6DA460BB5116 size=124112896
+  launch=6 t=  5s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 10s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 15s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 20s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 25s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 30s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 35s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 40s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 45s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 50s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 55s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 60s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 65s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 70s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 75s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 80s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 85s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 90s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t= 95s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=100s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=105s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=110s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=115s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=120s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=125s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=130s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=135s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=140s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=145s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=150s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=155s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=160s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=165s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=170s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=175s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=6 t=180s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  still alive after 180 s -> leaving it running for the remaining time
+== launch 7  exe sha256=6DA460BB5116 size=124112896
+  launch=7 t=  5s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 10s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 15s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 20s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 25s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 30s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 35s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 40s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 45s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 50s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 55s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 60s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 65s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 70s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 75s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 80s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 85s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 90s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t= 95s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=100s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=105s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=110s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=115s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=120s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=125s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=130s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=135s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=140s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=145s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=150s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=155s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=160s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=165s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=170s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=175s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=7 t=180s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  still alive after 180 s -> leaving it running for the remaining time
+== launch 8  exe sha256=6DA460BB5116 size=124112896
+  launch=8 t=  5s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 10s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 15s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 20s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 25s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 30s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 35s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 40s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 45s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 50s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 55s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 60s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 65s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 70s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 75s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 80s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 85s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 90s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t= 95s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=100s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=105s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=110s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=115s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=120s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=125s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=130s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=135s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=140s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=145s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=150s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=155s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=160s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=165s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=170s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=175s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=8 t=180s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  still alive after 180 s -> leaving it running for the remaining time
+== launch 9  exe sha256=6DA460BB5116 size=124112896
+  launch=9 t=  5s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 10s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 15s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 20s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 25s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 30s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 35s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 40s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 45s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 50s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  launch=9 t= 55s alive=True root=311 MiB windows=[csrss|Orion Online ;; OrionBootstrapper|Orion Updater ;; WindowsTerminal|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  still alive after 55 s -> leaving it running for the remaining time
+== done ==
+  tree.txt 48,749
+  install.log 5,002
+  run03.stderr.txt 2,989
+  run09.stderr.txt 2,223
+  run08.stderr.txt 2,223
+  run07.stderr.txt 2,223
+  run06.stderr.txt 2,223
+  run04.stderr.txt 2,223
+  run05.stderr.txt 2,223
+  run01.stderr.txt 1,015
+  run02.stdout.txt 196
+  run01.stdout.txt 186
+  run04.stdout.txt 0
+  transcript.txt 0
+  run05.stdout.txt 0
+**********************
+PowerShell transcript end
+End time: 20261229025624
+**********************

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Orion Sandbox — dev-стенд</title>
+<style>
+  :root { --bg:#12141a; --panel:#1b1e27; --line:#2c3140; --fg:#e6e9f0; --dim:#98a0b3;
+          --ok:#5ad48a; --warn:#ff9f43; --bad:#ff5d5d; --acc:#7aa2ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:13px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:8px 14px;
+           background:var(--panel); border-bottom:1px solid var(--line); }
+  header b { color:var(--acc); font-weight:600; }
+  header .hint { color:var(--dim); margin-left:auto; }
+  kbd { background:#252a36; border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+  main { display:flex; gap:12px; padding:12px; align-items:flex-start; }
+  canvas { background:#0d0f14; border:1px solid var(--line); border-radius:8px; }
+  aside { display:flex; flex-direction:column; gap:10px; width:340px; flex:none; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .card h3 { margin:0 0 8px; font-size:12px; text-transform:uppercase;
+             letter-spacing:.08em; color:var(--dim); font-weight:600; }
+  .row { display:flex; justify-content:space-between; gap:8px; padding:1px 0; }
+  .row span:last-child { color:#fff; font-variant-numeric:tabular-nums; }
+  .bar { height:8px; border-radius:4px; background:#2a2f3d; overflow:hidden; margin:4px 0 6px; }
+  .bar > i { display:block; height:100%; background:linear-gradient(90deg,#ff5d5d,#5ad48a); }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; }
+  .chip { background:#252a36; border:1px solid var(--line); border-radius:999px;
+          padding:1px 8px; font-size:12px; }
+  .chip b { color:var(--acc); font-weight:600; }
+  .flag.on { color:var(--ok); } .flag.off { color:var(--dim); }
+  #console { display:none; position:fixed; left:12px; right:12px; bottom:12px;
+             background:#0f1218f2; border:1px solid var(--line); border-radius:10px;
+             padding:10px; backdrop-filter:blur(6px); }
+  #console.on { display:block; }
+  #clog { max-height:180px; overflow:auto; font-family:Consolas, monospace; font-size:12px;
+          margin-bottom:8px; }
+  #clog div { white-space:pre-wrap; }
+  #clog .dev { color:var(--ok); } #clog .lab { color:var(--warn); }
+  #clog .error { color:var(--bad); } #clog .info, #clog .hit, #clog .effect { color:var(--dim); }
+  #cin { width:100%; background:#161a22; border:1px solid var(--line); color:var(--fg);
+         border-radius:6px; padding:7px 9px; font-family:Consolas, monospace; font-size:13px; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  button { background:#252a36; color:var(--fg); border:1px solid var(--line);
+           border-radius:6px; padding:5px 9px; cursor:pointer; font-size:12px; }
+  button:hover { border-color:var(--acc); color:#fff; }
+  .labline { display:flex; justify-content:space-between; font-family:Consolas, monospace; }
+  .labline .srv { color:var(--ok); } .labline .cli { color:var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <b>Orion Sandbox</b>
+  <span>серверно-авторитетный стенд · dev-инструменты</span>
+  <span class="hint"><kbd>WASD</kbd>/<kbd>←→</kbd> ходьба · <kbd>Space</kbd> прыжок · <kbd>F1</kbd> консоль</span>
+</header>
+<main>
+  <canvas id="cv" width="900" height="520"></canvas>
+  <aside>
+    <div class="card">
+      <h3>Игрок (значения с сервера)</h3>
+      <div class="row"><span>HP</span><span id="hp">—</span></div>
+      <div class="bar"><i id="hpbar" style="width:100%"></i></div>
+      <div class="row"><span>скорость</span><span id="speed">—</span></div>
+      <div class="row"><span>прыжок</span><span id="jump">—</span></div>
+      <div class="row"><span>гравитация</span><span id="grav">—</span></div>
+      <div class="row"><span>уровень</span><span id="level">—</span></div>
+      <div class="row"><span>флаги</span><span>
+        <b id="god" class="flag off">god</b> · <b id="fly" class="flag off">fly</b> ·
+        <b id="noclip" class="flag off">noclip</b></span></div>
+      <div class="row"><span>тик / время</span><span id="tick">—</span></div>
+      <div class="row"><span>timescale</span><span id="ts">—</span></div>
+    </div>
+    <div class="card">
+      <h3>Эффекты</h3>
+      <div class="chips" id="effects"><span class="chip">нет</span></div>
+    </div>
+    <div class="card">
+      <h3>Инвентарь</h3>
+      <div class="chips" id="inv"><span class="chip">пусто</span></div>
+    </div>
+    <div class="card">
+      <h3>Lab: почему клиентский чит не работает</h3>
+      <div class="labline"><span>клиент «думает» hp</span><span class="cli" id="labcli">—</span></div>
+      <div class="labline"><span>сервер на самом деле</span><span class="srv" id="labsrv">—</span></div>
+      <div class="btns">
+        <button onclick="tamper('hp', 99999)">вписать hp = 99999</button>
+        <button onclick="tamper('speed', 9000)">вписать speed = 9000</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div id="console">
+  <div id="clog"></div>
+  <input id="cin" placeholder="help · god · set speed 600 · spawn iron_sword 5 · tp 40 20 · effect speed 30 · timescale 2">
+  <div class="btns">
+    <button onclick="cmd('god')">god</button>
+    <button onclick="cmd('fly')">fly</button>
+    <button onclick="cmd('noclip')">noclip</button>
+    <button onclick="cmd('heal')">heal</button>
+    <button onclick="cmd('set speed 440')">speed 440</button>
+    <button onclick="cmd('set jump 900')">jump 900</button>
+    <button onclick="cmd('spawn iron_sword 5')">+5 меч</button>
+    <button onclick="cmd('spawn potion_speed 3')">+3 зелья</button>
+    <button onclick="cmd('effect speed 30')">effect speed 30</button>
+    <button onclick="cmd('effect burn 5')">burn 5</button>
+    <button onclick="cmd('tp 40 20')">tp 40 20</button>
+    <button onclick="cmd('timescale 2')">×2 время</button>
+    <button onclick="cmd('reset')">reset</button>
+  </div>
+</div>
+
+<script>
+const TILE = 32;
+let token = null, map = null, state = null, prev = null, localOverride = null, overrideUntil = 0;
+const keys = {};
+const clog = document.getElementById('clog');
+
+function log(text, kind) {
+  const d = document.createElement('div');
+  d.className = kind || 'info';
+  d.textContent = text;
+  clog.appendChild(d);
+  clog.scrollTop = clog.scrollHeight;
+  while (clog.children.length > 200) clog.removeChild(clog.firstChild);
+}
+
+async function api(path, body) {
+  const r = await fetch(path, body
+    ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({token, ...body})}
+    : undefined);
+  return r.json();
+}
+
+async function boot() {
+  const name = 'dev-' + Math.random().toString(36).slice(2, 6);
+  const res = await api('/api/login', {name});
+  token = res.token;
+  map = await api('/map');
+  log('сессия ' + token.slice(0, 6) + ' · стенд поднят, F1 — консоль', 'info');
+  log('попробуй: set speed 600, потом fly — и сравни с Lab', 'info');
+  setInterval(sendInput, 50);
+  setInterval(poll, 60);
+}
+
+async function poll() {
+  if (!token) return;
+  try {
+    const s = await api('/api/state');
+    if (s && !s.error) { prev = state; state = s; render(s); }
+  } catch (e) { /* сервер перезапускается */ }
+}
+
+function sendInput() {
+  if (!token) return;
+  api('/api/input', {
+    vx: (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0),
+    vy: (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0),
+    jump: !!keys[' ']
+  }).catch(()=>{});
+}
+
+async function cmd(text) {
+  if (!text.trim()) return;
+  log('> ' + text, 'dev');
+  const r = await api('/api/dev', {cmd: text});
+  log(r.ok ? '  ' + r.text : '  ошибка: ' + r.error, r.ok ? 'dev' : 'error');
+}
+
+async function tamper(field, value) {
+  localOverride = {field, value};
+  overrideUntil = performance.now() + 4000;
+  const r = await api('/api/lab', {field, value});
+  document.getElementById('labcli').textContent = value;
+  log(`Lab: клиент выставил ${field}=${value}, сервер вернул ${r.server_value}`, 'lab');
+}
+
+document.getElementById('cin').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { cmd(e.target.value); e.target.value = ''; }
+  e.stopPropagation();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'F1') {
+    e.preventDefault();
+    document.getElementById('console').classList.toggle('on');
+    if (document.getElementById('console').classList.contains('on')) document.getElementById('cin').focus();
+    return;
+  }
+  keys[e.key.toLowerCase()] = true;
+  if (e.key === ' ') e.preventDefault();
+});
+document.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+const solidCache = {};
+function isSolid(tx, ty) {
+  if (tx < 0 || tx >= map.w || ty < 0) return true;
+  if (ty >= map.h) return false;
+  const i = ty * map.w + tx;
+  if (!(i in solidCache)) solidCache[i] = map.solid.substr(i * 2, 2) !== '00';
+  return solidCache[i];
+}
+
+function render(s) {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const p = s.player;
+  const camX = Math.max(0, Math.min(map.w * TILE - cv.width, p.x - cv.width / 2));
+  const camY = Math.max(0, Math.min(map.h * TILE - cv.height, p.y - cv.height / 2));
+
+  ctx.fillStyle = '#0d0f14'; ctx.fillRect(0, 0, cv.width, cv.height);
+
+  const x0 = Math.floor(camX / TILE), x1 = Math.ceil((camX + cv.width) / TILE);
+  const y0 = Math.floor(camY / TILE), y1 = Math.ceil((camY + cv.height) / TILE);
+  for (let ty = y0; ty <= y1; ty++) {
+    for (let tx = x0; tx <= x1; tx++) {
+      if (!isSolid(tx, ty)) continue;
+      const px = tx * TILE - camX, py = ty * TILE - camY;
+      ctx.fillStyle = ty > 29 ? '#2b3a2f' : '#33405a';
+      ctx.fillRect(px, py, TILE - 1, TILE - 1);
+      if (ty === Math.floor(p.y / TILE) + 1 && Math.abs(px - (p.x - camX)) < 200) ctx.fillStyle = '#3c4a68';
+    }
+  }
+
+  // мобы
+  for (const m of s.mobs) {
+    ctx.fillStyle = m.kind === 'boar' ? '#8a5a3b' : (m.kind === 'spider' ? '#6a4b8a' : '#4b8a5a');
+    ctx.fillRect(m.x - camX, m.y - camY, m.w, m.h);
+  }
+
+  // игрок
+  ctx.fillStyle = 'rgba(122,162,255,.18)';
+  ctx.fillRect(p.x - camX - 6, p.y - camY - 6, p.w + 12, p.h + 12);
+  ctx.fillStyle = p.god ? '#5ad48a' : '#dfe6f5';
+  ctx.fillRect(p.x - camX, p.y - camY, p.w, p.h);
+  ctx.fillStyle = '#7aa2ff';
+  ctx.fillRect(p.x - camX + (p.facing > 0 ? 12 : 3), p.y - camY + 8, 5, 5);
+
+  // HUD
+  document.getElementById('hp').textContent = Math.round(p.hp) + ' / ' + Math.round(p.max_hp);
+  document.getElementById('hpbar').style.width = Math.max(0, Math.min(100, 100 * p.hp / p.max_hp)) + '%';
+  document.getElementById('speed').textContent = Math.round(p.speed);
+  document.getElementById('jump').textContent = Math.round(p.jump);
+  document.getElementById('grav').textContent = Math.round(p.gravity);
+  document.getElementById('level').textContent = p.level;
+  document.getElementById('tick').textContent = s.tick + ' / ' + s.server_time + 's';
+  document.getElementById('ts').textContent = '×' + s.timescale;
+  for (const f of ['god', 'fly', 'noclip']) {
+    const el = document.getElementById(f);
+    el.className = 'flag ' + (p[f] ? 'on' : 'off');
+  }
+
+  const eff = Object.entries(s.effects || {});
+  document.getElementById('effects').innerHTML = eff.length
+    ? eff.map(([k, v]) => `<span class="chip"><b>${k}</b> ${v.toFixed(1)}s</span>`).join('')
+    : '<span class="chip">нет</span>';
+
+  const inv = Object.entries(s.inventory || {});
+  document.getElementById('inv').innerHTML = inv.length
+    ? inv.map(([k, v]) => `<span class="chip"><b>${k}</b>×${v}</span>`).join('')
+    : '<span class="chip">пусто</span>';
+
+  // Lab: локальное значение против серверного
+  if (localOverride && performance.now() < overrideUntil) {
+    document.getElementById('labsrv').textContent = Math.round(p[localOverride.field]);
+    document.getElementById('labcli').textContent = localOverride.value;
+  } else {
+    localOverride = null;
+    document.getElementById('labsrv').textContent = Math.round(p.hp);
+    document.getElementById('labcli').textContent = '—';
+  }
+
+  const last = (s.events || []).slice(-4);
+  if (last.length && last[last.length - 1].t !== render._lastT) {
+    render._lastT = last[last.length - 1].t;
+    const e = last[last.length - 1];
+    log(`[${e.t}s] ${e.text}`, e.kind);
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

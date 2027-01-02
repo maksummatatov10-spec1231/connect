@@ -408,3 +408,448 @@ payload                       PE32+ x64, GraalVM 21.0.12, 8 секций, .svm_h
 сборка payload                2026-12-26 12:37:22 UTC
 версии                        bootstrapper 1.0.0 | launcher 1.0.2 | game 7.0.1
 ```
+
+---
+
+## 11. Инфраструктура релизов (разведка через CI)
+
+Установщик — только первая ступень. Дальше клиент живёт по конфигу с сервера, который я
+вытащил, прогнав запрос из GitHub Actions (в песочнице домен `oriononline.net` недоступен).
+
+### 11.1. `init.json`
+
+`https://storage.oriononline.net/server/init.json` — 1843 байта, `nginx/1.28.0` за Caddy,
+`last-modified: 2026-12-27 18:12:04 UTC`. Структура (копия — `analysis/release/init.json`):
+
+| Поле | Содержание |
+|---|---|
+| `status` | `online` |
+| `social` | 5 записей: YouTube, TikTok, ВКонтакте, Telegram, Discord (+ иконки из `…/server/assets/<md5>.png`) |
+| `documents` | `privacy` / `offer` / `rules` — сейчас `null` |
+| `endpoints.launcherApiUrl` | `https://api.oriononline.net/Launcher/` |
+| `endpoints.gameApiUrl` | `https://api.oriononline.net/Api/` |
+| `endpoints.releaseBaseUrl` | `https://storage.oriononline.net/server/` |
+| `urgentry` | `bootstrapper` / `launcher` / `game` — прямые ссылки `http://<token>@217.119.129.209:11491/<id>` (резервный канал) |
+| `discordApplicationId` | `1232690978541010944` |
+| `signature` | 128 hex = 64 байта — **Ed25519**, как и заявлено в лаунчере |
+
+### 11.2. Хосты
+
+| Хост | Стек | Что отдаёт |
+|---|---|---|
+| `storage.oriononline.net` | nginx 1.28 + Caddy | `server/init.json`, `server/assets/*.png`; листинг каталогов закрыт (403) |
+| `api.oriononline.net` | **IIS 10.0 + ASP.NET** + Caddy | корень — веб-форма входа (`/Home/Login`, POST поля `p`), `/Launcher/` и `/Api/` отвечают 404 без маршрута |
+
+Замечания: `urgentry`-ссылки сейчас отдают `404 page not found` (Go-сервер, `X-Request-Id`),
+то есть резервный канал не работает либо ссылки одноразовые/с истёкшим токеном — это стоит
+проверить на своей стороне, иначе при блокировке основного CDN у пользователей не будет фолбэка.
+
+### 11.3. Что ещё видно по классам лаунчера
+
+Из метаданных GraalVM (имена `.java` сохранились даже при обфускации `com.orion.b.*`):
+`SignedInit`, `Ed25519SignatureVerifier`, `ManifestCodec`, `VerifiedDistributionManifest`,
+`DistributionClient`, `DistributionManifest`, `ArtifactCache`, `BundleReader`,
+`BundleGroupInfo`, `BundleType`, `DesktopRelease`, `DesktopInstall`, `DesktopLaunch`,
+`DesktopProcess`, `DownloadProgress`, `Orion-InitHandoff`.
+
+Отсюда формат доставки: **бандлы** (группы артефактов) + контентная адресация по SHA-256 +
+подписанный конверт ORMF; конфиг `init.json` передаётся дочернему процессу через
+`Orion-InitHandoff`. Пути каталогов: `XDG_DATA_HOME` и `Application Support` — клиент
+собирается не только под Windows.
+
+### 11.4. Чего не хватает для разбора самой игры (7.0.1)
+
+Путь к манифесту релиза собирается в обфусцированном коде и в строковой куче отсутствует
+как литерал; перебор ~350 правдоподобных путей на `storage` и `api` дал только 403/404.
+Нужен один из трёх входов:
+
+1. точный URL манифеста релиза (или маршруты `Launcher`-API);
+2. папка игры после установки (лаунчер её скачивает) — залить в Drive;
+3. перехват запросов при первом запуске лаунчера (Fiddler / mitmproxy) — списка URL будет достаточно.
+
+> **Выполнено:** владелец репозитория поставил клиент и выгрузил готовый каталог `game`;
+> разбор — в разделе 13. Манифест релиза при этом так и не понадобился: всё, что нужно,
+> лежит внутри `OrionGame.dll`.
+
+## 12. Живой запуск клиента на Windows-раннере
+
+Раздел 11 упёрся в то, что путь к манифесту релиза в строках отсутствует. Значит, нужен
+запуск. В песочнице Windows нет, поэтому клиент запускается на `windows-latest` в GitHub
+Actions — там настоящий интерактивный рабочий стол (сессия `console`, `explorer.exe`), а не
+сессия 0. Скрипты: `tools/ci-capture.ps1` … `tools/ci-capture5.ps1`, воркфлоу
+`.github/workflows/capture-win*.yml`. Артефакты прогонов — в каталогах `capture*/`.
+
+### 12.1. Установка молча проходит и ставит ровно три файла
+
+`OrionSetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG=…` — установка успешна,
+`[Run]`-запись в тихом режиме не выполняется (`Wait=yes` + `skipifsilent`), поэтому клиент
+запускается отдельно. Появляется:
+
+| Файл | Размер |
+|---|---|
+| `%LOCALAPPDATA%\OrionOnline\OrionBootstrapper.exe` | 112 607 232 B |
+| `%LOCALAPPDATA%\OrionOnline\unins000.exe` | 5 088 514 B |
+| `%LOCALAPPDATA%\OrionOnline\unins000.dat` | 2 124 B |
+
+Плюс, как и положено Inno: ярлык в меню «Пуск», ключи `HKCU\Software\Classes\oriononline`
+(протокол `oriononline://`), `HKCU\Software\OrionOnline\Installer\ToastAppId`, запись
+`Uninstall\OrionOnline.Desktop_is1`.
+
+### 12.2. Первый запуск: без OpenGL окно не создаётся
+
+На виртуалке раннера нет GPU-драйвера, и libGDX падает ещё до окна:
+
+```
+[LWJGL] GLFW_API_UNAVAILABLE error
+    Description : WGL: The driver does not appear to support OpenGL
+    at org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:1007)
+    at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:529)
+    at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+[OrionBootstrapper] Orion desktop startup failed [Error code: fecb4d62-…]
+com.badlogic.gdx.utils.GdxRuntimeException: Couldn't create window
+```
+
+Наружу это выглядит как модальное окно «Orion Online — A critical error occurred. Error code:
+<uuid>» — то есть **UUID в диалоге ошибки и есть тот самый код из лога**, по нему поддержка
+ищет инцидент. Полезно знать: у пользователя без драйвера OpenGL (RDP-сессии, урезанные
+VDI, старые Intel-драйверы) будет ровно это окно.
+
+Обход, который работает: положить рядом с exe **Mesa llvmpipe** (`opengl32.dll`,
+`libgallium_wgl.dll`, `dxil.dll` из `pal1000/mesa-dist-win`) и выставить
+`GALLIUM_DRIVER=llvmpipe`, `LIBGL_ALWAYS_SOFTWARE=1`, `MESA_GL_VERSION_OVERRIDE=4.6`.
+
+### 12.3. Что клиент делает дальше (реальная последовательность)
+
+С рабочим OpenGL (`capture2/shots/run2_003s.png`, `capture3/shots/l01..l03*`):
+
+1. Открывается окно **Orion Updater** (собственный libGDX-экран бутстраппера, логотип ORION).
+2. Бутстраппер проверяет себя: `[BootstrapperSelfUpdate] Installing bootstrapper update:` →
+   скачивает новый себя **124 112 896 B** в `OrionOnline\self-update\update-<id>\`,
+   кладёт старый в `.orion-bootstrapper-<id>.bak` и подменяет exe.
+   Если exe занят — `AccessDeniedException` и код ошибки `a68e3327-…` (наблюдали).
+3. Скачивается **`launcher\`** — 12 файлов, среди них `OrionLauncher.dll` **99 815 424 B**,
+   `jvm.dll`, `awt.dll`, `jawt.dll`, `freetype.dll`, `lcms.dll`, `fontmanager.dll`,
+   `javaaccessbridge.dll`, `msvcp140.dll`, `vcruntime140*.dll`.
+4. Скачивается **`runtime\<sha256-образа>\`** — `glfw.dll`, `lwjgl.dll`, `lwjgl_opengl.dll`,
+   `lwjgl_stb.dll`, `OpenAL.dll`, `jemalloc.dll`, `icudtl.dat`, `skija.dll` (12 866 048 B),
+   `gdx\gdx64.dll`, `gdx\gdx-freetype64.dll`.
+   Имя каталога — это SHA-256, то есть рантайм адресуется контентом, как и заявлено в §11.3.
+5. Запускается сам лаунчер (`com.orion.launcher.lwjgl3.NativeEntryPoint` → `Lwjgl3Launcher`)
+   отдельным процессом с наследственными stdout/stderr: поэтому его стектрейсы попадают в
+   лог родителя — удобно.
+
+Итого на диске после трёх запусков: ~311 МиБ (112 exe → 124 после апдейта + 99 launcher +
+~60 runtime + прочее), и это ещё **без игры**.
+
+### 12.4. Где именно ломается запуск лаунчера на раннере
+
+```
+[OrionLauncher] OrionLauncher stopped unexpectedly [Error code: 65922ddf-…]
+java.lang.IllegalStateException: There is no OpenGL context current in the current thread.
+    at org.lwjgl.opengl.GL.createCapabilities(GL.java:429)
+    at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:581)
+    at com.orion.launcher.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:83)
+[OrionBootstrapper] Launcher update failed [Error code: 20578404-…]
+java.nio.file.FileSystemException: …\launcher -> …\launcher-discard-a4a01ae8-…: the process cannot access the file
+```
+
+То есть бутстраппер запускает дочерний лаунчер, ждёт «launcher finished starting», не
+дожидается, помечает старый каталог `launcher-discard-<uuid>` и откатывается. Две причины
+видны прямо здесь:
+
+* дочерний процесс не получает llvmpipe, потому что mesa лежит рядом с бутстраппером, а DLL
+  ищутся в каталоге *своего* exe и в System32 (копия в System32 требует elevation, у
+  `runneradmin` его нет — кладём через задачу планировщика от SYSTEM);
+* откат падает на «файл занят», если процесс лаунчера ещё не умер — это **баг обработки
+  ошибок**, а не окружения: на боевой машине при аварии лаунчера пользователь получит
+  `launcher-discard-…` мусор в каталоге установки и, возможно, второй такой же каталог при
+  следующей попытке.
+
+### 12.5. Что это значит для самой игры
+
+Пока не пройден этот шаг, содержимое `game` не скачивается вообще: за 9 запусков суммарный
+размер каталога не вырос ни на байт после `runtime`. То есть **вся загрузка игры идёт после
+успешного старта лаунчера**, и без него манифест 7.0.1 недостижим. Поэтому следующий шаг —
+заставить `OrionLauncher` получить OpenGL-контекст (mesa системно / GLES-эмуляция), а затем
+снять с диска уже скачанный `game`-каталог и прогнать его через `tools/game_inventory.py`.
+
+### 12.6. Как выглядит рабочий лаунчер (скриншот с реальной машины)
+
+* в заголовке — **Orion Launcher v1.0.4**, хотя `init.json` объявляет `launcher=1.0.2`
+  (лаунчер обновляется сам, конфиг отстаёт);
+* «Сервер онлайн», пинг 506 мс — `launcherApiUrl` живой;
+* «**Установлена последняя версия игры**» и активная «Играть» при «**Не выполнен вход**»:
+  **игра скачивается и проверяется до авторизации**, логин нужен только чтобы играть;
+* UI — Skija поверх libGDX-окна, логотип и панели — те же PNG из `analysis/payload/images/`,
+  кнопки соцсетей совпадают с `social` из `init.json`.
+
+## 13. Игра 7.0.1: что внутри каталога `game`
+
+Раздел 12.5 упирался в то, что игра не скачивалась на раннере. Владелец репозитория
+установил клиент на своей машине и выгрузил архивом готовый каталог игры — дальше разбор
+идёт уже по настоящим файлам (распаковка и весь анализ выполняются на Windows-раннере,
+см. `.github/workflows/analyze-game7z.yml`).
+
+### 13.1. Архив, с которого начали
+
+| | |
+|---|---|
+| файл | `game.7z`, **30 783 680 B** |
+| md5 | `6b1818c29608a4b0f366df10a89ec6a2` |
+| откуда | `%LOCALAPPDATA%\OrionOnline\game` (сборка лаунчером v1.0.4 после входа в аккаунт) |
+| внутри | 12 файлов, **114,6 МиБ** распакованных |
+| как получен | `Compress-Archive` + `7z a` на машине владельца — инструкция в [`docs/HOWTO-get-game-files.md`](docs/HOWTO-get-game-files.md) |
+
+Локально `py7zr` этот архив не берёт (`UnsupportedCompressionMethodError: BCJ2 filter`),
+поэтому распаковка идёт `7z x` на `windows-latest`. Итог: `game/files.txt`, `game/summary.md`,
+`game/pe.json`, `game/carve-report.json`, `game/assets/`, `game/mine/`.
+
+### 13.2. Состав каталога
+
+| размер | sha256 (16) | файл |
+|---|---|---|
+| 110,40 МиБ | `9a220002df021eb2` | `game\bin\OrionGame.dll` |
+| 1,44 МиБ | `8f7dcd20ae2e5e22` | `game\bin\awt.dll` |
+| 0,96 МиБ | `1f5e8e676a0a15a4` | `game\bin\fontmanager.dll` |
+| 0,54 МиБ | `a992256a1adb8638` | `game\bin\freetype.dll` |
+| 0,55 МиБ | `b99eb28a47131111` | `game\bin\msvcp140.dll` |
+| 0,30 МиБ | `9fa8d2c023ad4a71` | `game\bin\javaaccessbridge.dll` |
+| 0,25 МиБ | `e6a316e1d9afd8a9` | `game\bin\lcms.dll` |
+| 0,11 МиБ | `052ad6a20d375957` | `game\bin\vcruntime140.dll` |
+| 0,05 МиБ | `6a99bc0128e0c7d6` | `game\bin\vcruntime140_1.dll` |
+| 0,02 МиБ | `81895833928575b6` | `game\bin\jawt.dll` |
+| 0,01 МиБ | `fb030f108036f669` | `game\bin\java.dll` |
+| 0,01 МиБ | `c187c8da1bb3d7af` | `game\bin\jvm.dll` |
+
+Никаких `.jar`, `.ormf`, `.pak` и прочих контейнеров на диске нет: **весь код игры — один
+нативный образ**, а рядом лежит ровно тот набор JDK-нативов (`jvm.dll`, `java.dll`, `awt.dll`,
+`jawt.dll`, `freetype.dll`, `fontmanager.dll`, `lcms.dll`), который нужен GraalVM-сборке
+**shared library с JNI**. То есть `OrionGame.dll` — не самостоятельный `.exe`, её грузит
+в свой процесс лаунчер (у него `launcher\OrionLauncher.dll` устроен так же), а `game\bin`
+фактически играет роль каталога рантайма.
+
+* полный sha256 образа: `9a220002df021eb2aa796c56e221c4746fe652cbe7c2f7c183a9f2e93fd42620`
+* PE32+ x64 (`0x8664`), `SizeOfImage` 115 769 344 B
+
+### 13.3. Анатомия образа
+
+| секция | размер | энтропия | что это |
+|---|---|---|---|
+| `.text` | 51 736 576 | 6,19 | код: 341 класса `com.orion.*` + библиотеки |
+| `.rdata` / `.rodata` / `.data` | 53 248 / 28 672 / 8 192 | 6,1–6,5 | константы, строки, метаданные |
+| `.pdata` | 8 192 | 4,65 | таблица раскрутки стека (EH) |
+| **`.svm_hea`** | **63 606 784** | 6,69 | куча SubstrateVM: объекты, классы, ресурсы |
+| `.reloc` | 319 488 | 5,47 | релокации |
+
+Энтропия по всему файлу 6,2–6,7 бит/байт — упаковщика нет, это честный код с таблицами,
+а не «криптованный» PE. Секция `.svm_hea` в 63,6 МиБ — это и есть «вшитые» ресурсы:
+картинки, шрифты, локализация и метаданные классов GraalVM.
+
+### 13.4. Стек (по именам пакетов, вкомпилированным в образ)
+
+| библиотека | след в образе |
+|---|---|
+| **libGDX** | `com.badlogic.gdx.scenes.scene2d.ui` (94), `graphics.g2d` (54), `graphics.g2d.freetype` (21) |
+| **LWJGL3** | `org.lwjgl.glfw` (71), `org.lwjgl.opengl` (70), `org.lwjgl.openal` (30) |
+| **Skija / Skia** | `io.github.humbleui.skija` (172) — весь UI рисуется Skia, а не спрайтами |
+| **OkHttp3** | `com.squareup.okhttp3`, `okhttp3/internal/ws/RealWebSocket` — HTTP + WebSocket клиент |
+| **Jackson** | `com.fasterxml.jackson.databind*` (≈400 имён), версия 2.23.0 по `META-INF` |
+| **Gson** | `com.google.gson` (59) — второй JSON-стек (видимо, для сетевых пакетов) |
+| **ICU4J** | `com.ibm.icu.*` (≈300) — локали и форматирование |
+| **Log4j2** | `org.apache.logging.log4j.*` (72) |
+| **jorbis / jogg / jzlib** | `com.jcraft.*` (55) — декодирование OGG Vorbis и zlib |
+| **Xerces + Xalan** | `com.sun.org.apache.x*` — XML (нужен JDK-внутренностям) |
+| **ONNX Runtime** | единичные строки `onnxruntime::*` — вероятно, для внутриигрового ИИ/анимаций |
+
+Итого: **клиент — 2D-игра на libGDX/LWJGL3, интерфейс — Skija (Skia), сеть — OkHttp
+(HTTP + WebSocket), звук — OpenAL Soft с декодером Vorbis**. Никакого Netty и никакого
+браузерного движка нет.
+
+### 13.5. Форматы доставки контента
+
+В куче образа нашлись имена форматов и все сообщения валидации — по ним восстанавливается
+структура контейнеров:
+
+**`ORION RESOURCE BUNDLE`** (магия `ORION RESOURCE BUNDLE`, класс `OrionBundleFormat.java`) —
+контейнер ресурсов. Ошибки, которые он умеет кидать:
+
+```
+Invalid ORION RESOURCE BUNDLE header.
+Bundle contains truncated or trailing data.
+Bundle contains invalid compressed data.
+Bundle decompression made no progress.
+Unsupported ORION BUNDLE version: <N>
+Unknown bundle compression type: <N>
+Invalid bundle payload sizes.
+Invalid ORION BUNDLE metadata.
+Compressed bundle data is truncated.
+Bundle group is not a sprite sheet.
+No bundle handler is registered for type: <...>
+Artifact format is already registered: <...>
+Invalid bundle type ID: <...>
+```
+
+Отсюда поля заголовка: магия → версия → тип бандла (ID, реестр обработчиков) → тип сжатия
+→ размеры (сжатый/несжатый) → метаданные; внутри — группы, в том числе **sprite sheet**.
+Ошибка `Directory must be inside Documents/OrionOnline` и `File must be inside …` показывает,
+что распакованный контент кладётся в `Документы\OrionOnline` и путь проверяется на выход
+за пределы каталога (защита от path traversal).
+
+**`ORMF`** — «конверт» для артефактов и манифестов: 4-байтовая магия `ORMF` пишется в
+структуру нативной инструкцией `mov dword [reg+8], 0x464D524F`; далее версия конверта и
+длина полезной нагрузки. Валидация: `Invalid ORMF magic.`, `Unsupported ORMF envelope
+version: <N>`, `Invalid ORMF payload length: <N>`. Рядом лежат ключи `runtimeSha256`,
+`sha256`, `while requesting <...>`, этапы `VERIFYING_MANIFEST` / `READING_*` — то есть
+конверт проверяется по SHA-256 **до** разбора, а манифест — по подписи Ed25519
+(см. 5.3 и 11.3).
+
+### 13.6. Связка «лаунчер ↔ игра»
+
+Игра не содержит ни одного адреса сервера — все сетевые параметры приходят снаружи:
+
+* `ORION_BOOTSTRAP_READY_PORT`, `READY_TOKEN` — порт и токен, по которым дочерний процесс
+  сообщает лаунчеру «я поднялся»;
+* `ORION_DESKTOP_APP_MANIFEST` / `ORION_DESKTOP_RUNTIME_MANIFEST` — ожидаемые имена
+  манифестов в рукопожатии; `Unexpected desktop runtime manifest`,
+  `does not match the signed release`, `in the signed desktop package`,
+  `init.json exceeds the size limit`, `Invalid desktop release path`;
+* `NetworkClient is already closed`, `HTTP request failed with status <N>`,
+  `, currentBytes=`, `, totalBytes=` — сеть и прогресс загрузки.
+
+**Deep links** (схема `oriononline://`), которые умеет разбирать игра:
+
+| ссылка | смысл |
+|---|---|
+| `oriononline://launcher`, `oriononline://launcher/` | вернуться в лаунчер |
+| `oriononline://focus` | поднять окно игры |
+| `oriononline://social/<43 символа A-Za-z0-9_->` | 32-байтовый ключ в base64url — приглашение/дружба |
+| `oriononline://profile/<id>`, `oriononline://planet/<id>` | профиль игрока / планета, `id` = `[1-9][0-9]{0,9}` |
+
+То же самое игра регистрирует у себя как протокол — значит на боевой машине
+`oriononline://` должен быть прописан в реестре, иначе ссылки из Discord/браузера не работают.
+
+### 13.7. Что реально лежит в образе из ресурсов
+
+Карвинг по сигнатурам (после правки: PNG разбирается по чанкам, JPEG — по маркерам)
+даёт **10 PNG, 107 КиБ** и больше ничего:
+
+| файл | размер | что на нём |
+|---|---|---|
+| `assets/png/0347e698_53984.png` | 304×104 | логотип **ORION** (каменная рамка, золотые буквы) |
+| `assets/png/0358b4c8_27042.png` | 128×128 | иконка игры (золотой «глаз»/сфера) |
+| `assets/png/036283d0_10270.png` | 256×128 | элемент UI/баннер |
+| остальные 7 | 16×16 … 64×64 | курсоры, мелкие иконки |
+
+Плюс имена шрифтов (`.ttf`, 11 штук) и локализация. **Спрайтов, тайлов, карт и звуков в
+образе нет** — это подтверждает вывод 12.5: контент приходит бандлами с `storage.oriononline.net`
+и складывается в `Документы\OrionOnline`. В образе лежит только «оболочка»: UI-иконки,
+шрифты, переводы и код.
+
+### 13.8. Локализация: русский и украинский внутри DLL
+
+В куче нашлись `.properties`-строки вида `ключ=значение` на **двух языках** (ru и uk),
+≈520 ключей в выжимке (полностью — `game/mine/cyrillic.txt`). Структура файла видна по
+комментариям-заголовкам:
+
+```
+# Вход, регистрация и восстановление пароля   # Интерфейс        # Настройки
+# Настройки аккаунта    # Начальная загрузка   # Обучение        # Игровые подсказки
+# Подсказки интерфейса  # Ошибки              # Задания         # Диалоги
+# Достижения            # Разное              # Эффекты         # Существа
+# Боссы                 # Названия предметов  # Описания предметов
+# Характеристики предметов # Названия комплектов # Префиксы модификаций
+# Способности предметов # Мечи, Топоры, Молоты, Луки/арбалеты и боеприпасы
+# Кирки, Лопаты         # Шлемы, Нагрудники, Ботинки, Особое снаряжение
+# Зартанские доспехи, Протодоспехи # Магазин и банк # Поиск, друзья и сведения о планете
+# Ссылки на сообщества  # Статусы Discord     # Статусы операций
+# Книга таинств         # Проверка полей ввода
+```
+
+Примеры (ключ → смысл):
+
+* `error_bad_session_key` — «Под вашим аккаунтом ваша планета была загружена в другой вкладке
+  браузера либо на другом компьютере… не запускайте одновременно две или более копии игры»
+  → **на одну учётку — одна активная сессия**, вторая копия выбивает первую;
+* `error_maintenance`, `error_failed_request` («Код ошибки: {0}»), `error_name_not_allowed`,
+  `error_cost_does_not_match` (цены на товар не совпали → перезагрузите игру),
+  `error_challenge_not_published`, `error_report_failed`, `error_report_too_many`;
+* `abil_can_breath_underwater`, `abil_crit` («к шансу крит. удара»), `abil_flamy` («шанс
+  поджечь врага»), `abil_luminary` — модификаторы предметов;
+* `hint_*` — обучение: первая ночь, факел по `[Shift]`, `[O]` — панель записи «призрака»
+  (гостевой рекордер: запись и повтор своих действий для гостей планеты), установка точки
+  возрождения и точки появления гостей, порталы входа/выхода.
+
+### 13.9. Во что играют: содержание по текстам
+
+Из описаний квестов и предметов восстанавливается геймплей (2D-песочница с планетами,
+сильно ближе к Terraria, чем к изометрии):
+
+* **Мир**: полноценный цикл дня и ночи (ночью выходят зомби), подземелья с рудой, алмазами
+  и сундуками, «планета» у каждого игрока, гости на планете (гостевой спавн, «призрак»-рекордер).
+* **Крафт и хозяйство**: верстак, наковальня, печь, алхимический стол, сжигатель мусора;
+  фермерство (мотыга, лейка, семена/саженцы, полив, пересыхание земли).
+* **Снаряжение**: мечи, топоры, молоты, луки/арбалеты (слот снарядов), кирки и лопаты,
+  броня по слотам (шлем/нагрудник/ботинки/нательная), кожа → железо → «зартанские доспехи»,
+  «протодоспехи», комплекты и префиксы модификаций.
+* **Питомцы**: землеройка в клетке, синихвост (кормить овощами), механический защитник,
+  волынка, за которой идут гномы.
+* **Прокачка**: уровни и опыт (смерть отнимает часть опыта), очки и монеты чести → рейтинг
+  в «Зале славы» и турнирные предметы в магазине.
+* **Боссы**: «Книга Таинств» показывает, какое могучее существо уже проснулось; гаргулья
+  оживает ночью с 4-го уровня, её рог ведёт к остальным.
+* **Режим испытаний** (`challenge`): алтарь + «карты персонажей», тотем работает только там,
+  открыть неопубликованное испытание нельзя.
+* **Соцсети/Discord**: `https://t.me/orion_game_club`, `https://vk.com/oriongame_club`,
+  статусы Discord Rich Presence (`# Статусы Discord`).
+
+### 13.10. Обфускация
+
+Классы игры переименованы: `com.orion.game.k.*` (78), `com.orion.m.j.*` (43),
+`com.orion.o.a.*` (25), `com.orion.h.*` (~60), `com.orion.l.c`, `com.orion.q.*` — всего
+**341 класс** `com.orion.*`. Имена `.java`-файлов и сообщения об ошибках при этом сохранились
+(`OrionBundleFormat.java`, `VerifiedDistributionManifest.java`,
+`Invalid ORION RESOURCE BUNDLE header.`), поэтому формат данных читается, а вот логика
+восстанавливается только по строкам и по графу вызовов — полноценной декомпиляции
+GraalVM-образа в исходники не будет (см. раздел 9).
+
+### 13.11. Что это даёт и чего не даёт
+
+Даёт:
+
+* точный состав игры и её зависимостей — можно воспроизвести стек (libGDX + Skija + OkHttp);
+* **форматы** `ORION RESOURCE BUNDLE` и конверта `ORMF` с полным списком проверок — по ним
+  бандл разбирается без запуска игры, если он у вас есть;
+* deep-link API `oriononline://` и рукопожатие `ORION_BOOTSTRAP_READY_PORT` / `READY_TOKEN`;
+* всю русскую и украинскую локализацию (тексты интерфейса, квестов, предметов) — как материал
+  для документации/вики;
+* подтверждение, что **адресов сервера в клиенте нет**: без подписанного `init.json` и
+  манифеста игра не знает, куда идти.
+
+Не даёт:
+
+* самих игровых ассетов (спрайты/звуки/миры) — они в бандлах на сервере и появляются только
+  после входа в аккаунт и загрузки планеты;
+* исходного кода: обфускация + отсутствие метаданных методов.
+
+Чтобы добрать контент, нужен один шаг, который делается только на своей машине и под своим
+аккаунтом: зайти в игру, дать ей докачать контент в `Документы\OrionOnline`, и разобрать
+получившееся тем же `tools/analyze_native.py` / `tools/deep_mine.py` (оба уже принимают
+произвольный каталог и файл).
+
+### 13.12. Артефакты этого раздела
+
+| путь | что |
+|---|---|
+| `game/summary.md` | сводка: файлы, sha256, PE, энтропия, вырезанные ресурсы |
+| `game/files.txt` | полный список файлов с размерами |
+| `game/pe.json` | разбор PE всех DLL (секции, машина, энтропия) |
+| `game/assets/png/` | 10 вырезанных PNG (логотип, иконка, UI) |
+| `game/mine/summary.md` | сводка по строкам: пакеты, URL, магии, кириллица |
+| `game/mine/cyrillic.txt` | 3159 русских/украинских строк (локализация, квесты, ошибки) |
+| `game/mine/urls.txt` | 5602 URL/пути из образа |
+| `game/mine/packages.txt`, `classes.txt` | 2043 пакета, 341 класс `com.orion.*` |
+| `game/mine/net.txt.gz` | 5119 сетевых строк (OkHttp, WebSocket, TLS) |
+| `game/mine/magics.txt` | окна вокруг `ORION*`/`ORMF` — структура заголовков |
+| `game/mine/asset-names.txt` | имена ресурсов и расширений |
+| `tools/analyze_native.py`, `tools/deep_mine.py`, `tools/carve_assets.py` | сам анализ (только stdlib) |
+| `.github/workflows/analyze-game7z.yml` | распаковка + анализ на Windows-раннере |

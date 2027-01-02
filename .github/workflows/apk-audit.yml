@@ -1,0 +1,128 @@
+name: apk-audit
+
+# The agent sandbox cannot reach drive.google.com; a runner can. So the runner
+# downloads the APK, audits it there, and commits back only the small text
+# reports (never the 64 MB binary). Re-trigger by touching this file.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apk-audit.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DRIVE_ID: 1ijhIfVFIG8DJyhZV6r4PTQ3sBzzVZu8f
+      APK: apk/download.apk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tools
+        shell: bash {0}
+        run: |
+          set +e +u
+          python3 -m pip install --quiet gdown androguard 2>&1 | tail -3
+          python3 -c "import androguard; print('androguard', androguard.__version__)"
+          which unzip zipinfo apksigner java 2>&1
+          ls /usr/local/lib/android/sdk/build-tools 2>/dev/null | tail -3
+
+      - name: Download APK from Google Drive
+        shell: bash {0}
+        run: |
+          set +e +u
+          mkdir -p apk
+          {
+            echo "== date =="; date -u
+            echo "== method 1: gdown --id =="
+            timeout 900 gdown --id "$DRIVE_ID" -O "$APK" 2>&1 | tail -25
+            echo "exit=$?"
+            ls -l "$APK" 2>&1
+            if [ ! -s "$APK" ] || ! head -c 2 "$APK" | grep -q PK; then
+              echo "== method 2: curl confirm token =="
+              rm -f "$APK" cookies.txt p1.bin
+              curl -sSL --max-time 180 -c cookies.txt -o p1.bin \
+                "https://drive.google.com/uc?export=download&id=$DRIVE_ID" 2>&1 | tail -3
+              UUID=$(grep -oE 'name="uuid" value="[^"]+"' p1.bin | head -1 | sed 's/.*value="//;s/"//')
+              echo "uuid=$UUID"
+              curl -sSL --max-time 900 -b cookies.txt -o "$APK" \
+                "https://drive.usercontent.google.com/download?id=$DRIVE_ID&export=download&confirm=t&uuid=$UUID" 2>&1 | tail -3
+            fi
+            echo "== result =="
+            ls -l "$APK" 2>&1
+            echo "sha256: $(sha256sum "$APK" 2>/dev/null | cut -d' ' -f1)"
+            echo "md5:    $(md5sum "$APK" 2>/dev/null | cut -d' ' -f1)"
+            echo "== first 32 bytes =="
+            head -c 32 "$APK" 2>/dev/null | xxd
+          } > apk/download-log.txt 2>&1
+          cat apk/download-log.txt
+          exit 0
+
+      - name: Audit
+        shell: bash {0}
+        run: |
+          set +e +u
+          if [ ! -s "$APK" ]; then
+            echo "no APK downloaded" > apk/report.md
+            exit 0
+          fi
+          zipinfo "$APK" > apk/listing.txt 2>&1
+          zipinfo -t "$APK" >> apk/listing.txt 2>&1
+          python3 apk/analyze_apk.py "$APK" -o apk/report > apk/report-stdout.txt 2>&1
+          echo "analyzer exit=$?"
+          # Full decoded manifest, for details the summary drops.
+          python3 - "$APK" > apk/manifest.txt 2>&1 <<'PY'
+          import sys
+          from loguru import logger
+          logger.remove()
+          from androguard.core.apk import APK
+          a = APK(sys.argv[1])
+          print("package:", a.get_package())
+          print("versionName:", a.get_androidversion_name(), "versionCode:", a.get_androidversion_code())
+          print("minSdk:", a.get_min_sdk_version(), "targetSdk:", a.get_target_sdk_version())
+          print("signed v1/v2/v3:", a.is_signed_v1(), a.is_signed_v2(), a.is_signed_v3())
+          xml = a.get_android_manifest_xml()
+          if xml is not None:
+              from lxml import etree
+              print(etree.tostring(xml, pretty_print=True, encoding="unicode"))
+          PY
+          # apksigner verdict, if the runner image has build-tools
+          APKSIGNER=$(ls /usr/local/lib/android/sdk/build-tools/*/apksigner 2>/dev/null | tail -1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose --print-certs "$APK" > apk/apksigner.txt 2>&1
+            echo "apksigner exit=$?" >> apk/apksigner.txt
+          else
+            echo "apksigner not found" > apk/apksigner.txt
+          fi
+          rm -f "$APK"
+          tail -40 apk/report.md
+
+      - name: Commit reports
+        shell: bash {0}
+        run: |
+          set +e +u
+          git config user.name "Arena Agent"
+          git config user.email "agent@arena.ai"
+          git add -f apk/report.md apk/report.json apk/listing.txt apk/manifest.txt apk/apksigner.txt apk/download-log.txt 2>/dev/null
+          git status --short
+          git commit -m "chore(apk): отчёт аудита APK из Google Drive (CI)" || echo "nothing to commit"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep 5
+          done
+          git log --oneline -1

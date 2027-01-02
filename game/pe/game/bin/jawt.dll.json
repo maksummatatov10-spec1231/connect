@@ -1,0 +1,60 @@
+{
+ "file": "game-raw\\game\\bin\\jawt.dll",
+ "size": 21624,
+ "machine": "0x8664",
+ "timestamp": 3225959476,
+ "subsystem": 2,
+ "entrypoint": "0x13d4",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0x1000"
+  ],
+  [
+   ".rdata",
+   "0x1400",
+   "0xe00"
+  ],
+  [
+   ".data",
+   "0x2200",
+   "0x200"
+  ],
+  [
+   ".pdata",
+   "0x2400",
+   "0x200"
+  ],
+  [
+   ".rsrc",
+   "0x2600",
+   "0x400"
+  ],
+  [
+   ".reloc",
+   "0x2a00",
+   "0x200"
+  ]
+ ],
+ "signed": true,
+ "is_dotnet": false,
+ "imports": [
+  "KERNEL32.dll",
+  "VCRUNTIME140.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll",
+  "awt.dll"
+ ],
+ "dll_name": "jawt.dll",
+ "exports": 1,
+ "export_sample": [
+  "JAWT_GetAWT"
+ ],
+ "version_info": {
+  "CompanyName": "Oracle Corporation",
+  "FileDescription": "Java(TM) Platform SE binary",
+  "FileVersion": "21.0.12.0",
+  "OriginalFilename": "jawt.dll",
+  "ProductName": "Java(TM) Platform SE 21.0.12"
+ }
+}

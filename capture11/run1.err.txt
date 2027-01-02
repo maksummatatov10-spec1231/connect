@@ -1,0 +1,14 @@
+[BootstrapperSelfUpdate] Could not finish bootstrapper cleanup [Error code: 442a6358-71f4-4249-96f2-073b3075439e]
+java.nio.file.AccessDeniedException: C:\Users\runneradmin\AppData\Local\OrionOnline\self-update\update-336211565801350515\OrionBootstrapper.exe
+	at java.base@21.0.12/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+	at java.base@21.0.12/sun.nio.fs.AbstractFileSystemProvider.deleteIfExists(AbstractFileSystemProvider.java:109)
+	at java.base@21.0.12/java.nio.file.Files.deleteIfExists(Files.java:1191)
+	at com.orion.a.a.c.finishHandoff(BootstrapperSelfUpdate.java:168)
+	at com.orion.a.a.h.execute(LauncherUpdateService.java:51)
+	at com.orion.a.a.h.lambda$start$1(LauncherUpdateService.java:42)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base@21.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base@21.0.12/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base@21.0.12/java.lang.Thread.run(Thread.java:1583)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:896)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:872)

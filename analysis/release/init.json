@@ -1,0 +1,47 @@
+{
+  "status": "online",
+  "social": [
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@game_orion_online",
+      "icon": "https://storage.oriononline.net/server/assets/f15659937a8a4bc3b005a032e7e72531.png"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@game_orion",
+      "icon": "https://storage.oriononline.net/server/assets/7dc05cf8fffb474cbc6cce7300771080.png"
+    },
+    {
+      "label": "\u0412\u043A\u043E\u043D\u0442\u0430\u043A\u0442\u0435",
+      "url": "https://vk.com/oriongame_club",
+      "icon": "https://storage.oriononline.net/server/assets/6ec0ee7f32394ae3850ef17b7a9538e7.png"
+    },
+    {
+      "label": "Telegram",
+      "url": "https://t.me/orion_game_club",
+      "icon": "https://storage.oriononline.net/server/assets/8e32f77dd9604d1dba93078288fa27c2.png"
+    },
+    {
+      "label": "discord",
+      "url": "https://discord.gg/orion-game",
+      "icon": "https://storage.oriononline.net/server/assets/a721a84606be45ad8b2089debb51259c.png"
+    }
+  ],
+  "documents": {
+    "privacy": null,
+    "offer": null,
+    "rules": null
+  },
+  "endpoints": {
+    "launcherApiUrl": "https://api.oriononline.net/Launcher/",
+    "gameApiUrl": "https://api.oriononline.net/Api/",
+    "releaseBaseUrl": "https://storage.oriononline.net/server/"
+  },
+  "urgentry": {
+    "bootstrapper": "http://c981f59e4bc4c96c4da3afc815240e21@217.119.129.209:11491/49960099",
+    "launcher": "http://df4c68312b3130c9d65cf9c959ca1a9c@217.119.129.209:11491/720599626",
+    "game": "http://52a511a0c13c7feb744bdab19e27f83d@217.119.129.209:11491/899436655"
+  },
+  "discordApplicationId": "1232690978541010944",
+  "signature": "97D861BC049E6714B81E1669FA9B0D860A6BA3BF3DA1C127A1031D96AEF3FC232DEFE8AC69AA31DBA5445B9428C4DA390C4A6997EC30F57A450204A14859B802"
+}

@@ -1,0 +1,38 @@
+== C:\Users\runneradmin\AppData\Local\OrionOnline  (3 files, 112.2 MiB)
+== C:\Users\runneradmin\AppData\Local\Orion  (missing)
+== C:\Users\runneradmin\AppData\Local\Programs\OrionOnline  (missing)
+== C:\Users\runneradmin\AppData\Roaming\OrionOnline  (missing)
+== C:\Users\runneradmin\AppData\Roaming\Orion  (missing)
+== C:\ProgramData\OrionOnline  (missing)
+
+== files (path<TAB>size<TAB>new?) ==
+C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe	112607232	changed
+C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.dat	2124	changed
+C:\Users\runneradmin\AppData\Local\OrionOnline\unins000.exe	5088514	changed
+
+== DNS cache ==
+storage.oriononline.net -> 217.119.129.209
+runnervm8z2it -> runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net
+runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net -> 
+runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net -> 10.1.0.31
+31.0.1.10.in-addr.arpa -> runnervm8z2it.1dozfxhfcqkefhtm2mwtnynvdh.vx.internal.cloudapp.net
+ye2.c.lencr.org -> 104.18.21.213
+ye2.c.lencr.org -> 104.18.20.213
+
+== tcp connections ==
+Bound :::0
+Established 104.18.21.213:80
+Established 140.82.114.22:443
+Established 168.63.129.16:32526
+Established 168.63.129.16:80
+Established 169.254.169.254:80
+Established 172.172.255.217:443
+Established 20.75.202.224:443
+Established 20.85.130.105:443
+Established 23.222.17.202:80
+Established 23.39.213.128:80
+Established 52.110.14.196:443
+Established 52.110.14.206:443
+Established 57.150.4.193:443
+Listen :::0
+TimeWait 217.119.129.209:11491

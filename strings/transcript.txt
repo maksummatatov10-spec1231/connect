@@ -1,0 +1,34 @@
+**********************
+PowerShell transcript start
+Start time: 20261229031107
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\22cd83fa-fb09-4d42-9719-55b076ae0f87.ps1'
+Process ID: 6800
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+== install ==
+== mesa -> System32 ==
+Compressed: 66311245
+PS>TerminatingError(Copy-Item): "Access to the path 'C:\Windows\System32\opengl32.dll' is denied."
+>> TerminatingError(Copy-Item): "Access to the path 'C:\Windows\System32\opengl32.dll' is denied."
+>> TerminatingError(Copy-Item): "Access to the path 'C:\Windows\System32\opengl32.dll' is denied."
+ERROR: Access to the path 'C:\Windows\System32\opengl32.dll' is denied.
+at <ScriptBlock>, D:\a\connect\connect\tools\strings-win.ps1: line 36
+at <ScriptBlock>, D:\a\connect\connect\tools\strings-win.ps1: line 36
+at <ScriptBlock>, D:\a\_temp\22cd83fa-fb09-4d42-9719-55b076ae0f87.ps1: line 4
+at <ScriptBlock>, <No file>: line 1
+**********************
+PowerShell transcript end
+End time: 20261229031114
+**********************

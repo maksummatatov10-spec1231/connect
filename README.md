@@ -54,6 +54,29 @@ python3 tools/orion_inno.py OrionSetup.exe --json setup.json
 | `analysis/payload/urls.json` | все URL и хосты |
 | `analysis/payload/images/` | 16 извлечённых PNG |
 
+## Сама игра 7.0.1
+
+Каталог `game` из `%LOCALAPPDATA%\OrionOnline` разобран по-настоящему — раздел **13** в
+[`ANALYSIS.md`](ANALYSIS.md). Коротко:
+
+* 12 файлов, 114,6 МиБ; всё содержимое — `game\bin\OrionGame.dll` (115 765 248 B,
+  sha256 `9a220002…`), GraalVM-образ **shared library с JNI** (рядом `jvm.dll`, `awt.dll`,
+  `freetype.dll`, …), секция `.svm_hea` 63,6 МиБ;
+* стек: libGDX + LWJGL3 + Skija (Skia) + OkHttp3 (HTTP **и WebSocket**) + Jackson 2.23 +
+  Gson + ICU4J + jorbis/jogg + OpenAL; 341 обфусцированный класс `com.orion.*`;
+* форматы: `ORION RESOURCE BUNDLE` (версия, тип бандла, тип сжатия, размеры, sprite sheet)
+  и конверт `ORMF` (магия + версия + длина, проверка SHA-256 до разбора);
+* в образе только 10 PNG (логотип `ORION`, иконка, курсоры), шрифты и **локализация ru+uk**
+  (≈520 ключей: интерфейс, квесты, предметы, ошибки) — игровой контент приходит бандлами
+  и распаковывается в `Документы\OrionOnline`;
+* адресов сервера в клиенте нет: рукопожатие `ORION_BOOTSTRAP_READY_PORT` / `READY_TOKEN`
+  с лаунчером, deep links `oriononline://launcher|focus|social/…|profile/…|planet/…`.
+
+Инструменты: `tools/analyze_native.py` (файлы, PE, энтропия, карвинг, строки),
+`tools/deep_mine.py` (URL, пакеты, магии форматов, кириллица), `tools/carve_assets.py`.
+Всё на stdlib, запускается workflow `.github/workflows/analyze-game7z.yml`.
+Как снять архив со своей машины — [`docs/HOWTO-get-game-files.md`](docs/HOWTO-get-game-files.md).
+
 ## Крупные бинарники
 
 Сам payload (107 МБ) и извлечённые из него библиотеки (`skija.dll`, `onnxruntime.dll`,

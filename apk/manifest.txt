@@ -1,0 +1,627 @@
+package: com.anthropic.claude
+versionName: 1.261124.19 versionCode: 26112419
+minSdk: 32 targetSdk: 37
+signed v1/v2/v3: False True True
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="26112419" android:versionName="1.261124.19" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" android:requiredSplitTypes="base__abi,base__density" android:splitTypes="" package="com.anthropic.claude" platformBuildVersionCode="37" platformBuildVersionName="17">
+  <uses-sdk android:minSdkVersion="32" android:targetSdkVersion="37"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-permission android:name="android.permission.READ_CALENDAR"/>
+  <uses-permission android:name="android.permission.WRITE_CALENDAR"/>
+  <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE"/>
+  <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS"/>
+  <uses-permission android:name="android.permission.health.READ_STEPS"/>
+  <uses-permission android:name="android.permission.health.READ_DISTANCE"/>
+  <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED"/>
+  <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
+  <uses-permission android:name="android.permission.health.READ_FLOORS_CLIMBED"/>
+  <uses-permission android:name="android.permission.health.READ_ELEVATION_GAINED"/>
+  <uses-permission android:name="android.permission.health.READ_WHEELCHAIR_PUSHES"/>
+  <uses-permission android:name="android.permission.health.READ_SPEED"/>
+  <uses-permission android:name="android.permission.health.READ_STEPS_CADENCE"/>
+  <uses-permission android:name="android.permission.health.READ_CYCLING_PEDALING_CADENCE"/>
+  <uses-permission android:name="android.permission.health.READ_POWER"/>
+  <uses-permission android:name="android.permission.health.READ_EXERCISE"/>
+  <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
+  <uses-permission android:name="android.permission.health.READ_HEIGHT"/>
+  <uses-permission android:name="android.permission.health.READ_BODY_FAT"/>
+  <uses-permission android:name="android.permission.health.READ_LEAN_BODY_MASS"/>
+  <uses-permission android:name="android.permission.health.READ_BONE_MASS"/>
+  <uses-permission android:name="android.permission.health.READ_BODY_WATER_MASS"/>
+  <uses-permission android:name="android.permission.health.READ_BASAL_METABOLIC_RATE"/>
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
+  <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE"/>
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY"/>
+  <uses-permission android:name="android.permission.health.READ_BLOOD_PRESSURE"/>
+  <uses-permission android:name="android.permission.health.READ_BLOOD_GLUCOSE"/>
+  <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION"/>
+  <uses-permission android:name="android.permission.health.READ_RESPIRATORY_RATE"/>
+  <uses-permission android:name="android.permission.health.READ_BODY_TEMPERATURE"/>
+  <uses-permission android:name="android.permission.health.READ_BASAL_BODY_TEMPERATURE"/>
+  <uses-permission android:name="android.permission.health.READ_VO2_MAX"/>
+  <uses-permission android:name="android.permission.health.READ_SKIN_TEMPERATURE"/>
+  <uses-permission android:name="android.permission.health.READ_HYDRATION"/>
+  <uses-permission android:name="android.permission.health.READ_NUTRITION"/>
+  <uses-permission android:name="android.permission.health.READ_SLEEP"/>
+  <uses-permission android:name="android.permission.health.READ_CERVICAL_MUCUS"/>
+  <uses-permission android:name="android.permission.health.READ_MENSTRUATION"/>
+  <uses-permission android:name="android.permission.health.READ_OVULATION_TEST"/>
+  <uses-permission android:name="android.permission.health.READ_INTERMENSTRUAL_BLEEDING"/>
+  <uses-permission android:name="android.permission.health.READ_SEXUAL_ACTIVITY"/>
+  <uses-permission android:name="android.permission.health.READ_MINDFULNESS"/>
+  <uses-permission android:name="android.permission.health.READ_PLANNED_EXERCISE"/>
+  <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY"/>
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+      <data android:scheme="https"/>
+    </intent>
+    <package android:name="com.onepassword.android"/>
+    <intent>
+      <action android:name="com.android.photopicker.core.embedded.EmbeddedService.BIND"/>
+    </intent>
+    <package android:name="com.google.android.apps.healthdata"/>
+    <intent>
+      <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
+    </intent>
+    <intent>
+      <action android:name="android.speech.RecognitionService"/>
+    </intent>
+    <package android:name="com.android.vending"/>
+    <package android:name="com.android.providers.downloads"/>
+    <provider android:authorities="androidx.car.app.connection"/>
+    <package android:name="com.google.android.modulemetadata"/>
+    <package android:name="com.android.modulemetadata"/>
+    <package android:name="com.google.android.art"/>
+    <package android:name="com.google.android.go.art"/>
+    <package android:name="com.android.art"/>
+    <package android:name="com.google.android.conscrypt"/>
+    <package android:name="com.google.android.go.conscrypt"/>
+    <package android:name="com.android.conscrypt"/>
+    <package android:name="com.google.android.tethering"/>
+    <package android:name="com.google.android.go.tethering"/>
+    <package android:name="com.android.tethering"/>
+    <intent>
+      <action android:name="android.intent.action.WEB_SEARCH"/>
+    </intent>
+    <intent>
+      <action android:name="android.media.action.IMAGE_CAPTURE"/>
+    </intent>
+    <intent>
+      <action android:name="android.media.action.VIDEO_CAPTURE"/>
+    </intent>
+    <intent>
+      <action android:name="android.content.action.DOCUMENTS_PROVIDER"/>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+      <data android:scheme="geo"/>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+      <data android:scheme="tel"/>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+      <data android:scheme="sms"/>
+    </intent>
+    <intent>
+      <action android:name="android.settings.SECURITY_SETTINGS"/>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW"/>
+      <category android:name="android.intent.category.BROWSABLE"/>
+      <data android:scheme="https"/>
+    </intent>
+    <intent>
+      <action android:name="android.support.customtabs.action.CustomTabsService"/>
+    </intent>
+    <intent>
+      <action android:name="com.android.vending.billing.InAppBillingService.BIND"/>
+    </intent>
+    <intent>
+      <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND"/>
+    </intent>
+    <package android:name="com.google.android.profiling"/>
+    <package android:name="com.google.android.apps.maps"/>
+  </queries>
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+  <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <uses-permission android:name="com.android.vending.BILLING"/>
+  <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+  <uses-feature android:glEsVersion="0x00020000" android:required="true"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <permission android:name="com.anthropic.claude.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="0x00000002"/>
+  <uses-permission android:name="com.anthropic.claude.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+  <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
+  <application android:theme="@7F150278" android:label="@7F1400BC" android:icon="@7F110000" android:name="com.anthropic.claude.application.ClaudeApplication" android:allowBackup="true" android:supportsRtl="true" android:extractNativeLibs="false" android:fullBackupContent="@7F170001" android:networkSecurityConfig="@7F17000B" android:roundIcon="@7F110001" android:appComponentFactory="com.anthropic.claude.application.ClaudeAppComponentFactory" android:dataExtractionRules="@7F170007" android:localeConfig="@7F17000A" android:enableOnBackInvokedCallback="true">
+    <meta-data android:name="io.sentry.auto-init" android:value="false"/>
+    <property android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE" android:value="false"/>
+    <provider android:name="androidx.core.content.FileProvider" android:exported="false" android:authorities="com.anthropic.claude.provider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F170008"/>
+    </provider>
+    <provider android:name="androidx.startup.InitializationProvider" android:exported="false" android:authorities="com.anthropic.claude.androidx-startup">
+      <meta-data android:name="com.anthropic.claude.personalfinance.plaidscreens.PlaidWindowsStartup" android:value="androidx.startup"/>
+      <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+      <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+    </provider>
+    <activity android:theme="@7F150278" android:label="@7F1400BC" android:name="com.anthropic.claude.mainactivity.MainActivity" android:exported="true" android:launchMode="1" android:configChanges="0x00000FB0" android:windowSoftInputMode="0x00000010">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@7F17000D"/>
+    </activity>
+    <activity-alias android:name="com.anthropic.claude.mainactivity.AppOnlyMainActivity" android:exported="false" android:targetActivity="com.anthropic.claude.mainactivity.MainActivity"/>
+    <activity android:theme="@7F150276" android:name="com.anthropic.claude.deeplink.NewWindowActivity" android:exported="false"/>
+    <activity android:theme="@7F150277" android:name="com.anthropic.claude.mainactivity.AssistantOverlayActivity" android:exported="true" android:taskAffinity="com.anthropic.claude.assist" android:finishOnTaskLaunch="true" android:excludeFromRecents="true" android:launchMode="2" android:noHistory="true">
+      <intent-filter>
+        <action android:name="android.intent.action.ASSIST"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VOICE_ASSIST"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+    <activity-alias android:name="com.anthropic.claude.mainactivity.AppOnlyAssistantOverlay" android:exported="false" android:targetActivity="com.anthropic.claude.mainactivity.AssistantOverlayActivity"/>
+    <activity android:theme="@7F150275" android:name="com.anthropic.claude.artifactapp.ArtifactAppActivity" android:exported="false" android:taskAffinity="" android:configChanges="0x00000DB0" android:windowSoftInputMode="0x00000010" android:documentLaunchMode="1" android:autoRemoveFromRecents="false"/>
+    <activity android:theme="@7F150277" android:name="com.anthropic.claude.notification.NotificationAnswerActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:launchMode="1" android:configChanges="0x00001FB0"/>
+    <activity android:theme="@7F150277" android:name="com.anthropic.claude.deeplink.CallWindowActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:launchMode="1" android:configChanges="0xD000FFFF" android:noHistory="true"/>
+    <activity android:theme="@7F150276" android:name="com.anthropic.claude.deeplink.PasswordManagerReturnActivity" android:enabled="false" android:exported="true" android:taskAffinity="" android:excludeFromRecents="true">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="https"/>
+        <data android:host="claude.ai"/>
+        <data android:host="claude-ai.staging.ant.dev"/>
+        <data android:pathAdvancedPattern="/v1/code/[A-Za-z0-9_-]+/onepassword/callback"/>
+      </intent-filter>
+    </activity>
+    <activity android:label="@7F140277" android:name="com.anthropic.claude.deeplink.DeepLinkActivity" android:exported="true" android:launchMode="2" android:configChanges="0xD000FFFF">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND"/>
+        <action android:name="android.intent.action.SEND_MULTIPLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="image/*"/>
+        <data android:mimeType="text/*"/>
+        <data android:mimeType="application/pdf"/>
+        <data android:mimeType="application/rtf"/>
+        <data android:mimeType="application/epub+zip"/>
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+        <data android:mimeType="application/msword"/>
+        <data android:mimeType="application/vnd.oasis.opendocument.text"/>
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+        <data android:mimeType="application/vnd.ms-excel"/>
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+        <data android:mimeType="application/x-ipynb+json"/>
+        <data android:mimeType="application/json"/>
+        <data android:mimeType="application/xml"/>
+        <data android:mimeType="application/yaml"/>
+        <data android:mimeType="application/x-yaml"/>
+        <data android:mimeType="application/javascript"/>
+        <data android:mimeType="application/x-sh"/>
+        <data android:mimeType="application/zip"/>
+        <data android:mimeType="application/x-zip-compressed"/>
+        <data android:mimeType="video/*"/>
+        <data android:mimeType="audio/*"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.PROCESS_TEXT"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="text/plain"/>
+      </intent-filter>
+    </activity>
+    <activity-alias android:label="@7F1400BC" android:name="com.anthropic.claude.deeplink.OpenWithClaude" android:enabled="false" android:exported="true" android:targetActivity="com.anthropic.claude.deeplink.DeepLinkActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="content"/>
+        <data android:mimeType="image/*"/>
+        <data android:mimeType="text/*"/>
+        <data android:mimeType="application/pdf"/>
+        <data android:mimeType="application/rtf"/>
+        <data android:mimeType="application/epub+zip"/>
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+        <data android:mimeType="application/msword"/>
+        <data android:mimeType="application/vnd.oasis.opendocument.text"/>
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+        <data android:mimeType="application/vnd.ms-excel"/>
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+        <data android:mimeType="application/x-ipynb+json"/>
+        <data android:mimeType="application/json"/>
+        <data android:mimeType="application/xml"/>
+        <data android:mimeType="application/yaml"/>
+        <data android:mimeType="application/x-yaml"/>
+        <data android:mimeType="application/javascript"/>
+        <data android:mimeType="application/x-sh"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias android:name="com.anthropic.claude.deeplink.AppOnlyDeepLinkActivity" android:exported="false" android:targetActivity="com.anthropic.claude.deeplink.DeepLinkActivity"/>
+    <activity-alias android:label="@7F140277" android:name="com.anthropic.claude.deeplink.SecretLinksInClaudeTask" android:enabled="@7F050008" android:exported="true" android:targetActivity="com.anthropic.claude.deeplink.DeepLinkActivity">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="https"/>
+        <data android:host="claude.ai"/>
+        <data android:host="claude-ai.staging.ant.dev"/>
+        <data android:path=""/>
+        <data android:path="/"/>
+        <data android:pathPrefix="/public/artifacts"/>
+        <data android:pathPrefix="/artifacts"/>
+        <data android:pathPrefix="/artifact/"/>
+        <data android:pathPrefix="/invitation/"/>
+        <data android:pathPrefix="/share"/>
+        <data android:pathPrefix="/chat"/>
+        <data android:path="/new"/>
+        <data android:pathPrefix="/project/"/>
+        <data android:path="/code"/>
+        <data android:path="/code/"/>
+        <data android:path="/code/new"/>
+        <data android:path="/code/new/"/>
+        <data android:pathPrefix="/code/artifact/"/>
+        <data android:pathPrefix="/code/frame/"/>
+        <data android:pathPrefix="/code/project/"/>
+        <data android:path="/code/routines"/>
+        <data android:pathPrefix="/code/routines/"/>
+        <data android:path="/code/scheduled"/>
+        <data android:pathPrefix="/code/scheduled/"/>
+        <data android:pathPrefix="/code/session_"/>
+        <data android:pathPrefix="/code/cse_"/>
+        <data android:path="/code/search"/>
+        <data android:path="/code/search/"/>
+        <data android:pathAdvancedPattern="/code/[^/]+"/>
+        <data android:pathAdvancedPattern="/code/[^/]+/"/>
+        <data android:pathPrefix="/dispatch"/>
+        <data android:path="/cowork"/>
+        <data android:pathPrefix="/cowork/cse_"/>
+        <data android:pathPrefix="/cowork/session_"/>
+        <data android:pathPrefix="/scheduled-task/"/>
+        <data android:path="/upgrade"/>
+        <data android:pathPrefix="/settings/connectors"/>
+        <data android:path="/settings/usage"/>
+        <data android:path="/mobile"/>
+        <data android:path="/mobile/"/>
+        <data android:pathPrefix="/mobile-app-stores"/>
+        <data android:pathPrefix="/idv-complete/android"/>
+        <data android:path="/linked-institutions/return/android"/>
+        <data android:path="/reload-account"/>
+        <data android:pathPrefix="/magic-link/android"/>
+        <data android:pathPrefix="/sso-callback/android"/>
+        <data android:pathPrefix="/api/mcp/auth_callback"/>
+        <data android:pathPrefix="/connect/github/callback"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="claude"/>
+      </intent-filter>
+    </activity-alias>
+    <activity android:theme="@7F150279" android:label="@7F140277" android:name="com.anthropic.claude.deeplink.SecretLinkActivity" android:enabled="@7F050009" android:exported="true" android:taskAffinity="" android:excludeFromRecents="true" android:launchMode="0" android:configChanges="0xD000FFFF" android:documentLaunchMode="2" android:autoRemoveFromRecents="true">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="https"/>
+        <data android:host="claude.ai"/>
+        <data android:host="claude-ai.staging.ant.dev"/>
+        <data android:path=""/>
+        <data android:path="/"/>
+        <data android:pathPrefix="/public/artifacts"/>
+        <data android:pathPrefix="/artifacts"/>
+        <data android:pathPrefix="/artifact/"/>
+        <data android:pathPrefix="/invitation/"/>
+        <data android:pathPrefix="/share"/>
+        <data android:pathPrefix="/chat"/>
+        <data android:path="/new"/>
+        <data android:pathPrefix="/project/"/>
+        <data android:path="/code"/>
+        <data android:path="/code/"/>
+        <data android:path="/code/new"/>
+        <data android:path="/code/new/"/>
+        <data android:pathPrefix="/code/artifact/"/>
+        <data android:pathPrefix="/code/frame/"/>
+        <data android:pathPrefix="/code/project/"/>
+        <data android:path="/code/routines"/>
+        <data android:pathPrefix="/code/routines/"/>
+        <data android:path="/code/scheduled"/>
+        <data android:pathPrefix="/code/scheduled/"/>
+        <data android:pathPrefix="/code/session_"/>
+        <data android:pathPrefix="/code/cse_"/>
+        <data android:path="/code/search"/>
+        <data android:path="/code/search/"/>
+        <data android:pathAdvancedPattern="/code/[^/]+"/>
+        <data android:pathAdvancedPattern="/code/[^/]+/"/>
+        <data android:pathPrefix="/dispatch"/>
+        <data android:path="/cowork"/>
+        <data android:pathPrefix="/cowork/cse_"/>
+        <data android:pathPrefix="/cowork/session_"/>
+        <data android:pathPrefix="/scheduled-task/"/>
+        <data android:path="/upgrade"/>
+        <data android:pathPrefix="/settings/connectors"/>
+        <data android:path="/settings/usage"/>
+        <data android:path="/mobile"/>
+        <data android:path="/mobile/"/>
+        <data android:pathPrefix="/mobile-app-stores"/>
+        <data android:pathPrefix="/idv-complete/android"/>
+        <data android:path="/linked-institutions/return/android"/>
+        <data android:path="/reload-account"/>
+        <data android:pathPrefix="/magic-link/android"/>
+        <data android:pathPrefix="/sso-callback/android"/>
+        <data android:pathPrefix="/api/mcp/auth_callback"/>
+        <data android:pathPrefix="/connect/github/callback"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="claude"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F150276" android:name="com.anthropic.claude.deeplink.BringToFrontActivity" android:exported="true" android:launchMode="2">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="https"/>
+        <data android:host="claude.ai"/>
+        <data android:host="claude-ai.staging.ant.dev"/>
+        <data android:path="/linked-institutions/resume/android"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F150275" android:name="com.anthropic.claude.policy.PermissionsRationaleActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
+      </intent-filter>
+    </activity>
+    <activity-alias android:name="com.anthropic.claude.ViewPermissionUsageActivity" android:permission="android.permission.START_VIEW_PERMISSION_USAGE" android:exported="true" android:targetActivity="com.anthropic.claude.policy.PermissionsRationaleActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/>
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
+      </intent-filter>
+    </activity-alias>
+    <service android:name="com.google.android.gms.metadata.ModuleDependencies" android:enabled="false" android:exported="false">
+      <intent-filter>
+        <action android:name="com.google.android.gms.metadata.MODULE_DEPENDENCIES"/>
+      </intent-filter>
+      <meta-data android:name="photopicker_activity:0:required" android:value=""/>
+    </service>
+    <receiver android:name="com.anthropic.claude.notification.HubPermissionActionReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.anthropic.claude.action.HUB_PERMISSION_APPROVE"/>
+        <action android:name="com.anthropic.claude.action.HUB_PERMISSION_DENY"/>
+        <action android:name="com.anthropic.claude.action.HUB_PERMISSION_DENY_WITH_COMMENT"/>
+        <data android:scheme="claude-hub-permission"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.anthropic.claude.action.HUB_PERMISSION_APPROVE"/>
+        <action android:name="com.anthropic.claude.action.HUB_PERMISSION_DENY"/>
+        <action android:name="com.anthropic.claude.action.HUB_PERMISSION_DENY_WITH_COMMENT"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="com.anthropic.claude.shortcut.ShortcutPinnedReceiver" android:exported="false"/>
+    <receiver android:name="com.anthropic.claude.update.InstallAppUpdateReceiver" android:exported="false"/>
+    <activity android:theme="@7F150275" android:name="com.anthropic.claude.widget.ClaudeWidgetConfigActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+      </intent-filter>
+    </activity>
+    <meta-data android:name="android.content.APP_RESTRICTIONS" android:resource="@7F170000"/>
+    <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyCXwR57UpRfok8poBStnqrHKxnzFG8cx-Y"/>
+    <service android:name="com.anthropic.claude.observability.EventFlushJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+    <service android:name="com.anthropic.claude.bell.VoiceModeService" android:enabled="true" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="0x00000082"/>
+    <service android:name="com.anthropic.claude.bell.assist.ClaudeVoiceInteractionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true">
+      <meta-data android:name="android.voice_interaction" android:resource="@7F17000F"/>
+      <intent-filter>
+        <action android:name="android.service.voice.VoiceInteractionService"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.anthropic.claude.bell.assist.ClaudeVoiceInteractionSessionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true"/>
+    <service android:name="com.anthropic.claude.bell.assist.ClaudeRecognitionService" android:permission="android.permission.BIND_TEXT_SERVICE" android:exported="true">
+      <intent-filter>
+        <action android:name="android.speech.RecognitionService"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.anthropic.claude.chat.MessageSseService"/>
+    <receiver android:name="com.anthropic.claude.code.remote.notification.CCRPermissionActionReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.anthropic.claude.action.CCR_PERMISSION_APPROVE"/>
+        <action android:name="com.anthropic.claude.action.CCR_PERMISSION_DENY"/>
+        <action android:name="com.anthropic.claude.action.CCR_PERMISSION_DENY_WITH_COMMENT"/>
+        <action android:name="com.anthropic.claude.action.CCR_PERMISSION_DENY_WITH_COMMENT_AND_PROMPT_TAP"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="com.anthropic.claude.code.remote.notification.SessionReplyActionReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.anthropic.claude.action.SESSION_REPLY"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="com.anthropic.claude.action.SESSION_QUESTION_REPLY"/>
+        <data android:scheme="claude-question-reply"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="com.anthropic.claude.code.remote.notification.CodeProjectGroupDismissReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.anthropic.claude.action.CCR_GROUP_CHILD_DISMISSED"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="com.anthropic.claude.artifactapp.ArtifactAppPinnedReceiver" android:exported="false"/>
+    <activity android:theme="@android:01030055" android:name="com.anthropic.claude.filedownload.OpenDownloadActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true"/>
+    <receiver android:name="com.anthropic.claude.widget.WidgetPinnedReceiver" android:exported="false"/>
+    <receiver android:name="com.anthropic.claude.widget.ClaudeAppWidgetReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+        <action android:name="android.intent.action.LOCALE_CHANGED"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@7F170002"/>
+      <meta-data android:name="com.anthropic.claude.widget.provider.three_rows" android:resource="@7F170003"/>
+    </receiver>
+    <receiver android:label="@7F140C67" android:name="com.anthropic.claude.widget.CodeShortcutsWidgetReceiver" android:enabled="@7F05000A" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.LOCALE_CHANGED"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@7F170004"/>
+      <meta-data android:name="com.anthropic.claude.widget.provider.responsive" android:resource="@7F170005"/>
+    </receiver>
+    <receiver android:label="@7F14219C" android:name="com.anthropic.claude.widget.usage.UsageWidgetReceiver" android:enabled="@7F05000A" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.LOCALE_CHANGED"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@7F17000E"/>
+    </receiver>
+    <service android:name="com.anthropic.claude.bell.tts.TTSPlaybackService" android:enabled="true" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="0x00000002"/>
+    <activity android:theme="@android:01030241" android:name="com.anthropic.claude.personalfinance.plaidscreens.PlaidScreensLockActivity" android:exported="false" android:launchMode="1"/>
+    <activity android:theme="@android:01030010" android:name="com.plaid.internal.redirect.LinkRedirectActivity" android:enabled="false" android:exported="true" android:launchMode="2" android:autoRemoveFromRecents="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="plaid" android:host="redirect"/>
+        <data android:scheme="plaid" android:host="resume"/>
+      </intent-filter>
+    </activity>
+    <service android:name="com.anthropic.claude.firebase.fcm.AnthropicFirebaseMessagingService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+      </intent-filter>
+    </service>
+    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@7F08025F"/>
+    <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@7F060036"/>
+    <meta-data android:name="delivery_metrics_exported_to_big_query_enabled" android:value="true"/>
+    <service android:name="com.anthropic.claude.media.player.service.FilePlaybackService" android:exported="false" android:foregroundServiceType="0x00000002">
+      <intent-filter>
+        <action android:name="androidx.media3.session.MediaSessionService"/>
+      </intent-filter>
+    </service>
+    <service android:name="androidx.health.platform.client.impl.sdkservice.HealthDataSdkService" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="androidx.health.platform.client.ACTION_BIND_SDK_SERVICE"/>
+      </intent-filter>
+    </service>
+    <provider android:name="com.plaid.internal.webview.PlaidFileProvider" android:exported="false" android:authorities="com.anthropic.claude.com.plaid.internal.webview.PlaidFileProvider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F17000C"/>
+    </provider>
+    <activity android:theme="@7F15016D" android:name="com.plaid.internal.link.LinkActivity" android:exported="false" android:launchMode="0" android:configChanges="0x40002CA4" android:windowSoftInputMode="0x00000020"/>
+    <meta-data android:name="com.google.android.play.billingclient.version" android:value="9.1.0"/>
+    <activity android:theme="@android:01030010" android:name="com.android.billingclient.api.ProxyBillingActivity" android:exported="false" android:configChanges="0x000005B0"/>
+    <activity android:theme="@android:01030010" android:name="com.android.billingclient.api.ProxyBillingActivityV2" android:exported="false" android:configChanges="0x000005B0"/>
+    <activity android:theme="@android:01030055" android:name="androidx.media3.session.BluetoothValidationActivity" android:permission="android.permission.BLUETOOTH_PRIVILEGED" android:exported="true" android:excludeFromRecents="true" android:noHistory="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <data android:scheme="content"/>
+        <data android:host="media"/>
+        <data android:pathPrefix="/internal/audio/media/"/>
+        <data android:mimeType="audio/*"/>
+      </intent-filter>
+    </activity>
+    <provider android:name="org.jetbrains.compose.resources.AndroidContextProvider" android:enabled="true" android:exported="false" android:authorities="com.anthropic.claude.resources.AndroidContextProvider"/>
+    <activity android:theme="@android:01030055" android:name="androidx.glance.appwidget.action.ActionTrampolineActivity" android:enabled="true" android:exported="false" android:excludeFromRecents="true"/>
+    <activity android:theme="@7F15039F" android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity" android:enabled="true" android:exported="false" android:taskAffinity="androidx.glance.appwidget.ListAdapterCallbackTrampoline" android:launchMode="3" android:noHistory="true"/>
+    <receiver android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver" android:enabled="true" android:exported="false"/>
+    <receiver android:name="androidx.glance.appwidget.UnmanagedSessionReceiver" android:enabled="true" android:exported="false"/>
+    <receiver android:name="androidx.glance.appwidget.MyPackageReplacedReceiver" android:enabled="true" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="androidx.glance.appwidget.GlanceRemoteViewsService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="true"/>
+    <provider android:name="io.sentry.android.core.SentryInitProvider" android:exported="false" android:authorities="com.anthropic.claude.SentryInitProvider"/>
+    <provider android:name="io.sentry.android.core.SentryPerformanceProvider" android:exported="false" android:authorities="com.anthropic.claude.SentryPerformanceProvider" android:initOrder="200"/>
+    <provider android:name="com.datadog.android.profiling.DdProfilingContentProvider" android:exported="false" android:authorities="com.anthropic.claude.provider.datadog.profiling" android:initOrder="1000"/>
+    <service android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService" android:exported="false" android:directBootAware="true">
+      <meta-data android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.thin.internal.ThinLanguageIdRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+      <meta-data android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+      <meta-data android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+    </service>
+    <receiver android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver" android:permission="com.google.android.c2dm.permission.SEND" android:exported="true">
+      <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+      </intent-filter>
+      <meta-data android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED" android:value="true"/>
+    </receiver>
+    <service android:name="com.google.firebase.messaging.FirebaseMessagingService" android:exported="false" android:directBootAware="true">
+      <intent-filter android:priority="-500">
+        <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+      </intent-filter>
+    </service>
+    <service android:name="com.google.firebase.components.ComponentDiscoveryService" android:exported="false" android:directBootAware="true">
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+    </service>
+    <service android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder" android:enabled="true" android:exported="false">
+      <meta-data android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY" android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl"/>
+    </service>
+    <activity android:theme="@7F150280" android:name="androidx.credentials.playservices.controllers.identityauth.HiddenActivity" android:enabled="true" android:exported="false" android:configChanges="0x000005A0" android:fitsSystemWindows="true"/>
+    <activity android:theme="@7F150280" android:name="androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity" android:enabled="true" android:exported="false" android:configChanges="0x000005A0" android:fitsSystemWindows="true"/>
+    <provider android:name="com.google.mlkit.common.internal.MlKitInitProvider" android:exported="false" android:authorities="com.anthropic.claude.mlkitinitprovider" android:initOrder="99"/>
+    <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+    <activity android:theme="@android:01030010" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:exported="false"/>
+    <uses-library android:name="androidx.window.extensions" android:required="false"/>
+    <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+    <service android:name="androidx.work.impl.background.systemjob.SystemJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="@7F050004" android:exported="true" android:directBootAware="false"/>
+    <service android:name="androidx.work.impl.foreground.SystemForegroundService" android:enabled="@7F050003" android:exported="false" android:directBootAware="false"/>
+    <receiver android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver" android:enabled="true" android:exported="false" android:directBootAware="false"/>
+    <receiver android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver" android:permission="android.permission.DUMP" android:enabled="true" android:exported="true" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="androidx.room3.MultiInstanceInvalidationService" android:exported="false" android:directBootAware="true"/>
+    <service android:name="androidx.room.MultiInstanceInvalidationService" android:exported="false" android:directBootAware="true"/>
+    <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP" android:enabled="true" android:exported="true" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+      </intent-filter>
+    </receiver>
+    <activity android:theme="@7F1502CE" android:name="com.google.android.play.agesignals.AgeSharingConsentWrapperActivity" android:exported="false" android:stateNotNeeded="true"/>
+    <meta-data android:name="com.google.android.gms.version" android:value="@7F0C000E"/>
+    <service android:name="androidx.core.widget.RemoteViewsCompatService" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+    <provider android:name="com.datadog.android.rum.DdRumContentProvider" android:exported="false" android:authorities="com.anthropic.claude.provider.datadog.rum" android:initOrder="999"/>
+    <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" android:exported="false">
+      <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" android:value="cct"/>
+    </service>
+    <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+    <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" android:exported="false"/>
+    <activity android:theme="@7F1502CF" android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity" android:exported="false" android:stateNotNeeded="true"/>
+    <meta-data android:name="com.android.vending.splits.required" android:value="true"/>
+    <meta-data android:name="com.android.stamp.source" android:value="https://play.google.com/store"/>
+    <meta-data android:name="com.android.stamp.type" android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
+    <meta-data android:name="com.android.vending.splits" android:resource="@7F170010"/>
+    <meta-data android:name="com.android.vending.derived.apk.id" android:value="4"/>
+  </application>
+</manifest>
+

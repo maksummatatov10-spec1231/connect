@@ -1,0 +1,60 @@
+name: capture2 on windows
+
+# Второй заход: лаунчер на раннере стартует как GUI, но падает с "A critical error
+# occurred. Error code: <uuid>". Этот прогон собирает причину (stdout/stderr,
+# журнал событий, WER, новые файлы в профиле и TEMP) и пробует программный
+# OpenGL (Mesa llvmpipe), потому что у виртуалки раннера нет GPU.
+
+on:
+  workflow_dispatch:
+    inputs:
+      first:
+        description: "Seconds to watch run1"
+        default: "60"
+      second:
+        description: "Seconds to watch run2 (with mesa)"
+        default: "90"
+      skip_mesa:
+        description: "Skip the mesa attempt (true/false)"
+        default: "false"
+  push:
+    tags: ["capture-win2"]
+
+permissions:
+  contents: write
+
+jobs:
+  capture2:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Capture
+        shell: pwsh
+        run: |
+          $first = if ("${{ inputs.first }}" -ne "") { [int]"${{ inputs.first }}" } else { 60 }
+          $second = if ("${{ inputs.second }}" -ne "") { [int]"${{ inputs.second }}" } else { 90 }
+          $skip = "${{ inputs.skip_mesa }}" -eq "true"
+          New-Item -ItemType Directory -Force -Path capture2 | Out-Null
+          Start-Transcript -Path capture2/transcript.txt -Force | Out-Null
+          try { ./tools/ci-capture2.ps1 -FirstRunSeconds $first -SecondRunSeconds $second -OutDir capture2 -SkipMesa:$skip }
+          catch { Write-Host "CAPTURE ERROR: $_"; Write-Host $_.ScriptStackTrace }
+          finally { Stop-Transcript | Out-Null }
+
+      - name: Commit capture2
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          Get-ChildItem capture2 -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Length -gt 8MB } | Remove-Item -Force -ErrorAction SilentlyContinue
+          git add -f capture2
+          if (git diff --cached --quiet) { Write-Host "nothing to commit" }
+          else {
+            git commit -m "chore: windows capture attempt 2 [skip ci]"
+            git push origin HEAD:arena/fe0cbf64-connect
+          }

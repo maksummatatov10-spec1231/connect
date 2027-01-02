@@ -1,0 +1,56 @@
+name: capture3 on windows
+
+# Второй заход: лаунчер на раннере стартует как GUI, но падает с "A critical error
+# occurred. Error code: <uuid>". Этот прогон собирает причину (stdout/stderr,
+# журнал событий, WER, новые файлы в профиле и TEMP) и пробует программный
+# OpenGL (Mesa llvmpipe), потому что у виртуалки раннера нет GPU.
+
+on:
+  workflow_dispatch:
+    inputs:
+      total:
+        description: "Minutes of relaunching the launcher"
+        default: "20"
+      launches:
+        description: "Max launches"
+        default: "12"
+  push:
+    tags: ["capture-win3"]
+
+permissions:
+  contents: write
+
+jobs:
+  capture3:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Capture
+        shell: pwsh
+        run: |
+          $total = if ("${{ inputs.total }}" -ne "") { [int]"${{ inputs.total }}" } else { 20 }
+          $launches = if ("${{ inputs.launches }}" -ne "") { [int]"${{ inputs.launches }}" } else { 12 }
+          New-Item -ItemType Directory -Force -Path capture3 | Out-Null
+          Start-Transcript -Path capture3/transcript.txt -Force | Out-Null
+          try { ./tools/ci-capture3.ps1 -TotalMinutes $total -MaxLaunches $launches -OutDir capture3 }
+          catch { Write-Host "CAPTURE ERROR: $_"; Write-Host $_.ScriptStackTrace }
+          finally { Stop-Transcript | Out-Null }
+
+      - name: Commit capture3
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          Get-ChildItem capture3 -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Length -gt 8MB } | Remove-Item -Force -ErrorAction SilentlyContinue
+          git add -f capture3
+          if (git diff --cached --quiet) { Write-Host "nothing to commit" }
+          else {
+            git commit -m "chore: windows capture attempt 3 [skip ci]"
+            git push origin HEAD:arena/fe0cbf64-connect
+          }

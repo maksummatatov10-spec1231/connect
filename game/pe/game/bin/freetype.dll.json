@@ -1,0 +1,84 @@
+{
+ "file": "game-raw\\game\\bin\\freetype.dll",
+ "size": 562816,
+ "machine": "0x8664",
+ "timestamp": 2239573700,
+ "subsystem": 2,
+ "entrypoint": "0x5bfcc",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0x5b800"
+  ],
+  [
+   ".rdata",
+   "0x5bc00",
+   "0x22c00"
+  ],
+  [
+   ".data",
+   "0x7e800",
+   "0x1e00"
+  ],
+  [
+   ".pdata",
+   "0x80600",
+   "0x5a00"
+  ],
+  [
+   ".rsrc",
+   "0x86000",
+   "0x400"
+  ],
+  [
+   ".reloc",
+   "0x86400",
+   "0xa00"
+  ]
+ ],
+ "signed": true,
+ "is_dotnet": false,
+ "imports": [
+  "KERNEL32.dll",
+  "VCRUNTIME140.dll",
+  "api-ms-win-crt-convert-l1-1-0.dll",
+  "api-ms-win-crt-environment-l1-1-0.dll",
+  "api-ms-win-crt-heap-l1-1-0.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll",
+  "api-ms-win-crt-stdio-l1-1-0.dll",
+  "api-ms-win-crt-string-l1-1-0.dll",
+  "api-ms-win-crt-utility-l1-1-0.dll"
+ ],
+ "dll_name": "freetype.dll",
+ "exports": 188,
+ "export_sample": [
+  "FT_Activate_Size",
+  "FT_Add_Default_Modules",
+  "FT_Add_Module",
+  "FT_Angle_Diff",
+  "FT_Atan2",
+  "FT_Attach_File",
+  "FT_Attach_Stream",
+  "FT_Bitmap_Blend",
+  "FT_Bitmap_Convert",
+  "FT_Bitmap_Copy",
+  "FT_Bitmap_Done",
+  "FT_Bitmap_Embolden",
+  "FT_Bitmap_Init",
+  "FT_Bitmap_New",
+  "FT_CeilFix",
+  "FT_Cos",
+  "FT_DivFix",
+  "FT_Done_Face",
+  "FT_Done_FreeType",
+  "FT_Done_Glyph"
+ ],
+ "version_info": {
+  "CompanyName": "Oracle Corporation",
+  "FileDescription": "Java(TM) Platform SE binary",
+  "FileVersion": "21.0.12.0",
+  "OriginalFilename": "freetype.dll",
+  "ProductName": "Java(TM) Platform SE 21.0.12"
+ }
+}

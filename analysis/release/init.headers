@@ -1,0 +1,11 @@
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":443"; ma=2592000
+content-type: application/json
+date: Mon, 28 Dec 2026 01:21:41 GMT
+etag: "6b3154f4-733"
+last-modified: Sun, 27 Dec 2026 18:12:04 GMT
+server: nginx/1.28.0
+via: 1.1 Caddy
+content-length: 1843
+

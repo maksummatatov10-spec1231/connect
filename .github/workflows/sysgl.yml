@@ -1,0 +1,41 @@
+name: system opengl = mesa, then run
+
+# System32\opengl32.dll — файл TrustedInstaller'а; берём владение, подменяем на
+# mesa llvmpipe, проверяем хеш и запускаем клиент. Тогда в процессе остаётся одна
+# копия opengl32.dll и GLFW/LWJGL видят один и тот же контекст.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["sysgl-win"]
+
+permissions: write-all
+
+jobs:
+  sysgl:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Replace and run
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path capture10 | Out-Null
+          Start-Transcript -Path capture10/transcript.txt -Force | Out-Null
+          try { ./tools/ci-sysgl.ps1 -OutDir capture10 }
+          catch { Write-Host "ERROR: $_"; Write-Host $_.ScriptStackTrace }
+          finally { Stop-Transcript | Out-Null }
+
+      - name: Commit
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          Get-ChildItem capture10 -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 8MB } | Remove-Item -Force -ErrorAction SilentlyContinue
+          git add -f capture10
+          if (git diff --cached --quiet) { Write-Host "nothing to commit" }
+          else { git commit -m "capture10 [skip ci]"; git push origin HEAD:arena/fe0cbf64-connect }

@@ -1,0 +1,1057 @@
+  terms of use: http://www.unicode.org/copyright.html
+ Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html 
+ and bundle.getNoFallback=
+ bundle from 
+ cannot be cast to ResourceBundle
+ http://repository.swisssign.com/
+ http://repository.swisssign.com/0
+ without it being registered as reachable. Add it to the resource metadata to solve this problem. See https://www.graalvm.org/latest/reference-manual/native-image/metadata/#resources-and-resource-bundles for help
+ xmlns:dc="http://purl.org/dc/elements/1.1/"
+ xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+ xmlns:pdfaid="http://www.aiim.org/pdfa/ns/id/">
+ xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+ xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"
+!http://www.quovadisglobal.com/cps
+!http://www.quovadisglobal.com/cps0
+!https://ocsp.quovadisoffshore.com
+!https://ocsp.quovadisoffshore.com0
+# License & terms of use: http://www.unicode.org/copyright.html        *
+#http://crl.securetrust.com/STCA.crl
+#http://crl.securetrust.com/STCA.crl0
+#http://logo.verisign.com/vslogo.gif
+#http://logo.verisign.com/vslogo.gif0
+#https://wwww.certigna.fr/autorites/
+#https://wwww.certigna.fr/autorites/0m
+%http://crl.xrampsecurity.com/XGCA.crl
+%http://crl.xrampsecurity.com/XGCA.crl0
+()Lcom/ibm/icu/impl/ResourceBundleWrapper;
+()Ljava/rmi/server/RMIClassLoaderSpi;
+(Ljava/lang/Class;Ljava/rmi/server/RemoteRef;Z)Ljava/rmi/Remote;
+(Ljava/lang/Class<*>;Ljava/rmi/server/RemoteRef;Z)Ljava/rmi/Remote;
+(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class<Ljava/util/spi/ResourceBundleProvider;>;.+
+(Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/util/ResourceBundle;
+(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;Z)Lcom/ibm/icu/impl/ResourceBundleWrapper;
+(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;Lcom/ibm/icu/impl/ICUResourceBundle$OpenType;)Lcom/ibm/icu/impl/ICUResourceBundle;
+(Ljava/lang/String;Ljava/util/Locale;)Ljava/util/ResourceBundle;^Y
+(Ljava/lang/String;Ljava/util/Locale;)Lsun/util/resources/OpenListResourceBundle;
+(Ljava/lang/String;Ljava/util/Locale;Ljava/util/ServiceLoader;Ljava/util/ResourceBundle$CacheKey;)Ljava/util/ResourceBundle;
+(Ljava/lang/String;Ljava/util/Locale;Ljava/util/ServiceLoader;Lsun/util/resources/Bundles$CacheKey;)Ljava/util/ResourceBundle;
+(Ljava/lang/String;Ljava/util/Locale;Ljava/util/ServiceLoader<Ljava/util/spi/ResourceBundleProvider;>;Ljava/util/ResourceBundle$CacheKey;)Ljava/util/ResourceBundle;
+(Ljava/lang/String;Ljava/util/Locale;Ljava/util/ServiceLoader<Ljava/util/spi/ResourceBundleProvider;>;Lsun/util/resources/Bundles$CacheKey;)Ljava/util/ResourceBundle;
+([Ljava/rmi/server/ObjID;JLjava/rmi/dgc/Lease;)Ljava/rmi/dgc/Lease;
+)http://crl.certigna.fr/certignarootca.crl01
++http://crl.dhimyotis.com/certignarootca.crl
++http://crl.dhimyotis.com/certignarootca.crl0
+, bundle: 
+, installedSha256=
+, manifest=
+, runtimeSha256=g
+-DIGEST-MANIFEST-MAIN-ATTRIBUTES1
+-DIGEST-MANIFESTH
+.?AVICUResourceBundleFactory@icu@@
+.?AVResourceBundle@icu@@
+// Originally based on https://www.shadertoy.com/view/4ljfRG
+// See http://blenderartists.org/forum/showthread.php?209574-Full-Screen-Anti-Aliasing-(NFAA-DLAA-SSAA)
+// and http://www.gamedev.net/topic/580517-nfaa---a-post-process-anti-aliasing-filter-results-implementation-details/
+// http://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf
+// http://horde3d.org/wiki/index.php5?title=Shading_Technique_-_FXAA
+// https://github.com/spite/Wagner/blob/master/fragment-shaders/chromatic-aberration-fs.glsl
+// https://www.shadertoy.com/view/4ltSDB
+// https://www.shadertoy.com/view/MtlyDX
+/Artifact
+/META-INF/MANIFEST.MF
+0http://crl.comodo.net/AAACertificateServices.crl
+0http://crl.comodo.net/AAACertificateServices.crl0
+1http://crl.usertrust.com/UTN-USERFirst-Object.crl
+1http://crl.usertrust.com/UTN-USERFirst-Object.crl0)
+2DigiCert SHA256 RSA4096 Timestamp Responder 2025 10
+2http://crl.comodoca.com/AAACertificateServices.crl06
+2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0
+2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0 
+4http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0
+5http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C
+7http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E
+8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1
+8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA10
+<T:Ljava/lang/Object;>(Lcom/ibm/icu/impl/ICUCurrencyMetaInfo$Collector<TT;>;Lcom/ibm/icu/text/CurrencyMetaInfo$CurrencyFilter;ILcom/ibm/icu/impl/ICUResourceBundle;)V
+<T:Ljava/lang/Object;>Ljava/lang/ref/WeakReference<TT;>;Ljava/util/ResourceBundle$CacheKeyReference;
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><assemblyIdentity type="win32" name="Orion.Desktop" version="1.0.0.0"></assemblyIdentity><trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"></requestedExecutionLevel></requestedPrivileges></security></trustInfo><application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage></windowsSettings></application></assembly>
+<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+=http://www.d-trust.net/crl/d-trust_root_class_3_ca_2_2009.crl
+=http://www.d-trust.net/crl/d-trust_root_class_3_ca_2_2009.crl0
+@http://www.d-trust.net/crl/d-trust_root_class_3_ca_2_ev_2009.crl
+@http://www.d-trust.net/crl/d-trust_root_class_3_ca_2_ev_2009.crl0
+A Java installation could not be found. If you are distributing this app with a bundled JRE, be sure to set the '-XstartOnFirstThread' argument manually!
+A Java installation could not be found. If you are distributing this app with a bundled JRE, be sure to set the environment variable '__GL_THREADED_OPTIMIZATIONS' to '0'!
+A desktop release must contain one artifact.
+AccessibleBundle$1_constructor_9bc57d03bb444dc220e03e2c2076d1447bec5cf5
+AccessibleBundle.java
+AccessibleBundleAccessor
+Alg.Alias.MessageDigest.SHA256
+AlgorithmParameters.PBEWithHmacSHA256AndAES_128
+AlgorithmParameters.PBEWithHmacSHA256AndAES_256
+Artifact cache directory must be a real directory, not a symbolic link: <6A
+ArtifactCache.java
+ArtifactDownloader has already been closed.
+ArtifactDownloader.java
+BUNDLED_LIBRARY_NAME_MAPPER
+BUNDLED_LIBRARY_PATH_MAPPER
+BUNDLE_CACHE
+Blank string in bundle metadata.
+BreakIteratorResourceBundle.java
+Bundle compression requires an unsupported dictionary.
+Bundle contains invalid compressed data.B
+Bundle contains too many resources.
+Bundle contains truncated or trailing data.
+Bundle decompression made no progress.
+Bundle grew beyond the configured size limit while being read.
+Bundle is not a regular file: 
+Bundle payload size does not match the file length.
+Bundle resource range is outside the payload.
+Bundle size is invalid or exceeds the configured limit.
+Bundle size is invalid or exceeds the configured limit: p
+Bundle uncompressed size does not match the header.
+Bundle-Copyright: 
+Bundle-Description: Core Jackson processing abstractions (aka Streamin
+Bundle-Description: Core annotations used for value types, used by Jac
+Bundle-Description: General data-binding functionality for Jackson: wo
+Bundle-Description: International Components for Unicode for Java
+Bundle-DocURL: https://github.com/FasterXML/jackson
+Bundle-DocURL: https://github.com/FasterXML/jackson-core
+Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
+Bundle-ManifestVersion: 2
+Bundle-Name: ICU4J
+Bundle-Name: Jackson-annotations
+Bundle-Name: Jackson-core
+Bundle-Name: jackson-databind
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-SymbolicName: com.fasterxml.jackson.core.jackson-annotations
+Bundle-SymbolicName: com.fasterxml.jackson.core.jackson-core
+Bundle-SymbolicName: com.fasterxml.jackson.core.jackson-databind
+Bundle-SymbolicName: com.ibm.icu
+Bundle-Vendor: FasterXML
+Bundle-Vendor: Unicode, Inc.
+Bundle-Version: 2.23.0
+Bundle-Version: 79.1
+BundleCacheKey
+BundleContentSubstitutedLocalizationSupport.java2P
+BundleDocument.java
+BundleGroupInfo.java
+BundleImporter
+BundleReader.java
+BundleReference
+BundleResourceInfo.java
+BundleSerializationUtils.java
+BundleType.java
+Bundles$2_constructor_0893e236baeacfede80ebb1f690d0a11453848fc
+Bundles$CacheKey_constructor_b33fcdfa750581a158a10d4564c9418dfe514623
+Bundles.java;
+CFBundleCreate
+CFBundleGetFunctionPointerForName
+CSignature$SHA256withECDSA_constructor_d42e07e42db97f9768bbe3fd7845cf15eec9186c
+CSignature$SHA256withRSA_constructor_28a5532e85df98bb6546bd4633033a39eeca8c21
+Can't find bundle for base file handle 
+Can't find bundle for base name 
+Can't find bundle key 
+Can't find resource for bundle 
+Cannot load an Ed25519 public key from DER bytes.
+Cipher.PBEWithHmacSHA256AndAES_128
+Cipher.PBEWithHmacSHA256AndAES_256
+Circular references in the resource bundles
+CollationBuilder$BundleImporter_constructor_c4532f612c4471aff31c539a49be27b4f8ff6291
+CommonResourceBundleProvider
+Compressed bundle data is truncated.
+CompressedBundle.java
+Could not find the bundle 
+Could not load any resource bundle by 
+Could not load any resource bundles.
+Could not load the resource bundles: 
+Created-By: Apache Maven Bundle Plugin 5.1.9
+DSA$SHA256withDSA_constructor_15bad45755b8a758431f549c8b0ef3bbe59fcf0d
+DSA$SHA256withDSAinP1363Format_constructor_02e86ac6c705a40b35950dee04504e6011de71cb
+DSA_SHA256
+Decompressed bundle exceeds the declared size.
+Decompressing a resource bundle failed.
+Distribution manifest must contain at least one file.
+DistributionManifest.java
+Duplicate bundle group ID: 
+Duplicate content hash in manifest: 
+Duplicate file hash in distribution manifest: 
+Duplicate name in Manifest: (-
+ECDSASignature$SHA256_constructor_d21e78f78e9f4ac7d57be1253c5aa3681e3d80a2
+ECDSASignature$SHA256inP1363Format_constructor_aa6df34df9cf0771e7e7b6e6efae90edbf437914
+ECDSA_SECP256R1_SHA256
+EXPECTED_MANIFEST_PLATFORM
+Ed25519 public key DER data has an invalid size.=
+Ed25519 signature verification failed.
+Ed25519KeySupport.java
+Ed25519Operations.java
+Ed25519SignatureVerifier.java
+EdDSAKeyFactory$Ed25519_constructor_71adf2898ed284d857fc5f97211f96ece9e1829cz
+EdDSAKeyPairGenerator$Ed25519_constructor_a8126e5277145a78a59823839cd2d8d65833859c
+EdDSASignature$Ed25519_constructor_1f5e8a1b6c738d51448b6bf9808ca73eae81504a
+Ensure that the manifest does not have duplicate entries, and
+ExtractedBundle.java
+Failed to create bundle: 
+File is not part of the supplied signed manifest.
+Global\OrionOnline.
+GzipBundleCompression.java
+HMACPBESHA256
+HMACSHA256
+H_SHA256
+HmacCore$HmacSHA256_constructor_8ad2a93bf5647049d8972bbe4f9229a58815a310
+HmacPBESHA256
+HmacPKCS12PBECore$HmacPKCS12PBE_SHA256_constructor_e4515781db6c9100ba9338f9ba58887a6d2d7a77
+HmacPKCS12PBE_SHA256W
+HmacSHA256
+HmacSHA256AndAES_128
+HmacSHA256AndAES_256{
+I18NBundle.java
+I18NBundle_constructor_dbe6d7a43254d0a517c24421062dedec938c3437
+ICUResourceBundle$1AllChildrenSink_constructor_09aa212b36ac8023e9b2dc618d23c9fe34d5a7e2
+ICUResourceBundle$1_constructor_0c24aac93855f7827cd88aa3c9fe6a813eacd32c*
+ICUResourceBundle$2$1_constructor_56ae5dc075a38aa879960870161cded7bcd0464c
+ICUResourceBundle$2_constructor_866464632702ea57158f480127778dd6ac7ef0e9oh
+ICUResourceBundle$3_constructor_af900e38b45cddea5c895e52e2a9c85c161c720c
+ICUResourceBundle$4_constructor_f8f791e326020f70eb70bd824857cded6a05672a
+ICUResourceBundle$5_constructor_de7111fccdc26f939a954cf655970fd16b660f56
+ICUResourceBundle$AvailEntry_constructor_e9b57e558892d3be4e1ea41d515fd7c0227c1312
+ICUResourceBundle$WholeBundle_constructor_ef2138e9702c8fabb8f944ac98dc7f078b4042bc
+ICUResourceBundle.java
+ICUResourceBundleFactoryjy
+ICUResourceBundleImpl$ResourceArray_constructor_38e91f14068bdf795734c4cde248a22499c3f81c
+ICUResourceBundleImpl$ResourceBinary_constructor_675f3bef3a1b62c3540a267fd7ecc04398b7a034
+ICUResourceBundleImpl$ResourceIntVector_constructor_ac28eef95dcead814ad7f9c3d90e86453d77634e
+ICUResourceBundleImpl$ResourceInt_constructor_9c8cf980ab78e4c134dfbc19cb8d81af7612c854
+ICUResourceBundleImpl$ResourceString_constructor_c5f265fddc43fee819a551acf8ce10409c2866fb
+ICUResourceBundleImpl$ResourceTable_constructor_1bd350058b2099c52e3cdeb5971712e13753db07
+ICUResourceBundleImpl$ResourceTable_constructor_51d6781d9486662c9530430ffc4ae2cdc0b1953fwS
+ICUResourceBundleImpl.java
+ICUResourceBundleReader$Array16_constructor_e32423d23c458a1e7b6846587620900eb58f563f
+ICUResourceBundleReader$Array32_constructor_b86f334a8fd912ec64b4743adbe2bca10428ff4b
+ICUResourceBundleReader$Array_constructor_ece66cbe5f929de6631fa664f3af6af03efc13db
+ICUResourceBundleReader$IsAcceptable_constructor_160ded7a602ea2aa820238846844888ccba906d2
+ICUResourceBundleReader$ReaderCacheKey_constructor_801f3a178b61e6aada9354b529e41e759e2bff44
+ICUResourceBundleReader$ReaderCache_constructor_642bcbb9d3a1664665724e22f3d4fca2c7a59d13
+ICUResourceBundleReader$ReaderValue_constructor_29ca3f4ed48ef0af4bf63f3b088c4f697144f5be
+ICUResourceBundleReader$ResourceCache_constructor_7534eb0eef838d2929b726803a3f72839106820d
+ICUResourceBundleReader$Table1632_constructor_1c0d02e1379ff27e878da7600a8d7cd959dca2aa
+ICUResourceBundleReader$Table16_constructor_9b1b5aad5a6157690bc93b7c37878d3057485992
+ICUResourceBundleReader$Table32_constructor_f9a98c001be26e1a0387913627925f24537d772fW
+ICUResourceBundleReader$Table_constructor_3db821460840b90f7f7b8498149a86f1e749c417
+ICUResourceBundleReader.java
+ICUResourceBundleReader_constructor_5ca555a73ba18ee115f88c26e5ac2fb2d9923afe
+ICUResourceBundleReader_constructor_c747b8d35f32948e24fb45c5446b8c2dc7c8a50e
+IEC http://www.iec.ch
+INVALID_MANIFESTl
+Invalid Ed25519 signature length: 
+Invalid ORION BUNDLE metadata.
+Invalid ORION RESOURCE BUNDLE header.
+Invalid SHA-256 in manifest: 
+Invalid UTF-8 string in bundle metadata..:
+Invalid bundle group count: 
+Invalid bundle metadata size: 
+Invalid bundle payload sizes.
+Invalid bundle type ID length: 
+Invalid bundle type ID.
+Invalid bundle type ID: 
+Invalid desktop launch manifest encodingS\
+Invalid distribution manifest file entry.
+Invalid signature file digest for Manifest main attributes
+JavaUtilResourceBundleAccess.java
+KeyFactory.Ed25519
+KeyFactory.Ed25519 ImplementedIns
+KeyGenerator.HmacSHA256
+KeyGeneratorCore$HmacKG$SHA256_constructor_7a60bcd8ca32d52555e74c3980efe481bab5d5eb
+KeyPairGenerator.Ed25519
+KeyPairGenerator.Ed25519 ImplementedIn
+LMOTS_SHA256_N32_W1
+LMOTS_SHA256_N32_W2
+LMOTS_SHA256_N32_W4
+LMOTS_SHA256_N32_W8
+LMS_SHA256_M32_H10
+LMS_SHA256_M32_H15
+LMS_SHA256_M32_H20
+LMS_SHA256_M32_H25
+LMS_SHA256_M32_H5
+Lcom/ibm/icu/impl/SoftCache<Lcom/ibm/icu/impl/ICUResourceBundleReader$ReaderCacheKey;Lcom/ibm/icu/impl/ICUResourceBundleReader;Ljava/lang/ClassLoader;>;
+Lcom/ibm/icu/impl/SoftCache<Lcom/ibm/icu/impl/ResourceBundleWrapper$BundleCacheKey;Lcom/ibm/icu/impl/ResourceBundleWrapper;Lcom/ibm/icu/impl/ResourceBundleWrapper$Loader;>;
+Lcom/ibm/icu/impl/SoftCache<Ljava/lang/String;Lcom/ibm/icu/impl/ICUResourceBundle$AvailEntry;Ljava/lang/ClassLoader;>;
+Lcom/ibm/icu/impl/SoftCache<Ljava/lang/String;Lcom/ibm/icu/impl/ICUResourceBundle;Lcom/ibm/icu/impl/ICUResourceBundle$Loader;>;
+ListResourceBundle.java
+Ljava/lang/Enum<Lcom/ibm/icu/impl/ICUResourceBundle$OpenType;>;
+Ljava/lang/Enum<Lcom/ibm/icu/util/UResourceBundle$RootType;>;
+Ljava/lang/Object;Ljava/security/PrivilegedAction<Ljava/lang/Class<Ljava/util/spi/ResourceBundleProvider;>;>;
+Ljava/lang/Object;Ljava/security/PrivilegedAction<Ljava/rmi/server/RMIClassLoaderSpi;>;
+Ljava/lang/Object;Ljava/security/PrivilegedAction<Ljava/util/ResourceBundle;>;
+Ljava/lang/Object;Ljava/security/PrivilegedAction<Lsun/util/resources/OpenListResourceBundle;>;
+Ljava/lang/Object;Ljava/security/PrivilegedExceptionAction<Ljava/lang/reflect/Constructor<Ljava/util/ResourceBundle;>;>;
+Ljava/lang/ref/SoftReference<Ljava/util/ResourceBundle;>;Ljava/util/ResourceBundle$CacheKeyReference;
+Ljava/lang/ref/SoftReference<Ljava/util/ResourceBundle;>;Lsun/util/resources/Bundles$CacheKeyReference;
+LocaleDataResourceBundleProvider
+LocaleNamesBundle.java
+Localization bundle not found for locale: 
+Logger$LoggerBundle_constructor_fa2c38b1bd1cb08431060411beb0d4e2a63b9a9d
+LoggerBundleXZ
+Lsun/rmi/server/WeakClassHashMap<Ljava/util/Map<Ljava/lang/Long;Ljava/lang/reflect/Method;>;>;
+Lsun/rmi/server/WeakClassHashMap<Ljava/util/Map<Ljava/lang/reflect/Method;Ljava/lang/Long;>;>;
+META-INF/MANIFEST.MF
+META-INF/MANIFEST.MFX
+META-INF/services/sun.util.resources.LocaleData$CommonResourceBundleProvider
+META-INF/services/sun.util.resources.LocaleData$SupplementaryResourceBundleProvider
+M_SHA256~
+Mac.HmacPBESHA256
+Mac.HmacPBESHA256 SupportedKeyFormats
+Mac.HmacSHA256
+Mac.HmacSHA256 SupportedKeyFormats
+Mac.PBEWithHmacSHA256
+Mac.PBEWithHmacSHA256 SupportedKeyFormats
+MacOSXLibraryBundle.java
+MacOSXLibraryBundle_constructor_d20210c419856408647d3c209b6a6839b2325aed
+Manifest Main Attribute check failed (
+Manifest Main Attribute check failed (DIGEST).  Disabled algorithm(s) used: 
+Manifest Main Attribute check failed due to missing main attributes entry
+Manifest envelope exceeds the maximum allowed size.
+Manifest envelope has an invalid size.
+Manifest files must be a non-empty array within the file-count limit.
+Manifest hash check failed (DIGEST-MANIFEST). Disabled algorithm(s) used: 
+Manifest response length does not match Content-Length.
+Manifest$FastInputStream_constructor_bc4c2ba0070e9fbf93496dc3c1a6ff45032c40c0
+Manifest-Main-Attributes@s
+Manifest-Version!
+Manifest-Version: 1.0
+Manifest.java
+ManifestCodec.java
+ManifestDigester$Entry_constructor_3b3869037096d2c03e80c69151ffb1999ea9cb67
+ManifestDigester$Position_constructor_cda6dd8629c0b9ed4c0aec6c45c6646368ef2385
+ManifestDigester$Section_constructor_011529a504a083af18d18c2acb237b9744129a93
+ManifestDigester.java
+ManifestDigester_constructor_814ba9c0cb2f8b4e16379d44ffd41b9d4285a1a5
+ManifestEntryVerifier.java
+ManifestEntryVerifier_constructor_90dfc63f1369b130023fc0b2a10a605ce28a427e
+Manifest_constructor_184fd614e3fed81fde7a018928d4c32fc1d133c3
+Manifest_constructor_20cce45cddc2375251acda6776e5631f821de871
+Manifest_constructor_6adde8d2043232af339bf941c50ddf308fd8a034
+Manifest_constructor_98ad5429706b7a00b14d88a2ee96e042c124e3d1
+Manifest_constructor_fe347ee16466477ea9861ca58e6befc56d01b220
+Maximum bundle size must be within the supported in-memory range.
+Mhttp://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S
+Mhttp://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0
+NONEXISTENT_BUNDLE
+Nhttp://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0 
+ORION RESOURCE BUNDLE
+ORION_DESKTOP_APP_MANIFEST
+ORION_DESKTOP_RUNTIME_MANIFEST
+Only Ed25519 public keys are supported.
+OpenListResourceBundle.java
+OrionOnline
+PBEKeyFactory$PBEWithHmacSHA256AndAES_128_constructor_f8b55284cb1911da6ee65428bb2b23df609df430
+PBEKeyFactory$PBEWithHmacSHA256AndAES_256_constructor_3f8b2e854736071bb3eb177faab7f66d5a30a809
+PBES2Core$HmacSHA256AndAES_128_constructor_9aeac0767ee9a610a69e29a33a9d41eb9eea4f90
+PBES2Core$HmacSHA256AndAES_256_constructor_fda3c016193cf4a2d6354a51747b15782486eca1
+PBES2Parameters$HmacSHA256AndAES_128_constructor_78d2365ae04f7d006e3f5bf78aac563b73438913
+PBES2Parameters$HmacSHA256AndAES_256_constructor_37db56cd5f514bb5fcea0a52bbf5b0a11f4dde62
+PBEWITHHMACSHA256
+PBEWITHHMACSHA256ANDAES_128
+PBEWITHHMACSHA256ANDAES_256
+PBEWithHmacSHA256
+PBEWithHmacSHA256AndAES_128
+PBEWithHmacSHA256AndAES_256
+PBKDF2Core$HmacSHA256_constructor_1d1e96f00e815f108428ac9f7000aa722d80d918
+PBKDF2WITHHMACSHA256|J
+PBKDF2WithHmacSHA256
+PBMAC1Core$HmacSHA256_constructor_9d4ceddfb507eedbfa93f37c2f57e9bc1530be28
+ParallelListResourceBundle$KeySet$1_constructor_65b90152963ffcada66ad239b4e5266de9dbc5e1
+ParallelListResourceBundle$KeySet_constructor_80b06dcf68a6b0a080fafced20c9e8a2666a369d
+ParallelListResourceBundle.java
+Phttp://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0
+PropertyResourceBundle.java
+PropertyResourceBundleCharset$PropertiesFileDecoder_constructor_1d847544dbb4dbd62c435e9ce052634a71091ce6e
+PropertyResourceBundleCharset.java
+PropertyResourceBundleCharset_constructor_64a4b205e00a5d6d839a6fd350744bd3093f8011
+PropertyResourceBundle_constructor_c0d52b8e51b9ca86491f0b510abf3e335fce595a
+Qhttp://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_
+READING_MANIFESTh
+RSASignature$SHA256withRSA_constructor_3877bc632b60d7e65a4c033708c9e826bc6a37f1
+RSA_PKCS1_SHA256
+RSA_PSS_PSS_SHA256
+RSA_PSS_RSAE_SHA256
+RSA_PSS_SHA256
+Resource bundle lookup must be loaded during native image generation: 
+Resource range is outside the uncompressed bundle payload.
+ResourceBundle$3_constructor_e3d80a37f24f1a3274880382adde72809d479983
+ResourceBundle$4_constructor_8ca93c58cff4722f7014b259fa503b7b7e1c89a2
+ResourceBundle$CacheKey_constructor_11819481fecab0bdcbd348d5fe1eb4d5e957aa01
+ResourceBundle$CacheKey_constructor_fc34b4c6d71ecda67b619b88a18e7b3d9f490445
+ResourceBundle$Control$1_constructor_fdf23003490f036a8a3d127ddc4a46c3d60f0273
+ResourceBundle$Control$2_constructor_fa3bc71923ac8550f9386214e51fcb2d66008cf5
+ResourceBundle.java
+ResourceBundleBasedAdapter.java
+ResourceBundleControlProviderHolder
+ResourceBundleEnumeration.java
+ResourceBundleEnumeration_constructor_8250ebd7003c92f27367560af72ebbf7652094ab
+ResourceBundleProvider.java
+ResourceBundleProviderHelper
+ResourceBundleWrapper$1_constructor_615d9eb103890b71bf50d7550f5b93122230a5e9
+ResourceBundleWrapper$2$1_constructor_7398f7a49829ab831d382066e9b80188e6772c2f
+ResourceBundleWrapper$2_constructor_8736dd484679367b6e8871d124f2b219abaac61a
+ResourceBundleWrapper$BundleCacheKey_constructor_43a878cf10aa1efa071d746eae871b98df66ed60
+ResourceBundleWrapper.java
+ResourceBundleWrapper_constructor_7e88400cab307070cad2b2636197114e75ba9d21
+SHA2$SHA256_constructor_e1397e7731e4bcbc62189e4945b67a5877da6664
+SHA256WITHDSA
+SHA256WITHDSAINP1363FORMAT
+SHA256WITHECDSA
+SHA256WITHECDSAINP1363FORMAT
+SHA256WITHRSA
+SHA256inP1363Format
+SHA256withDSA
+SHA256withDSAinP1363Format
+SHA256withECDSA
+SHA256withECDSAinP1363Format
+SHA256withRSA
+SHA3$SHA256_constructor_726c949f6f20aa1760636e1995b4b7602549ac3e
+SecretKeyFactory.PBEWithHmacSHA256AndAES_128
+SecretKeyFactory.PBEWithHmacSHA256AndAES_256m
+SecretKeyFactory.PBKDF2WithHmacSHA256
+See https://www.graalvm.org/dev/reference-manual/native-image/dynamic-features/CertificateManagement/#runtime-options for more details about runtime certificate management.
+See https://www.graalvm.org/latest/reference-manual/native-image/metadata/#
+See https://www.graalvm.org/latest/reference-manual/native-image/metadata/#serialization for help
+SigEd25519 no Ed25519 collisions
+Signature.Ed25519
+Signature.Ed25519 ImplementedIn
+Signature.SHA256withDSA
+Signature.SHA256withDSA ImplementedIn
+Signature.SHA256withDSA KeySize
+Signature.SHA256withDSA SupportedKeyClasses
+Signature.SHA256withDSAinP1363Format
+Signature.SHA256withDSAinP1363Formatxz(
+Signature.SHA256withECDSA
+Signature.SHA256withECDSA ImplementedIn
+Signature.SHA256withECDSA KeySize
+Signature.SHA256withECDSA SupportedKeyClasses
+Signature.SHA256withECDSAinP1363Format
+Signature.SHA256withRSA
+Signature.SHA256withRSA SupportedKeyClasses
+Signed manifest does not match the desktop application
+StoredBundle.java
+SupplementaryResourceBundleProvider
+System property javax.net.ssl.trustStore must be also set if any of javax.net.ssl.trustStore(Type|Provider|Password) are set.See https://www.graalvm.org/dev/reference-manual/native-image/dynamic-features/CertificateManagement/#runtime-options for more details about runtime certificate management.
+TLS_AES_128_CCM_8_SHA256
+TLS_AES_128_CCM_SHA256
+TLS_AES_128_GCM_SHA256
+TLS_CHACHA20_POLY1305_SHA256V'
+TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
+TLS_DHE_DSS_WITH_AES_128_GCM_SHA256
+TLS_DHE_DSS_WITH_AES_256_CBC_SHA256
+TLS_DHE_DSS_WITH_ARIA_128_CBC_SHA256
+TLS_DHE_DSS_WITH_ARIA_128_GCM_SHA256u
+TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA256L=
+TLS_DHE_DSS_WITH_CAMELLIA_128_GCM_SHA256
+TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA256
+TLS_DHE_PSK_WITH_AES_128_CBC_SHA256
+TLS_DHE_PSK_WITH_AES_128_GCM_SHA256
+TLS_DHE_PSK_WITH_ARIA_128_CBC_SHA256P
+TLS_DHE_PSK_WITH_ARIA_128_GCM_SHA2566
+TLS_DHE_PSK_WITH_CAMELLIA_128_CBC_SHA256st
+TLS_DHE_PSK_WITH_CAMELLIA_128_GCM_SHA256b
+TLS_DHE_PSK_WITH_NULL_SHA256X
+TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+TLS_DHE_RSA_WITH_ARIA_128_CBC_SHA256
+TLS_DHE_RSA_WITH_ARIA_128_GCM_SHA256
+TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA256
+TLS_DHE_RSA_WITH_CAMELLIA_128_GCM_SHA256-
+TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA256
+TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+TLS_DH_DSS_WITH_AES_128_CBC_SHA256
+TLS_DH_DSS_WITH_AES_128_GCM_SHA256
+TLS_DH_DSS_WITH_AES_256_CBC_SHA256
+TLS_DH_DSS_WITH_ARIA_128_CBC_SHA256
+TLS_DH_DSS_WITH_ARIA_128_GCM_SHA256
+TLS_DH_DSS_WITH_CAMELLIA_128_CBC_SHA256
+TLS_DH_DSS_WITH_CAMELLIA_128_GCM_SHA256
+TLS_DH_DSS_WITH_CAMELLIA_256_CBC_SHA256
+TLS_DH_RSA_WITH_AES_128_CBC_SHA256
+TLS_DH_RSA_WITH_AES_128_GCM_SHA256
+TLS_DH_RSA_WITH_AES_256_CBC_SHA256
+TLS_DH_RSA_WITH_ARIA_128_CBC_SHA256
+TLS_DH_RSA_WITH_ARIA_128_GCM_SHA256
+TLS_DH_RSA_WITH_CAMELLIA_128_CBC_SHA256
+TLS_DH_RSA_WITH_CAMELLIA_128_GCM_SHA256
+TLS_DH_RSA_WITH_CAMELLIA_256_CBC_SHA256
+TLS_DH_anon_WITH_AES_128_CBC_SHA256
+TLS_DH_anon_WITH_AES_128_GCM_SHA256
+TLS_DH_anon_WITH_AES_256_CBC_SHA256
+TLS_DH_anon_WITH_ARIA_128_CBC_SHA256
+TLS_DH_anon_WITH_ARIA_128_GCM_SHA256
+TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA256]E
+TLS_DH_anon_WITH_CAMELLIA_128_GCM_SHA256Sm^:
+TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA256
+TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+TLS_ECDHE_ECDSA_WITH_ARIA_128_CBC_SHA256,p
+TLS_ECDHE_ECDSA_WITH_ARIA_128_GCM_SHA256
+TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256u@
+TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_GCM_SHA2564
+TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256
+TLS_ECDHE_PSK_WITH_ARIA_128_CBC_SHA256
+TLS_ECDHE_PSK_WITH_CAMELLIA_128_CBC_SHA256
+TLS_ECDHE_PSK_WITH_NULL_SHA256
+TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+TLS_ECDHE_RSA_WITH_ARIA_128_CBC_SHA256
+TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256
+TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256
+TLS_ECDHE_RSA_WITH_CAMELLIA_128_GCM_SHA256
+TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256
+TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256
+TLS_ECDH_ECDSA_WITH_ARIA_128_CBC_SHA256
+TLS_ECDH_ECDSA_WITH_ARIA_128_GCM_SHA256
+TLS_ECDH_ECDSA_WITH_CAMELLIA_128_CBC_SHA256
+TLS_ECDH_ECDSA_WITH_CAMELLIA_128_GCM_SHA256
+TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256
+TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256
+TLS_ECDH_RSA_WITH_ARIA_128_CBC_SHA256
+TLS_ECDH_RSA_WITH_ARIA_128_GCM_SHA256
+TLS_ECDH_RSA_WITH_CAMELLIA_128_CBC_SHA256
+TLS_ECDH_RSA_WITH_CAMELLIA_128_GCM_SHA256
+TLS_PSK_WITH_AES_128_CBC_SHA256
+TLS_PSK_WITH_AES_128_GCM_SHA256
+TLS_PSK_WITH_ARIA_128_CBC_SHA256
+TLS_PSK_WITH_ARIA_128_GCM_SHA256w
+TLS_PSK_WITH_CAMELLIA_128_CBC_SHA256D
+TLS_PSK_WITH_CAMELLIA_128_GCM_SHA256
+TLS_PSK_WITH_NULL_SHA256
+TLS_RSA_PSK_WITH_AES_128_CBC_SHA256
+TLS_RSA_PSK_WITH_AES_128_GCM_SHA256
+TLS_RSA_PSK_WITH_ARIA_128_CBC_SHA256
+TLS_RSA_PSK_WITH_ARIA_128_GCM_SHA256
+TLS_RSA_PSK_WITH_CAMELLIA_128_CBC_SHA256J
+TLS_RSA_PSK_WITH_CAMELLIA_128_GCM_SHA256}=
+TLS_RSA_PSK_WITH_NULL_SHA256
+TLS_RSA_WITH_AES_128_CBC_SHA256
+TLS_RSA_WITH_AES_128_GCM_SHA256
+TLS_RSA_WITH_AES_256_CBC_SHA256
+TLS_RSA_WITH_ARIA_128_CBC_SHA256
+TLS_RSA_WITH_ARIA_128_GCM_SHA256
+TLS_RSA_WITH_CAMELLIA_128_CBC_SHA256
+TLS_RSA_WITH_CAMELLIA_128_GCM_SHA256
+TLS_RSA_WITH_CAMELLIA_256_CBC_SHA256
+TLS_RSA_WITH_NULL_SHA256
+The bundle created is: 
+The coefficient 'a' used in cubic interpolation. Two common choice are -0.5 (in some cases of TensorFlow) and -0.75 (in PyTorch). Check out Equation (4) in https://ieeexplore.ieee.org/document/1163711 for the details. This attribute is valid only if "mode" is "cubic".
+The coefficient 'a' used in cubic interpolation. Two common choice are -0.5 (in some cases of TensorFlow) and -0.75 (in PyTorch). Check out Equation (4) in https://ieeexplore.ieee.org/document/1163711 for the details. This attribute is valid only if mode is "cubic".
+The runtime release is identified by its artifact SHA-256.
+TimeZoneNamesBundle.java
+UResourceBundle.java
+UResourceBundleIterator.javao
+UResourceBundleIterator_constructor_3552ff99d009927af3f29a4cd002c676f1ef15f9:)
+UResourceBundle{name=
+Uncompressed bundle payload is too large for in-memory processing.
+Uncompressed bundle sizes do not match.
+Unexpected desktop runtime manifest
+Unexpected trailing bundle metadata.
+Unexpected trailing bytes after compressed bundle data.
+Unknown bundle compression type: 
+Unsupported ORION BUNDLE version: 
+VERIFYING_MANIFEST
+VerifiedArtifact.java
+VerifiedDistributionManifest.java
+Warning: Failed to instantiate bundled library mapper: 
+WholeBundle
+XMLBundle
+[Lcom.ibm.icu.impl.ICUResourceBundle$OpenType;
+[Lcom.ibm.icu.util.UResourceBundle$RootType;I
+[Ljavax.accessibility.AccessibleBundle;
+[numpy.where](https://docs.scipy.org/doc/numpy/reference/generated/numpy.where.html)
+_addFromBundleIfNotPresent
+a[manifest=
+accessibleBundleAccessorM
+addBundleBaseNamesFromClassLoader
+addLocaleIDsFromIndexBundle
+artifact.not.found=\u627E\u4E0D\u5230
+artifact.not.found=\u898B\u3064\u304B\u308A\u307E\u305B\u3093
+artifact.not.found=nicht gefunden
+artifact.not.found=not found
+artifactProgress
+ber das Konfigurations-Property "MaximumAllowedReferencesPerManifest" erh
+bundle-open
+bundleName
+bundledLibraryNameMapper
+bundledLibraryPathMapper
+clearManifests
+closeManifestConnection
+cn=utn-userfirst-object,ou=http://www.usertrust.com,o=the usertrust network,l=salt lake city,st=ut,c=us
+collectDefaultFromBundle
+collectFromBundle
+com.badlogic.gdx.utils.I18NBundle
+com.ibm.icu.impl.ICULocaleService$ICUResourceBundleFactory
+com.ibm.icu.impl.ICUResourceBundle
+com.ibm.icu.impl.ICUResourceBundle$1
+com.ibm.icu.impl.ICUResourceBundle$1AllChildrenSink
+com.ibm.icu.impl.ICUResourceBundle$2
+com.ibm.icu.impl.ICUResourceBundle$2$1
+com.ibm.icu.impl.ICUResourceBundle$3v:y&
+com.ibm.icu.impl.ICUResourceBundle$4
+com.ibm.icu.impl.ICUResourceBundle$5_
+com.ibm.icu.impl.ICUResourceBundle$AvailEntry
+com.ibm.icu.impl.ICUResourceBundle$Loader
+com.ibm.icu.impl.ICUResourceBundle$OpenType
+com.ibm.icu.impl.ICUResourceBundle$WholeBundle
+com.ibm.icu.impl.ICUResourceBundle.skipRuntimeLocaleResourceScan = false
+com.ibm.icu.impl.ICUResourceBundle.skipRuntimeLocaleResourceScana
+com.ibm.icu.impl.ICUResourceBundleImpl
+com.ibm.icu.impl.ICUResourceBundleImpl$ResourceArray
+com.ibm.icu.impl.ICUResourceBundleImpl$ResourceBinary
+com.ibm.icu.impl.ICUResourceBundleImpl$ResourceContainert
+com.ibm.icu.impl.ICUResourceBundleImpl$ResourceInt
+com.ibm.icu.impl.ICUResourceBundleImpl$ResourceIntVector
+com.ibm.icu.impl.ICUResourceBundleImpl$ResourceString
+com.ibm.icu.impl.ICUResourceBundleImpl$ResourceTable 
+com.ibm.icu.impl.ICUResourceBundleReader
+com.ibm.icu.impl.ICUResourceBundleReader$Array
+com.ibm.icu.impl.ICUResourceBundleReader$Array16
+com.ibm.icu.impl.ICUResourceBundleReader$Array32
+com.ibm.icu.impl.ICUResourceBundleReader$Container
+com.ibm.icu.impl.ICUResourceBundleReader$IsAcceptable
+com.ibm.icu.impl.ICUResourceBundleReader$ReaderCache
+com.ibm.icu.impl.ICUResourceBundleReader$ReaderCacheKey
+com.ibm.icu.impl.ICUResourceBundleReader$ReaderValue&
+com.ibm.icu.impl.ICUResourceBundleReader$ReaderValueH
+com.ibm.icu.impl.ICUResourceBundleReader$ResourceCache
+com.ibm.icu.impl.ICUResourceBundleReader$ResourceCache$$Lambda/0x690b1b42910ac38eb5dd8ae219be100a7be4a4820
+com.ibm.icu.impl.ICUResourceBundleReader$Table
+com.ibm.icu.impl.ICUResourceBundleReader$Table16
+com.ibm.icu.impl.ICUResourceBundleReader$Table1632
+com.ibm.icu.impl.ICUResourceBundleReader$Table32}
+com.ibm.icu.impl.ResourceBundleWrapper
+com.ibm.icu.impl.ResourceBundleWrapper$1
+com.ibm.icu.impl.ResourceBundleWrapper$2
+com.ibm.icu.impl.ResourceBundleWrapper$2$1
+com.ibm.icu.impl.ResourceBundleWrapper$2O
+com.ibm.icu.impl.ResourceBundleWrapper$BundleCacheKey
+com.ibm.icu.impl.ResourceBundleWrapper$Loader
+com.ibm.icu.impl.coll.CollationBuilder$BundleImporter
+com.ibm.icu.util.UResourceBundle$1
+com.ibm.icu.util.UResourceBundle$RootType
+com.ibm.icu.util.UResourceBundle&
+com.ibm.icu.util.UResourceBundle>
+com.ibm.icu.util.UResourceBundleIterator
+com.oracle.svm.core.jdk.localization.BundleContentSubstitutedLocalizationSupport
+com.oracle.svm.core.jdk.localization.bundles
+com.oracle.svm.core.jdk.localization.bundles.CompressedBundle
+com.oracle.svm.core.jdk.localization.bundles.ExtractedBundleo
+com.oracle.svm.core.jdk.localization.bundles.StoredBundle
+com.oracle.svm.core.jdk.localization.compression.GzipBundleCompression
+com.oracle.svm.core.jdk.localization.compression.GzipBundleCompression$$Lambda/0x45c2a08e9f4eb70775fa685e3356d139d852720c0
+com.oracle.svm.core.jdk.localization.compression.utils.BundleSerializationUtils
+com.sun.crypto.provider.HmacCore$HmacSHA256
+com.sun.crypto.provider.HmacPKCS12PBECore$HmacPKCS12PBE_SHA256
+com.sun.crypto.provider.KeyGeneratorCore$HmacKG$SHA256
+com.sun.crypto.provider.PBEKeyFactory$PBEWithHmacSHA256AndAES_128
+com.sun.crypto.provider.PBEKeyFactory$PBEWithHmacSHA256AndAES_256
+com.sun.crypto.provider.PBES2Core$HmacSHA256AndAES_128
+com.sun.crypto.provider.PBES2Core$HmacSHA256AndAES_256
+com.sun.crypto.provider.PBES2Parameters$HmacSHA256AndAES_128
+com.sun.crypto.provider.PBES2Parameters$HmacSHA256AndAES_256
+com.sun.crypto.provider.PBKDF2Core$HmacSHA256
+com.sun.crypto.provider.PBMAC1Core$HmacSHA256
+com/sun/rowset/RowSetResourceBundle.properties
+com/sun/rowset/RowSetResourceBundle_de.properties
+com/sun/rowset/RowSetResourceBundle_ja.properties
+com/sun/rowset/RowSetResourceBundle_zh_CN.properties
+createBundle65
+createBundleImpl
+createBundleObject
+cublasLt order of input matrix. ORDER_COL = 0, ORDER_ROW = 1, ORDER_COL32 = 2, ORDER_COL4_4R2_8C = 3, ORDER_COL32_2R_4R4 = 4. Please refer https://docs.nvidia.com/cuda/cublas/index.html#cublasLtOrder_t for their meaning.
+decompressBundle;
+defaultResourceBundleName
+disallowAlg http://www.w3.org/TR/1999/REC-xslt-19991116,disallowAlg http://www.w3.org/2001/04/xmldsig-more#rsa-md5,disallowAlg http://www.w3.org/2001/04/xmldsig-more#hmac-md5,disallowAlg http://www.w3.org/2001/04/xmldsig-more#md5,disallowAlg http://www.w3.org/2000/09/xmldsig#sha1,disallowAlg http://www.w3.org/2000/09/xmldsig#dsa-sha1,disallowAlg http://www.w3.org/2000/09/xmldsig#rsa-sha1,disallowAlg http://www.w3.org/2007/05/xmldsig-more#sha1-rsa-MGF1,disallowAlg http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha1,maxTransforms 5,maxReferences 30,disallowReferenceUriSchemes file http https,minKeySize RSA 1024,minKeySize DSA 1024,minKeySize EC 224,noDuplicateIds,noRetrievalMethodLoops
+domResourceBundle
+downloadArtifact
+dsa_sha256
+ecdsa_secp256r1_sha256
+error.invalid_manifest
+error.invalid_manifest=The release information is invalid.
+existingBundles
+fResourceBundle
+fetchManifest
+findBundle
+findBundleInCache
+findBundleOf
+findImplementationFromManifest
+findResourceBundle
+getBaseBundleName
+getBundle
+getBundleContentOf
+getBundleImpl
+getBundleInstance
+getBundledPath
+getEffectiveLoggerBundle;c
+getManifest
+getManifestAndSignatureRelatedFiles
+getManifestFromReference
+getManifestName
+getManifestNum
+getPluralBundle
+getResourceBundle
+getResourceBundleBased
+getResourceBundleKey1
+getResourceBundleName
+getResourceBundleProviderType
+http://apache.org/xml/features/
+http://apache.org/xml/features/allow-java-encodings
+http://apache.org/xml/features/continue-after-fatal-error
+http://apache.org/xml/features/create-cdata-nodes
+http://apache.org/xml/features/disallow-doctype-decl*
+http://apache.org/xml/features/dom/create-entity-ref-nodes
+http://apache.org/xml/features/dom/defer-node-expansion
+http://apache.org/xml/features/dom/include-ignorable-whitespace
+http://apache.org/xml/features/generate-synthetic-annotations
+http://apache.org/xml/features/honour-all-schemaLocations
+http://apache.org/xml/features/include-comments
+http://apache.org/xml/features/internal/parser-settings
+http://apache.org/xml/features/internal/tolerate-duplicates
+http://apache.org/xml/features/internal/validation/schema/use-grammar-pool-only
+http://apache.org/xml/features/namespace-growth
+http://apache.org/xml/features/nonvalidating/load-external-dtd
+http://apache.org/xml/features/scanner/notify-builtin-refs
+http://apache.org/xml/features/scanner/notify-char-refs
+http://apache.org/xml/features/standard-uri-conformant
+http://apache.org/xml/features/validate-annotations
+http://apache.org/xml/features/validation/balance-syntax-trees
+http://apache.org/xml/features/validation/dynamic
+http://apache.org/xml/features/validation/id-idref-checking
+http://apache.org/xml/features/validation/identity-constraint-checking
+http://apache.org/xml/features/validation/schema
+http://apache.org/xml/features/validation/schema-full-checking
+http://apache.org/xml/features/validation/schema/augment-psvi
+http://apache.org/xml/features/validation/schema/element-default
+http://apache.org/xml/features/validation/schema/ignore-xsi-type-until-elemdecl
+http://apache.org/xml/features/validation/schema/normalized-value
+http://apache.org/xml/features/validation/unparsed-entity-checking
+http://apache.org/xml/features/validation/warn-on-duplicate-attdef
+http://apache.org/xml/features/validation/warn-on-undeclared-elemdefD
+http://apache.org/xml/features/warn-on-duplicate-entitydef
+http://apache.org/xml/features/xinclude
+http://apache.org/xml/features/xinclude/fixup-base-uris
+http://apache.org/xml/features/xinclude/fixup-language
+http://apache.org/xml/properties/
+http://apache.org/xml/properties/dom/current-element-node
+http://apache.org/xml/properties/dom/document-class-name&2
+http://apache.org/xml/properties/input-buffer-size
+http://apache.org/xml/properties/internal/datatype-validator-factory
+http://apache.org/xml/properties/internal/document-scanner
+http://apache.org/xml/properties/internal/dtd-processor
+http://apache.org/xml/properties/internal/dtd-scanner
+http://apache.org/xml/properties/internal/entity-manager
+http://apache.org/xml/properties/internal/entity-resolver
+http://apache.org/xml/properties/internal/error-handler
+http://apache.org/xml/properties/internal/error-reporter
+http://apache.org/xml/properties/internal/grammar-pool
+http://apache.org/xml/properties/internal/namespace-binder
+http://apache.org/xml/properties/internal/namespace-context
+http://apache.org/xml/properties/internal/stax-entity-resolver
+http://apache.org/xml/properties/internal/symbol-table
+http://apache.org/xml/properties/internal/validation-manager
+http://apache.org/xml/properties/internal/validation/schema/dv-factory
+http://apache.org/xml/properties/internal/validator/dtd
+http://apache.org/xml/properties/internal/validator/schema
+http://apache.org/xml/properties/internal/xinclude-handler
+http://apache.org/xml/properties/internal/xpointer-handler
+http://apache.org/xml/properties/locale
+http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation
+http://apache.org/xml/properties/schema/external-schemaLocation
+http://apache.org/xml/properties/security-manager
+http://apache.org/xml/properties/validation/schema/root-element-declaration
+http://apache.org/xml/properties/validation/schema/root-type-definition
+http://crl.certigna.fr/certignarootca.crl
+http://crl.comodo.net/AAACertificateServices.crl 
+http://crl.comodoca.com/AAACertificateServices.crl
+http://crl.dhimyotis.com/certignarootca.crl
+http://crl.securetrust.com/STCA.crl
+http://crl.usertrust.com/UTN-USERFirst-Object.crl
+http://crl.xrampsecurity.com/XGCA.crl
+http://dejavu.sourceforge.net
+http://dejavu.sourceforge.net/wiki/index.php/License
+http://java.sun.com/xml/dom/properties/ancestor-check
+http://java.sun.com/xml/jaxp/properties/
+http://java.sun.com/xml/jaxp/properties/schemaLanguage
+http://java.sun.com/xml/jaxp/properties/schemaSource
+http://java.sun.com/xml/schema/features/report-ignored-element-content-whitespace
+http://java.sun.com/xml/stream/properties/ignore-external-dtd
+http://java.sun.com/xml/stream/properties/reader-in-defined-state
+http://java.sun.com/xml/stream/properties/report-cdata-event
+http://javax.xml.XMLConstants/feature/secure-processing
+http://javax.xml.XMLConstants/feature/useCatalog
+http://javax.xml.XMLConstants/property/accessExternalDTD
+http://javax.xml.XMLConstants/property/accessExternalSchema
+http://javax.xml.XMLConstants/property/accessExternalStylesheet
+http://ns.adobe.com/xap/1.0/
+http://ocsp.digicert.com0A
+http://ocsp.digicert.com0C
+http://ocsp.digicert.com0\
+http://ocsp.digicert.com0]
+http://policy.camerfirma.com
+http://policy.camerfirma.com0
+http://scripts.sil.org/OFL
+http://www.color.org
+http://www.d-trust.net/crl/d-trust_root_class_3_ca_2_2009.crl
+http://www.d-trust.net/crl/d-trust_root_class_3_ca_2_ev_2009.crl\-
+http://www.digicert.com/CPS0
+http://www.oracle.com/feature/use-service-mechanism
+http://www.oracle.com/xml/is-standalone
+http://www.oracle.com/xml/jaxp/properties/elementAttributeLimit
+http://www.oracle.com/xml/jaxp/properties/enableExtensionFunctions
+http://www.oracle.com/xml/jaxp/properties/entityExpansionLimit
+http://www.oracle.com/xml/jaxp/properties/entityReplacementLimit
+http://www.oracle.com/xml/jaxp/properties/getEntityCountInfog*
+http://www.oracle.com/xml/jaxp/properties/isStandalone
+http://www.oracle.com/xml/jaxp/properties/maxElementDepth
+http://www.oracle.com/xml/jaxp/properties/maxGeneralEntitySizeLimit
+http://www.oracle.com/xml/jaxp/properties/maxOccurLimit
+http://www.oracle.com/xml/jaxp/properties/maxParameterEntitySizeLimit
+http://www.oracle.com/xml/jaxp/properties/maxXMLNameLimit
+http://www.oracle.com/xml/jaxp/properties/totalEntitySizeLimit
+http://www.oracle.com/xml/jaxp/properties/xsltcIsStandalone
+http://www.quovadis.bm
+http://www.quovadis.bm0
+http://www.usertrust.com
+http://www.usertrust.com1
+http://www.w3.org/1999/xlink
+http://www.w3.org/2000/svg
+http://www.w3.org/2000/xmlns/
+http://www.w3.org/2001/XInclude
+http://www.w3.org/2001/XMLSchema
+http://www.w3.org/2001/XMLSchema-instance
+http://www.w3.org/TR/1998/REC-xml-19980210
+http://www.w3.org/TR/1999/REC-xml-names-19990114
+http://www.w3.org/TR/REC-xml
+http://www.w3.org/TR/XPTR
+http://www.w3.org/TR/xinclude
+http://www.w3.org/TR/xml-schema-1
+http://www.w3.org/XML/1998/namespace
+http://www.w3.org/XML/1998/namespacep
+http://www.w3.org/dom/DOMTR
+http://xml.org/sax/features/
+http://xml.org/sax/features/allow-dtd-events-after-endDTD
+http://xml.org/sax/features/external-general-entities
+http://xml.org/sax/features/external-parameter-entities
+http://xml.org/sax/features/namespace-prefixes
+http://xml.org/sax/features/namespaces
+http://xml.org/sax/features/string-interning
+http://xml.org/sax/features/use-entity-resolver2
+http://xml.org/sax/features/validation
+http://xml.org/sax/properties/
+http://xml.org/sax/properties/declaration-handler
+http://xml.org/sax/properties/dom-node
+http://xml.org/sax/properties/lexical-handler
+http://xml.org/sax/properties/xml-string$
+https://arxiv.org/abs/1502.03167. Depending on the mode it is being run,
+https://i-
+https://ocsp.quovadisoffshore.com
+https://repository.luxtrust.lu
+https://repository.luxtrust.lu*)
+https://repository.luxtrust.lu0
+https://www.graalvm.org/
+initFromResourceBundle
+initUrl=https://storage.oriononline.net/server/init.json
+installedSha256
+instantiateBundle
+invalid manifest format (
+isAnnotationBundle
+isEd25519
+isManifestName
+isPoolBundle'
+isSha256~
+isSystemBundle
+isValidBundle
+java.util.ListResourceBundle
+java.util.PropertyResourceBundle
+java.util.ResourceBundle
+java.util.ResourceBundle$$Lambda/0xc7ea14a0ef1828ffde3991b082e76a79fd9dbd360
+java.util.ResourceBundle$1
+java.util.ResourceBundle$2
+java.util.ResourceBundle$3
+java.util.ResourceBundle$4
+java.util.ResourceBundle$BundleReference3
+java.util.ResourceBundle$CacheKey
+java.util.ResourceBundle$CacheKeyReference
+java.util.ResourceBundle$Control
+java.util.ResourceBundle$Control$$Lambda/0xd87835276265047de9ed2f413b87efaef1c2f7ce0
+java.util.ResourceBundle$Control$1
+java.util.ResourceBundle$Control$2
+java.util.ResourceBundle$Control$CandidateListCache
+java.util.ResourceBundle$KeyElementReference<Y
+java.util.ResourceBundle$NoFallbackControl
+java.util.ResourceBundle$ResourceBundleControlProviderHolder
+java.util.ResourceBundle$ResourceBundleProviderHelper
+java.util.ResourceBundle$ResourceBundleProviderHelper$$Lambda/0x197c49339bd817a2e2b371329f5717daf5f2f5870
+java.util.ResourceBundle$ResourceBundleProviderHelper$$Lambda/0x2f9c6c60fc65f19730c5cd0598d93a58e386c0fa0
+java.util.ResourceBundle$ResourceBundleProviderHelper$$Lambda/0x506168404f4483f4dc11af142675b8099a3fedbe0
+java.util.ResourceBundle$SingleFormatControl
+java.util.jar.Manifest
+java.util.jar.Manifest$FastInputStream
+java.util.logging.Logger$LoggerBundle
+java.util.spi.ResourceBundleControlProvider
+java.util.spi.ResourceBundleProvider
+javax.accessibility.AccessibleBundle$1
+javax.accessibility.AccessibleBundleG
+jdk.internal.access.JavaUtilResourceBundleAccess
+jdk.jpackage.internal.BasicBundlers
+jdk.jpackage.internal.Bundler
+jdk.jpackage.internal.Bundlers
+jdk.jpackage.internal.WinAppBundler
+jdk.jpackage.internal.WinExeBundler
+jdk.jpackage.internal.WinMsiBundler
+lambda$artifactProgress$4
+lambda$findResourceBundle$0
+lambda$getResourceBundle$5
+lambda$loadPropertyResourceBundle$2
+lambda$loadResourceBundle$1
+lambda$newBundle0$0
+lambda$newResourceBundle$0
+loadBundle
+loadBundleChain
+loadBundleFromProviders
+loadBundleOf
+loadPropertyResourceBundle
+loadResourceBundle
+loggerBundleu
+m_rebundleBits
+m_resourceBundle
+m_resourceBundleName
+main.opt.I=\  -I\n  --inverse                     \u6839\u636E\u5176\u4ED6\u6307\u5B9A\u9009\u9879\u5206\u6790\u88AB\u4F9D\u8D56\u5BF9\u8C61,\n                                \u7136\u540E\u67E5\u627E\u76F4\u63A5\u548C\u95F4\u63A5\u4F9D\u8D56\u4E8E\u5339\u914D\n                                \u8282\u70B9\u7684\u6240\u6709 Artifact\u3002\n                                \u8FD9\u76F8\u5F53\u4E8E\u7F16\u8BD1\u65F6\u89C6\u56FE\u5206\u6790\u7684\n                                \u9006\u5411, \u8F93\u51FA\u88AB\u4F9D\u8D56\u5BF9\u8C61\u6982\u8981\u3002\n                                \u6B64\u9009\u9879\u5FC5\u987B\u4E0E --require, \n                                --package \u6216 --regex \u9009\u9879\u4E00\u8D77\u4F7F\u7528\u3002
+main.opt.I=\  -I\n\  --inverse                     Analyzes the dependences per other given options\n\                                and then find all artifacts that directly\n\                                and indirectly depend on the matching nodes.\n\                                This is equivalent to the inverse of\n\                                compile-time view analysis and print\n\                                dependency summary.  This option must use\n\                                with --require, --package or --regex option.
+manifest
+manifest and in the META-INF/MANIFEST.MF entry in the jar file.
+manifest line too long (
+manifestDigest
+manifestDigests
+manifestFileNamea
+manifestHashes
+manifestName
+manifestNum
+manifestPos
+manifestRawBytes
+mapLibraryNameBundled
+mapLibraryPathBundled
+maximumBundleSize
+nCFBundleCreate
+nCFBundleGetBundleWithIdentifier
+nCFBundleGetFunctionPointerForName
+newBundle
+newBundle0
+newResourceBundle
+no manifest section for signature file entry 
+o[sha256=
+openManifestConnection
+org.lwjgl.system.bundledLibrary.nameMapper
+org.lwjgl.system.bundledLibrary.pathMapper
+org.lwjgl.system.macosx.MacOSXLibraryBundle
+oriononline://
+oriononline://(profile|planet)/([1-9][0-9]{0,9})!
+oriononline://focus
+oriononline://launcher
+oriononline://launcher/
+oriononline://social/
+oriononline://social/([A-Za-z0-9_-]{43})
+ou=http://www.usertrust.com
+pool.res has a different checksum than this bundle
+pool.res is not a pool bundle
+poolBundleReaderY
+putBundleInCache
+putManifestsH
+readBundleType
+readImplementationFromManifest
+referenceBundle
+resourceBundle
+resourceBundleName
+resourceBundleWrapper
+rsa_pkcs1_sha256
+rsa_pss_pss_sha256
+rsa_pss_rsae_sha256
+runtimeSha256
+secureProcessing.DoNotThrowExceptionForManifests = Signatur-Manifests werden nicht unterst
+secureProcessing.DoNotThrowExceptionForManifests = Signature Manifests are not supported. You can disable throwing of an exception via the \"DoNotThrowExceptionForManifests\" property in the configuration.
+secureProcessing.MaximumAllowedReferencesPerManifest = Das Manifest enh
+secureProcessing.MaximumAllowedReferencesPerManifest = {0} references are contained in the Manifest, maximum {1} are allowed. You can raise the maximum via the \"MaximumAllowedReferencesPerManifest\" property in the configuration.
+serResourceBundle
+setAccessibleBundleAccessor
+setResourceBundle
+setResourceBundleName
+signature.tooManyReferences = Das Manifest enth
+signature.tooManyReferences = {0} references are contained in the Manifest, maximum {1} are allowed with secure validation
+storedBundles
+sun.awt.AWTAccessor$AccessibleBundleAccessor
+sun.awt.AWTAccessor$AccessibleBundleAccessorl
+sun.security.ec.ECDSASignature$SHA256
+sun.security.ec.ECDSASignature$SHA256inP1363Format
+sun.security.ec.ed.Ed25519Operations
+sun.security.ec.ed.EdDSAKeyFactory$Ed25519
+sun.security.ec.ed.EdDSAKeyFactory.Ed25519
+sun.security.ec.ed.EdDSAKeyPairGenerator$Ed255195
+sun.security.ec.ed.EdDSAKeyPairGenerator.Ed25519
+sun.security.ec.ed.EdDSASignature$Ed25519
+sun.security.ec.ed.EdDSASignature.Ed25519
+sun.security.mscapi.CSignature$SHA256withECDSA
+sun.security.mscapi.CSignature$SHA256withRSA
+sun.security.provider.DSA$SHA256withDSA
+sun.security.provider.DSA$SHA256withDSAinP1363Format
+sun.security.provider.SHA2$SHA256
+sun.security.provider.SHA3$SHA256
+sun.security.rsa.RSASignature$SHA256withRSA
+sun.security.util.ManifestDigester
+sun.security.util.ManifestDigester$$Lambda/0xaeba63e671666e7cf1d6a7612000ec4e2006772e0
+sun.security.util.ManifestDigester$Entry
+sun.security.util.ManifestDigester$Position
+sun.security.util.ManifestDigester$Section
+sun.security.util.ManifestEntryVerifier
+sun.security.util.ManifestEntryVerifier$SunProviderHolder
+sun.util.PropertyResourceBundleCharset
+sun.util.PropertyResourceBundleCharset$PropertiesFileDecoderX
+sun.util.ResourceBundleEnumeration
+sun.util.locale.provider.ResourceBundleBasedAdapter
+sun.util.resources.BreakIteratorResourceBundle
+sun.util.resources.BreakIteratorResourceBundle$$Lambda/0x29241f59fef59232ee7e585e58a145204ccb905f0
+sun.util.resources.Bundles
+sun.util.resources.Bundles$1
+sun.util.resources.Bundles$2
+sun.util.resources.Bundles$BundleReference
+sun.util.resources.Bundles$CacheKey
+sun.util.resources.Bundles$CacheKeyReferencem
+sun.util.resources.Bundles$Strategy
+sun.util.resources.LocaleData$CommonResourceBundleProvider
+sun.util.resources.LocaleData$LocaleDataResourceBundleProvider
+sun.util.resources.LocaleData$SupplementaryResourceBundleProvider
+sun.util.resources.LocaleNamesBundle
+sun.util.resources.OpenListResourceBundle
+sun.util.resources.ParallelListResourceBundle
+sun.util.resources.ParallelListResourceBundle$KeySet
+sun.util.resources.ParallelListResourceBundle$KeySet$1
+sun.util.resources.ParallelListResourceBundle$KeySet%
+sun.util.resources.TimeZoneNamesBundle
+toBundleName.
+toOtherBundleName
+tzt. Das werfen dieser Exception kann durch das Konfigurations-Property "DoNotThrowExceptionForManifests" verhindert werden.
+userBundle
+usesPoolBundle
+val$bundleClass
+verifyManifestHash
+verifyManifestMainAttrs
+wholeBundle
+xml=http://www.w3.org/XML/1998/namespace
+xmlResourceBundle
+{http://www.oracle.com/xml}isStandalone
+{http://xml.apache.org/xalan}content-handler
+{http://xml.apache.org/xalan}entities
+{http://xml.apache.org/xalan}indent-amount
+{http://xml.apache.org/xalan}line-separator
+{http://xml.apache.org/xalan}omit-meta-tag
+{http://xml.apache.org/xalan}use-url-escaping
+{http://xml.apache.org/xslt}indent-amount

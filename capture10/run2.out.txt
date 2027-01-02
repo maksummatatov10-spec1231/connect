@@ -1,0 +1,1 @@
+[BootstrapperSelfUpdate] Installing bootstrapper update: C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe

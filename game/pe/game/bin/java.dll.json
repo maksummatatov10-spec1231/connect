@@ -1,0 +1,67 @@
+{
+ "file": "game-raw\\game\\bin\\java.dll",
+ "size": 10752,
+ "machine": "0x8664",
+ "timestamp": 1798420387,
+ "subsystem": 2,
+ "entrypoint": "0x1314",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0xe00"
+  ],
+  [
+   ".rdata",
+   "0x1200",
+   "0x1200"
+  ],
+  [
+   ".data",
+   "0x2400",
+   "0x200"
+  ],
+  [
+   ".pdata",
+   "0x2600",
+   "0x200"
+  ],
+  [
+   ".reloc",
+   "0x2800",
+   "0x200"
+  ]
+ ],
+ "signed": false,
+ "is_dotnet": false,
+ "imports": [
+  "KERNEL32.dll",
+  "OrionGame.dll",
+  "VCRUNTIME140.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll"
+ ],
+ "dll_name": "java.dll",
+ "exports": 21,
+ "export_sample": [
+  "JDK_LoadSystemLibrary",
+  "JNU_CallMethodByName",
+  "JNU_CallMethodByNameV",
+  "JNU_CallStaticMethodByName",
+  "JNU_ClassString",
+  "JNU_GetEnv",
+  "JNU_GetFieldByName",
+  "JNU_GetStaticFieldByName",
+  "JNU_IsInstanceOfByName",
+  "JNU_NewObjectByName",
+  "JNU_NewStringPlatform",
+  "JNU_SetFieldByName",
+  "JNU_ThrowArrayIndexOutOfBoundsException",
+  "JNU_ThrowByName",
+  "JNU_ThrowIOException",
+  "JNU_ThrowIllegalArgumentException",
+  "JNU_ThrowInternalError",
+  "JNU_ThrowNullPointerException",
+  "JNU_ThrowOutOfMemoryError",
+  "getEncodingFromLangID"
+ ]
+}

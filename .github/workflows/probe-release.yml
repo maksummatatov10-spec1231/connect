@@ -1,0 +1,66 @@
+name: probe release endpoints
+
+# Stage 2: discover where the game 7.0.1 artifacts live. The launcher builds the
+# manifest URL at runtime from releaseBaseUrl (init.json: https://storage.oriononline.net/server/)
+# so we probe the storage host and the two API hosts for a manifest / swagger.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["probe-release"]
+
+permissions:
+  contents: write
+
+env:
+  BRANCH: arena/fe0cbf64-connect
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fe0cbf64-connect
+
+      - name: Probe endpoints
+        shell: bash {0}
+        run: |
+          set +e +u
+          mkdir -p probe2
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+          probe() {
+            url="$1"
+            out=$(mktemp)
+            hdr=$(curl -sS -L --max-time 20 -A "$UA" -o "$out" -D - -w '%{http_code} %{content_type} %{size_download}' "$url" 2>&1)
+            code=$(echo "$hdr" | tail -1)
+            echo "### $url"
+            echo "    $code"
+            head -c 400 "$out" | tr -d '\000' | head -c 400
+            echo
+            rm -f "$out"
+          }
+          {
+            for base in "https://storage.oriononline.net/server" "https://api.oriononline.net/Launcher" "https://api.oriononline.net/Api"; do
+              for p in "" "/" "/robots.txt" "/swagger/v1/swagger.json" "/swagger/index.html" "/manifest.json" \
+                       "/release.json" "/releases.json" "/index.json" "/version" "/versions.json" "/health" \
+                       "/desktop" "/desktop/" "/desktop/manifest.json" "/desktop/release.json" \
+                       "/desktop/windows-x64/manifest.json" "/desktop/win-x64/manifest.json" \
+                       "/win-x64/manifest.json" "/windows-x64/manifest.json" "/launcher" "/game" \
+                       "/assets/" "/manifest.ormf" "/desktop/manifest.ormf" "/api/release" "/api/manifest" \
+                       "/Update" "/update" "/Update/manifest"; do
+                probe "${base}${p}"
+              done
+            done
+          } > probe2/probe.txt 2>&1
+          cat probe2/probe.txt
+
+      - name: Commit results
+        shell: bash {0}
+        run: |
+          set +e +u
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe2
+          git commit -m "chore: probe release endpoints [skip ci]"
+          git push origin HEAD:$BRANCH

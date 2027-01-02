@@ -1,0 +1,6 @@
+[OrionBootstrapper] Orion desktop startup failed [Error code: fac23826-5863-4284-86a9-1e08c73e8346]
+java.lang.IllegalArgumentException: Invalid bootstrapper arguments
+	at com.orion.bootstrapper.lwjgl3.a.dispatch(NativeHost.java:46)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:90)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:51)
+	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)

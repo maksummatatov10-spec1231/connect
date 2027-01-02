@@ -1,0 +1,107 @@
+**********************
+PowerShell transcript start
+Start time: 20261229022746
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\1dd588c4-f3e2-4fba-9296-836d8492281c.ps1'
+Process ID: 8692
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+== session ==
+ SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE
+ services                                            0  Disc
+>console                   runneradmin               2  Active
+ 31c5ce94259d4006a9e4                            65536  Listen
+ rdp-tcp                                         65537  Listen
+== installing ==
+exe present: True
+profile files before: 4232
+== attempt run1 (60 s) ==
+pid 6716
+  run1 t=  3s alive=False size=112.2 MiB windows=[csrss|7916|Orion Online ;; WindowsTerminal|1572|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  exited at t=3 code=86
+--- stdout ---
+--- stderr ---
+[LWJGL] GLFW_API_UNAVAILABLE error
+	Description : WGL: The driver does not appear to support OpenGL
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:1007)
+		org.lwjgl.glfw.GLFW.glfwCreateWindow(GLFW.java:1026)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:529)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:119)
+		com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:51)
+		java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+[OrionBootstrapper] Orion desktop startup failed [Error code: fecb4d62-d28b-4151-84fe-b074d08d739c]
+com.badlogic.gdx.utils.GdxRuntimeException: Couldn't create window
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:539)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:451)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:437)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:149)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.createApplication(Lwjgl3Launcher.java:140)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.run(Lwjgl3Launcher.java:119)
+	at com.orion.bootstrapper.lwjgl3.Lwjgl3Launcher.main(Lwjgl3Launcher.java:51)
+	at java.base@21.0.12/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+== downloading mesa llvmpipe ==
+asset: mesa3d-26.3.3-release-msvc.7z 66311245
+Files: 49
+Size:       611229999
+Compressed: 66311245
+  mesa -> clon12compiler.dll
+  mesa -> dxil.dll
+  mesa -> libEGL.dll
+  mesa -> libgallium_wgl.dll
+  mesa -> libGLESv1_CM.dll
+  mesa -> libGLESv2.dll
+  mesa -> msav1enchmft.dll
+  mesa -> msh264enchmft.dll
+  mesa -> msh265enchmft.dll
+  mesa -> openclon12.dll
+  mesa -> opengl32.dll
+  mesa -> spirv_to_dxil.dll
+  mesa -> va_win32.dll
+  mesa -> va.dll
+  mesa -> vaon12_drv_video.dll
+  mesa -> vulkan_dzn.dll
+  mesa -> vulkan_lvp.dll
+== attempt run2 (90 s) ==
+  env GALLIUM_DRIVER=llvmpipe
+  env LIBGL_ALWAYS_SOFTWARE=1
+  env MESA_GLSL_VERSION_OVERRIDE=460
+  env MESA_GL_VERSION_OVERRIDE=4.6
+pid 6404
+  run2 t=  3s alive=True size=412.7 MiB windows=[csrss|7916|Orion Online ;; OrionBootstrapper|6404|Orion Updater ;; WindowsTerminal|1572|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  run2 t=  6s alive=True size=412.7 MiB windows=[csrss|7916|Orion Online ;; OrionBootstrapper|6404|Orion Updater ;; WindowsTerminal|1572|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  run2 t=  9s alive=True size=531.1 MiB windows=[csrss|7916|Orion Online ;; OrionBootstrapper|6404|Orion Updater ;; WindowsTerminal|1572|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  run2 t= 12s alive=False size=649.4 MiB windows=[csrss|7916|Orion Online ;; WindowsTerminal|1572|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent]
+  exited at t=12 code=0
+--- stdout ---
+[BootstrapperSelfUpdate] Installing bootstrapper update: C:\Users\runneradmin\AppData\Local\OrionOnline\OrionBootstrapper.exe
+--- stderr ---
+== done ==
+  shots 1
+  aftermath-run1.txt 4720
+  aftermath-run2.txt 6812
+  install.log 5002
+  run1.stderr.txt 1841
+  run1.stdout.txt 0
+  run2.stderr.txt 0
+  run2.stdout.txt 127
+  transcript.txt 0
+**********************
+PowerShell transcript end
+End time: 20261229022829
+**********************

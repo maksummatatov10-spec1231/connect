@@ -1,0 +1,21 @@
+== date ==
+Fri Jan  1 15:29:39 UTC 2027
+== method 1: gdown --id ==
+usage: gdown [-h] [-V] [-O OUTPUT] [-q] [--proxy PROXY] [--speed SPEED]
+             [--cookies FILE] [--cookies-from-browser BROWSER] [--no-cookies]
+             [--no-check-certificate] [--continue] [--clobber] [--retries N]
+             [--folder] [--json] [--format FORMAT] [--user-agent USER_AGENT]
+             [--timeout SECONDS]
+             url_or_id
+gdown: error: unrecognized arguments: --id
+exit=0
+ls: cannot access 'apk/download.apk': No such file or directory
+== method 2: curl confirm token ==
+uuid=a84060e7-08eb-4b53-8f71-235c442a823c
+== result ==
+-rw-r--r-- 1 runner runner 64707439 Jan  1 15:29 apk/download.apk
+sha256: a4b543e6c137dd599dfc512fde9642fdac0c47906c764420c59fe803a06b2a75
+md5:    81bb79f8bcc13df59ad48ae23d4d3050
+== first 32 bytes ==
+00000000: 504b 0304 0000 0000 0800 2108 2102 ac53  PK........!.!..S
+00000010: c84f f638 0000 c83f 0100 1300 0000 416e  .O.8...?......An

@@ -1,0 +1,69 @@
+{
+ "file": "OrionGame.dll",
+ "size": 115765248,
+ "sha256": "9a220002df021eb2aa796c56e221c4746fe652cbe7c2f7c183a9f2e93fd42620",
+ "objects": {
+  "png": [
+   {
+    "offset": 55043736,
+    "size": 53984,
+    "sha256": "e4491eba5e7fd004",
+    "name": "0347e698_53984.png"
+   },
+   {
+    "offset": 56145096,
+    "size": 27042,
+    "sha256": "b89bde771cb7dec7",
+    "name": "0358b4c8_27042.png"
+   },
+   {
+    "offset": 56787920,
+    "size": 10270,
+    "sha256": "de786e458bffb8e5",
+    "name": "036283d0_10270.png"
+   },
+   {
+    "offset": 56826640,
+    "size": 9133,
+    "sha256": "12c6340a11bcf6ed",
+    "name": "03631b10_9133.png"
+   },
+   {
+    "offset": 57262264,
+    "size": 2869,
+    "sha256": "348b12b57188678e",
+    "name": "0369c0b8_2869.png"
+   },
+   {
+    "offset": 57270672,
+    "size": 2591,
+    "sha256": "525a60527f890686",
+    "name": "0369e190_2591.png"
+   },
+   {
+    "offset": 57362936,
+    "size": 1242,
+    "sha256": "a18705e681776d5f",
+    "name": "036b49f8_1242.png"
+   },
+   {
+    "offset": 57396496,
+    "size": 961,
+    "sha256": "cf6cc76a200ebcce",
+    "name": "036bcd10_961.png"
+   },
+   {
+    "offset": 57404824,
+    "size": 843,
+    "sha256": "125db13b5ee7f116",
+    "name": "036bed98_843.png"
+   },
+   {
+    "offset": 57442656,
+    "size": 583,
+    "sha256": "32ee135c2fe76007",
+    "name": "036c8160_583.png"
+   }
+  ]
+ }
+}

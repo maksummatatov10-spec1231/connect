@@ -1,0 +1,73 @@
+{
+ "file": "game-raw\\game\\bin\\lcms.dll",
+ "size": 261240,
+ "machine": "0x8664",
+ "timestamp": 780373671,
+ "subsystem": 2,
+ "entrypoint": "0x2ed40",
+ "sections": [
+  [
+   ".text",
+   "0x400",
+   "0x2e800"
+  ],
+  [
+   ".rdata",
+   "0x2ec00",
+   "0x8200"
+  ],
+  [
+   ".data",
+   "0x36e00",
+   "0x3000"
+  ],
+  [
+   ".pdata",
+   "0x39e00",
+   "0x2c00"
+  ],
+  [
+   ".rsrc",
+   "0x3ca00",
+   "0x400"
+  ],
+  [
+   ".reloc",
+   "0x3ce00",
+   "0x600"
+  ]
+ ],
+ "signed": true,
+ "is_dotnet": false,
+ "imports": [
+  "KERNEL32.dll",
+  "VCRUNTIME140.dll",
+  "api-ms-win-crt-filesystem-l1-1-0.dll",
+  "api-ms-win-crt-heap-l1-1-0.dll",
+  "api-ms-win-crt-math-l1-1-0.dll",
+  "api-ms-win-crt-runtime-l1-1-0.dll",
+  "api-ms-win-crt-stdio-l1-1-0.dll",
+  "api-ms-win-crt-string-l1-1-0.dll",
+  "api-ms-win-crt-time-l1-1-0.dll",
+  "awt.dll",
+  "java.dll"
+ ],
+ "dll_name": "lcms.dll",
+ "exports": 7,
+ "export_sample": [
+  "JNI_OnLoad",
+  "Java_sun_java2d_cmm_lcms_LCMS_colorConvert",
+  "Java_sun_java2d_cmm_lcms_LCMS_createNativeTransform",
+  "Java_sun_java2d_cmm_lcms_LCMS_getProfileDataNative",
+  "Java_sun_java2d_cmm_lcms_LCMS_getTagNative",
+  "Java_sun_java2d_cmm_lcms_LCMS_loadProfileNative",
+  "Java_sun_java2d_cmm_lcms_LCMS_setTagDataNative"
+ ],
+ "version_info": {
+  "CompanyName": "Oracle Corporation",
+  "FileDescription": "Java(TM) Platform SE binary",
+  "FileVersion": "21.0.12.0",
+  "OriginalFilename": "lcms.dll",
+  "ProductName": "Java(TM) Platform SE 21.0.12"
+ }
+}
